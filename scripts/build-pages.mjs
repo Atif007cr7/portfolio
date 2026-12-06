@@ -1,4 +1,4 @@
-// Generates service pages, the blog, 404.html, privacy-policy.html, sitemap.xml and robots.txt, and syncs the
+// Generates service pages, the blog, 404.html, the privacy policies, sitemap.xml and robots.txt, and syncs the
 // service links and structured data in index.html. No dependencies:  node scripts/build-pages.mjs
 import { writeFileSync, readFileSync, readdirSync, existsSync, mkdirSync, unlinkSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -26,6 +26,12 @@ const BIO = `${NAME} (Atif) is a freelance full-stack developer based in India w
 const AREAS = ["India", "United Arab Emirates", "Saudi Arabia", "United Kingdom", "United States"];
 const OG_ALT = "Ansari Mohd Atif (Atif), freelance developer for apps, web, cloud and automation";
 const OG_IMAGE = { url: `${SITE}/assets/og-image.png`, width: 1200, height: 630, alt: OG_ALT };
+// Google AdSense site-verification meta tag and loader, in the <head> of every page (no ad units placed yet).
+// The publisher ID must match ads.txt. The hand-written pages (index.html, bigg-boss-20-voting.html,
+// delete-account.html) carry the same two tags.
+const ADSENSE = `<meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>`;
 // Local date (YYYY-MM-DD), matching the git commit dates used for lastmod below.
 const TODAY = new Date().toLocaleDateString("en-CA");
 const bySlug = Object.fromEntries(services.map((s) => [s.slug, s]));
@@ -123,7 +129,8 @@ ${meta.map(([p, c]) => `  <meta property="${p}" content="${esc(c)}">\n`).join(""
 ${links.map((l) => `  ${l}\n`).join("")}  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/page.css">
-${css.map((href) => `  <link rel="stylesheet" href="${href}">\n`).join("")}${schema ? `  <script type="application/ld+json">\n${json(schema)}\n  </script>\n` : ""}</head>`;
+${css.map((href) => `  <link rel="stylesheet" href="${href}">\n`).join("")}${schema ? `  <script type="application/ld+json">\n${json(schema)}\n  </script>\n` : ""}  ${ADSENSE}
+</head>`;
 }
 
 const nav = (current) => `
@@ -180,7 +187,7 @@ const footer = () => `
         <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
       </div>
       <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
-      <div class="foot-bottom small-caps"><span>© <span id="year">${TODAY.slice(0, 4)}</span> ${NAME}</span><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+      <div class="foot-bottom small-caps"><span>© <span id="year">${TODAY.slice(0, 4)}</span> ${NAME}</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
     </div>
   </footer>
   <div class="fabs">
@@ -613,20 +620,71 @@ const PRIVACY = [
   ]],
 ];
 
-function privacyPolicy() {
-  return `${head({ title: `${APP_NAME} Privacy Policy | Atif`, description: `Privacy policy for ${APP_NAME}, the kids' learning game by ${NAME}: no login, no personal data collected, child-directed AdMob ads only.`, path: "/privacy-policy" })}${nav()}
+// Privacy policy for the website itself (ansariatif.tech): Google AdSense cookies, server logs and the
+// forms on the site. Kept separate from the app policy above, which Google Play links to.
+// Bump SITE_PRIVACY_UPDATED by hand whenever the wording changes.
+const SITE_PRIVACY_UPDATED = "7 December 2026";
+const SITE_PRIVACY = [
+  ["About this policy", [
+    `This privacy policy explains what information is collected when you visit this website (www.ansariatif.tech), which is run by ${NAME}, an individual freelance developer based in India (“we”, “us”). Our apps have their own policies, such as the <a href="/privacy-policy">${APP_NAME} app privacy policy</a>.`,
+  ]],
+  ["The short version", [[
+    "You can read every page without an account or sign-up.",
+    "This website shows ads from Google AdSense. Google and its partners use cookies to serve and measure those ads, and may personalise them based on your visits to this and other websites.",
+    `You can turn off personalised ads at any time in <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>.`,
+    "We do not sell your personal information.",
+  ]]],
+  ["Advertising and cookies (Google AdSense)", [
+    "We use Google AdSense, an advertising service from Google LLC, to show ads on this website. AdSense uses cookies and similar technologies (small files or identifiers stored by your browser) to show ads, limit how often you see the same ad, prevent fraud and measure ad performance.",
+    ["Third-party vendors, including Google, use cookies to serve ads based on your previous visits to this website or to other websites.",
+      "Google's use of advertising cookies, including the DART cookie, enables it and its partners to serve ads to you based on your visits to this website and/or other websites on the Internet.",
+      "Third-party vendors and ad networks other than Google may also serve ads on this website and use their own cookies, web beacons and similar technologies to measure ads and personalise the ads you see. We have no access to or control over these cookies."],
+    `You may opt out of personalised advertising by visiting <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalised advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">www.aboutads.info/choices</a> or, in Europe, <a href="https://www.youronlinechoices.eu/" rel="noopener">www.youronlinechoices.eu</a>. If you opt out, you will still see ads, but they will not be personalised.`,
+    `To learn more, read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>, <a href="https://policies.google.com/technologies/ads" rel="noopener">how Google uses cookies in advertising</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.`,
+  ]],
+  ["Managing cookies in your browser", [
+    "Most browsers let you see, block and delete cookies in their settings. Blocking cookies will not stop the website from working, but ads may be less relevant to you.",
+  ]],
+  ["Information you send us", [
+    "The contact form on the homepage does not send your details to a server: it opens your own email app with a pre-filled message. If you email us, we receive your name, email address and whatever you write, and use it only to reply to you about your enquiry.",
+    `Account deletion requests made on the <a href="/delete-account">delete account page</a> are also sent by email and used only to process that request.`,
+    `On the <a href="/bigg-boss-20-voting">Bigg Boss 20 fan vote page</a>, your mobile number is stored with your vote in Google Firebase Cloud Firestore, only so that each number can vote once every 6 hours. It is never shown on the page or shared. Your browser also remembers when you last voted (in local storage) so the page can show how long to wait.`,
+  ]],
+  ["Information collected automatically", [
+    "Like most websites, our hosting provider (Vercel) automatically records basic technical information when you visit, such as your IP address, browser type, the page requested and the time of the request. This is used to keep the website running, secure and free of abuse. Fonts, styles and scripts for this website are served from our own domain, apart from Google AdSense and, on the fan vote page, Google Firebase.",
+  ]],
+  ["Children's privacy", [
+    `This website is intended for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will delete it.`,
+  ]],
+  ["Your choices and rights", [
+    `You can ask us to see, correct or delete personal information you have sent us (for example an email or a fan vote mobile number) by writing to <a href="mailto:${EMAIL}">${EMAIL}</a>. For information held by Google for advertising, use <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or your <a href="https://myaccount.google.com" rel="noopener">Google Account</a>.`,
+  ]],
+  ["Links to other websites", [
+    "This website links to other websites, such as app stores, LinkedIn and the advertisers whose ads appear here. We are not responsible for their privacy practices, so please read their policies.",
+  ]],
+  ["Changes to this policy", [
+    "If this policy changes, we will update this page and the date at the top.",
+  ]],
+  ["Contact", [
+    `Questions about this policy? Email ${NAME} at <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+  ]],
+];
+
+// A legal page: hero with kicker, H1 and intro, then [heading, blocks] sections.
+function legalPage({ title, description, path, h1, intro, sections }) {
+  return `${head({ title, description, path })}${nav()}
   <main id="main">
     <section class="sp-hero" id="top">
       <div class="wrap">
         <p class="small-caps kicker">Legal</p>
-        <h1 class="sp-h1">${APP_NAME} privacy policy</h1>
-        <div class="sp-intro"><p>For the ${APP_NAME} app (<code>${APP_PACKAGE}</code>) by ${NAME}. Last updated ${PRIVACY_UPDATED}.</p></div>
+        <h1 class="sp-h1">${h1}</h1>
+        <div class="sp-intro"><p>${intro}</p></div>
       </div>
     </section>
 
     <section class="paper sp-section">
       <div class="wrap">
-        <div class="sp-legal">${PRIVACY.map(([h, blocks]) => `
+        <div class="sp-legal">${sections.map(([h, blocks]) => `
           <h2>${h}</h2>${blocks.map((b) => `
           ${Array.isArray(b) ? `<ul>${b.map((i) => `<li>${i}</li>`).join("")}</ul>` : `<p>${b}</p>`}`).join("")}`).join("")}
         </div>
@@ -635,6 +693,24 @@ function privacyPolicy() {
   </main>
 ${footer()}`;
 }
+
+const privacyPolicy = () => legalPage({
+  title: `${APP_NAME} Privacy Policy | Atif`,
+  description: `Privacy policy for ${APP_NAME}, the kids' learning game by ${NAME}: no login, no personal data collected, child-directed AdMob ads only.`,
+  path: "/privacy-policy",
+  h1: `${APP_NAME} privacy policy`,
+  intro: `For the ${APP_NAME} app (<code>${APP_PACKAGE}</code>) by ${NAME}. Last updated ${PRIVACY_UPDATED}.`,
+  sections: PRIVACY,
+});
+
+const websitePrivacyPolicy = () => legalPage({
+  title: "Website Privacy Policy | Atif",
+  description: `How ansariatif.tech handles your information: Google AdSense advertising cookies, opting out of personalised ads, server logs and the forms on the site.`,
+  path: "/website-privacy-policy",
+  h1: "Website privacy policy",
+  intro: `For the website www.ansariatif.tech by ${NAME}. Last updated ${SITE_PRIVACY_UPDATED}.`,
+  sections: SITE_PRIVACY,
+});
 
 // Write only when content changed, so unchanged pages keep their real last-modified date.
 function write(file, content) {
@@ -826,6 +902,7 @@ for (const s of services) {
 }
 write("404.html", notFound());
 write("privacy-policy.html", privacyPolicy());
+write("website-privacy-policy.html", websitePrivacyPolicy());
 
 // Blog: /blog (blog/index.html), one page per post, and an RSS feed. Old post pages are removed.
 mkdirSync(join(ROOT, "blog"), { recursive: true });
