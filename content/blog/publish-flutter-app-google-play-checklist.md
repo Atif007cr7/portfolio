@@ -84,7 +84,7 @@ Declare what data the app collects and shares, why, and whether it's encrypted i
 
 ### Account deletion
 
-If your app lets users create an account, Google Play's User Data policy requires you to let users request deletion of their account and associated data, both from inside the app and through a web link that works without reinstalling the app. You enter that link in the Data safety form. A simple web page with a request form or email address is enough, as long as it actually leads to deletion.
+If your app lets users create an account, Google Play's User Data policy requires you to let users request deletion of their account and its associated data. According to Google's article [Understanding Google Play's app account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111), you must provide an in-app path to delete the account and a web link where users can request deletion without reinstalling the app, and you disclose that link in the Data safety form. When you delete an account, you must also delete the data linked to it; if you keep some data for reasons such as security, fraud prevention or legal compliance, say so clearly, for example in your privacy policy. A simple web page with a request form or email address works, as long as it names your app or developer and actually leads to deletion.
 
 ### Government, financial, health and other declarations
 

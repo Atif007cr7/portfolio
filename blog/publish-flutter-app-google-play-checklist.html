@@ -86,7 +86,7 @@
         "Google Play",
         "Mobile apps"
       ],
-      "wordCount": 1452,
+      "wordCount": 1515,
       "inLanguage": "en"
     },
     {
@@ -187,7 +187,7 @@
           <p class="small-caps post-kicker">Flutter · Google Play · Mobile apps</p>
           <h1 class="post-h1">How to publish a Flutter app on Google Play: a complete checklist</h1>
           <p class="post-dek">Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.</p>
-          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>8 min read</span></p>
         </div>
       </header>
 
@@ -232,7 +232,7 @@
 <h3 id="data-safety">Data safety</h3>
 <p>Declare what data the app collects and shares, why, and whether it's encrypted in transit and can be deleted. This must match your privacy policy and what your SDKs actually do. Check each SDK's documentation for its Data safety guidance.</p>
 <h3 id="account-deletion">Account deletion</h3>
-<p>If your app lets users create an account, Google Play's User Data policy requires you to let users request deletion of their account and associated data, both from inside the app and through a web link that works without reinstalling the app. You enter that link in the Data safety form. A simple web page with a request form or email address is enough, as long as it actually leads to deletion.</p>
+<p>If your app lets users create an account, Google Play's User Data policy requires you to let users request deletion of their account and its associated data. According to Google's article <a href="https://support.google.com/googleplay/android-developer/answer/13327111" target="_blank" rel="noopener">Understanding Google Play's app account deletion requirements</a>, you must provide an in-app path to delete the account and a web link where users can request deletion without reinstalling the app, and you disclose that link in the Data safety form. When you delete an account, you must also delete the data linked to it; if you keep some data for reasons such as security, fraud prevention or legal compliance, say so clearly, for example in your privacy policy. A simple web page with a request form or email address works, as long as it names your app or developer and actually leads to deletion.</p>
 <h3 id="government-financial-health-and-other-declarations">Government, financial, health and other declarations</h3>
 <p>Depending on your app's category, there may be extra declarations, such as for health apps, financial features or apps using sensitive permissions like location in the background. Answer only what applies, and remove any permission you don't need.</p>
 <h2 id="step-6-the-store-listing">Step 6: the store listing</h2>
