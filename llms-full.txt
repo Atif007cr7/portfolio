@@ -668,6 +668,315 @@ For a business website, good shared or VPS hosting is often enough and cheaper. 
 
 ## Blog
 
+### AI automation for small businesses: what to automate first
+
+URL: https://www.ansariatif.tech/blog/ai-automation-small-business-what-to-automate-first · Published: 2026-12-07
+
+A simple way for small businesses to choose what to automate first with AI: score tasks, start low-risk, keep a human in the loop and measure.
+
+**How much does AI automation cost for a small business?**
+It depends on the tasks, the tools and the volume. Simple automations with no-code tools can be inexpensive; custom systems with AI steps cost more to build and have ongoing usage costs. Start with one task so you know the real cost before expanding.
+
+**Will automation replace my staff?**
+In small businesses, it usually frees staff from repetitive work so they can spend more time with customers, sales and the work that needs judgement. How you use that time is a business decision.
+
+**Do I need to change my software to automate?**
+Not always. If your current tools have an API, an export, or integrations with automation platforms, you can usually connect them. If they don't, automation is harder, and that's worth knowing before you choose new software.
+
+### How I build AI booking bots for salons, clinics and other appointment businesses
+
+URL: https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses · Published: 2026-12-07
+
+The architecture behind an AI booking bot that checks real availability, books slots safely, hands over to a human and runs on WhatsApp or the web.
+
+**Do I need a custom bot, or is an off-the-shelf tool enough?**
+If your booking software already offers a chatbot that fits how you work, start there. A custom bot makes sense when you have your own booking system, unusual rules, several branches, or you want the bot connected to other tools like billing or a CRM.
+
+**Can the bot handle Hindi and Hinglish?**
+Current large language models handle Hindi and Hinglish reasonably well in my testing, but quality varies by model. Test with real messages from your customers before launch, and keep the handover option for anything the bot misunderstands.
+
+**What happens if the AI provider is down?**
+The bot should fail gracefully: tell the customer it will pass the message on, flag the chat for staff and keep the booking system working. The booking system must never depend on the model being available.
+
+**How much does it cost to run?**
+It depends on message volume, the model you choose and the channel's own charges. I estimate it per project from expected conversations per month, and set usage caps so there are no surprises.
+
+### How to use AI coding assistants without shipping bugs: a working developer's workflow
+
+URL: https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs · Published: 2026-12-07
+
+A practical workflow for coding with AI assistants and agents: small tasks, good context, tests first, careful review, security checks and client privacy.
+
+**Do AI coding assistants make code worse?**
+They can, if you accept large changes without review. Used with small tasks, good context, tests and careful review, they speed up the boring parts and leave you more time for the parts that need thought.
+
+**Should I tell clients I use AI tools?**
+I think so, especially if their code goes to a third-party service. Some clients are happy with it, some have rules about which tools are allowed, and some don't allow it at all. Asking first avoids problems later.
+
+**Which tasks should I never give to an AI assistant?**
+There's no hard list, but be most careful with security, payments, data migrations and anything you don't understand well enough to review. If you can't judge whether the output is right, you shouldn't ship it.
+
+### AI news roundup for developers: November to early December 2026
+
+URL: https://www.ansariatif.tech/blog/ai-news-roundup-december-2026 · Published: 2026-12-07
+
+The AI news that matters to developers from 9 November to 5 December 2026: new Claude, Gemini and GPT models, AWS agent tools and new AI rules.
+
+**How did you choose which AI news to include?**
+I picked items that affect people who build software: new models and their prices, tools for running agents safely, and rules that change what apps may do. I only included news I could confirm on the original company or regulator website.
+
+**Which new AI model should I use for my app?**
+Test two or three on a sample of your real tasks and compare quality, speed and cost. The best model on a public leaderboard isn't always the best for your prompts, language or budget.
+
+**Do these regulations apply to apps built in India?**
+They can. The EU AI Act applies to AI systems placed on the EU market, and New York's law covers products sold in New York, regardless of where the developer is based. If you have users in those places, read the rules or get legal advice.
+
+### Building a kids' learning app in Flutter: design, privacy and Google Play Families
+
+URL: https://www.ansariatif.tech/blog/build-kids-learning-app-flutter · Published: 2026-12-07
+
+Lessons from building a kids' learning app in Flutter: child-friendly design, text-to-speech, a parent gate, child-safe AdMob ads and Play Families rules.
+
+**Can a kids' app show ads?**
+Yes, on Google Play, if it follows the Families policy: ads must be suitable for children, served through a Families self-certified ad SDK, configured for child-directed treatment and placed so children aren't tricked into tapping them.
+
+**Does a kids' app need a privacy policy if it collects nothing?**
+Yes. Google Play requires a privacy policy for apps that target children, and it should clearly say what is and isn't collected, including what third-party SDKs like ad networks collect.
+
+**Is Flutter a good choice for kids' apps and games?**
+For learning apps with tiles, animations, sounds and simple games, yes. Flutter draws its own UI, so custom, colourful designs are easy, and one codebase covers Android and iOS. For heavy 3D games, a game engine is a better fit.
+
+### 10 Dart features every Flutter developer should know, with code examples
+
+URL: https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know · Published: 2026-12-07
+
+Records, patterns, sealed classes, extension types, dot shorthands and more: ten Dart features that make Flutter code shorter and safer, with examples.
+
+**Which Dart version do I need for these features?**
+Records, patterns, sealed classes and class modifiers need Dart 3.0. Extension types need 3.3, null-aware elements need 3.8 and dot shorthands need 3.10. Set the matching lower bound in the environment: sdk: constraint in pubspec.yaml.
+
+**Should I use records or classes for my models?**
+Use classes for anything that represents a real thing in your app, such as a product, an order or a user, especially if it's serialised to JSON. Use records for short-lived, local results like a pair of totals returned from a function.
+
+**Are sealed classes the same as enums?**
+No. An enum has a fixed set of values with the same fields. A sealed class has a fixed set of subtypes, and each subtype can carry different data, like a receipt ID for success and a reason for failure.
+
+### Building a FastAPI backend for a Flutter app: project structure, auth and API design
+
+URL: https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app · Published: 2026-12-07
+
+How I structure a FastAPI backend for Flutter apps: folders, JWT access and refresh tokens, Pydantic schemas, errors, pagination and a Dart client.
+
+**Is FastAPI fast enough for a production mobile app?**
+For typical business apps, yes. Performance usually depends more on database queries, indexes and caching than on the framework. Profile slow endpoints and fix the queries first.
+
+**FastAPI, Laravel, Node.js or Serverpod: which should I use?**
+All of them work well behind Flutter. FastAPI is great when you want Python, for example for AI and data features; Laravel when you want batteries-included PHP; Node.js for JavaScript teams; and Serverpod when you want Dart end to end.
+
+**Should I use GraphQL instead of REST for a Flutter app?**
+REST is simpler to build, cache and debug, and it's enough for most apps. GraphQL helps when many different screens need different shapes of the same data. Start with REST unless you have that specific problem.
+
+### Firebase vs a custom backend for Flutter apps: how to choose
+
+URL: https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter · Published: 2026-12-07
+
+Should your Flutter app use Firebase or a custom backend with SQL? Compare speed, data model, reporting, security, cost and lock-in, plus a hybrid option.
+
+**Can I start with Firebase and move to a custom backend later?**
+Yes, but plan for it. Keep Firestore access behind repository classes in your app, so only the data layer changes when you migrate. Migrating data and rules still takes real effort, so don't treat it as free.
+
+**Is Firebase secure?**
+Firebase infrastructure is secure, but your app's security depends on your security rules. Rules that are too open are a common cause of data leaks. Test them with the Firebase emulator and keep them as strict as possible.
+
+**Is Supabase a good alternative?**
+Supabase offers a PostgreSQL database with authentication, storage and real-time features, so it sits between Firebase and a fully custom backend. It's worth considering when you want SQL with managed convenience.
+
+### A practical Flutter performance checklist: find and fix jank, slow lists and big builds
+
+URL: https://www.ansariatif.tech/blog/flutter-performance-checklist · Published: 2026-12-07
+
+A step-by-step Flutter performance checklist: profile in the right mode, cut rebuilds, fix slow lists and images, move heavy work off the UI thread.
+
+**Is Flutter slower than native apps?**
+For typical business apps, a well-built Flutter app feels as smooth as a native one. Performance problems in Flutter apps almost always come from the app's own code, like the issues in this checklist, not from the framework itself.
+
+**Why is my Flutter app smooth in the emulator but slow on my phone?**
+The emulator runs on your computer's powerful CPU, and you may also be testing in debug mode. Always test in profile mode on a real device, especially a budget phone.
+
+**Does state management affect performance?**
+The library itself rarely matters. What matters is how much of the tree rebuilds when state changes. Any of the popular options can be fast if each widget listens only to the data it needs.
+
+### Flutter state management: how to choose between Provider, Riverpod and Bloc
+
+URL: https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc · Published: 2026-12-07
+
+Provider, Riverpod or Bloc? A practical way to choose Flutter state management by app size, team, testing and async data, from real project work.
+
+**Is Provider deprecated?**
+No. Provider is not deprecated and still works well. Its author later created Riverpod to solve Provider's limitations, but plenty of production apps run on Provider and there's no need to migrate a working app just because something newer exists.
+
+**Can I use Riverpod and Bloc together?**
+You can, for example using Riverpod for dependency injection and Bloc for screen state. I avoid it unless there's a strong reason, because new developers then need to learn two systems and the boundary between them becomes a source of bugs.
+
+**Is Bloc overkill for a small app?**
+Full Bloc with events usually is. A Cubit is not: it's a small class with methods that emit states, and it keeps the option to move to Bloc later without changing the widgets much.
+
+**Which one is best for beginners?**
+Start with setState, then Provider, so you understand how state flows through the widget tree. After that, learn Riverpod or Bloc depending on what the jobs or projects around you use.
+
+### A practical Flutter testing strategy: what to test with unit, widget and integration tests
+
+URL: https://www.ansariatif.tech/blog/flutter-testing-strategy · Published: 2026-12-07
+
+Which Flutter tests to write and where: unit tests for logic, widget tests for screens, integration tests for key flows, with fakes, mocktail and CI.
+
+**How much test coverage should a Flutter app have?**
+There's no magic number. High coverage of business logic, payments, bookings and data handling matters far more than coverage of simple UI code. Use coverage reports to find untested important code, not as a target in itself.
+
+**Should I use mockito or mocktail?**
+Both work. Mocktail doesn't need code generation, which keeps setup simpler, so I use it in most projects. Hand-written fakes are also fine, and often clearer for repositories.
+
+**Are integration tests worth it for a small app?**
+A few, yes: for sign-in and the main flow that earns the business money. Even two or three integration tests catch problems that unit and widget tests can't, like a broken plugin or a navigation issue on a real device.
+
+### Flutter vs React Native: how I choose for client projects
+
+URL: https://www.ansariatif.tech/blog/flutter-vs-react-native-how-i-choose · Published: 2026-12-07
+
+Flutter or React Native for your app? An honest comparison of UI, performance, team skills, web reuse and long-term upkeep, with how I decide for clients.
+
+**Is Flutter or React Native better for startups?**
+Either works. Pick the one your first developers know best, because shipping and iterating quickly matters more at the start than the framework. If you're hiring from scratch in India, both have good talent pools.
+
+**Can I switch from React Native to Flutter later?**
+Only by rewriting the app's UI and most of its code, since the languages differ. Your backend and APIs stay the same. That's why it's worth choosing carefully at the start.
+
+**Does Flutter feel native on iOS?**
+It can feel very close, but it takes care: using Cupertino-style widgets where appropriate, platform-aware navigation and scrolling behaviour, and testing on real iPhones. Many users won't notice the difference in a well-built app.
+
+### How AI is changing developer jobs: a working developer's view
+
+URL: https://www.ansariatif.tech/blog/how-ai-is-changing-developer-jobs · Published: 2026-12-07
+
+What the 2026 data says about AI and developer jobs, what has changed in my daily work as a Flutter developer, and which skills matter more now.
+
+**Will AI replace software developers?**
+The 2026 data doesn't show that. It shows AI writing more first drafts, fewer entry-level openings and more demand for experienced developers and AI-related roles. The job is shifting towards judgement, review and ownership rather than disappearing.
+
+**Should junior developers avoid AI tools while learning?**
+Not avoid, but delay and limit. Learn to solve problems yourself first, then use AI to go faster. If you only ever accept AI suggestions, you won't build the judgement needed to spot when they're wrong.
+
+**Is it still worth learning Flutter in 2026?**
+Yes, if you enjoy building apps. Businesses still need mobile apps built, maintained and connected to their systems, and AI makes a skilled Flutter developer faster rather than unnecessary. Combine it with backend and AI integration skills to stand out.
+
+### Practical ways developers can earn money with AI (without the hype)
+
+URL: https://www.ansariatif.tech/blog/make-money-with-ai-as-a-developer · Published: 2026-12-07
+
+Realistic ways developers can earn with AI: freelance AI integration, booking bots, AI app features and automation retainers, plus pricing and the risks.
+
+**Can I earn with AI without coding?**
+Some people do, through services like content writing, design or consulting. This post focuses on developers, because coding skills let you build things that are harder to copy, such as integrations, bots and automations connected to a business's real systems.
+
+**How long does it take to get the first AI client?**
+There's no reliable answer. It depends on your existing network, portfolio and the market you target. Developers with existing clients usually find it easiest, because offering AI features to people who already trust you is a smaller step than finding new clients.
+
+**Which AI skills are most in demand for freelancers?**
+From the requests I see: integrating model APIs into existing apps and backends, building assistants that use a business's own data, document extraction, and automation that connects AI to tools like WhatsApp, email, spreadsheets and CRMs. Solid backend and security skills make all of these more valuable.
+
+**Is building AI chatbots still worth it?**
+Generic chatbots, no. Bots that are connected to a business's real data and actions, like checking availability, booking, or looking up an order, still solve real problems, and they need ongoing maintenance that clients will pay for.
+
+### Multi-tenant SaaS architecture: lessons from building a salon booking platform
+
+URL: https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons · Published: 2026-12-07
+
+How to design a multi-tenant SaaS: tenant isolation in the database, per-tenant settings, roles, time zones, billing and onboarding, from a salon platform.
+
+**Should I start with a database per tenant for security?**
+Usually not. A shared database with a central tenant filter, row-level security and leak tests is secure enough for most SaaS products and far cheaper to run. Offer a dedicated database later as a premium option if large customers require it.
+
+**Which backend stack is best for a multi-tenant SaaS?**
+Any mainstream stack works: Laravel, FastAPI, Node.js or Serverpod with PostgreSQL. What matters more is enforcing tenant isolation in one place and testing it. Pick the stack your team knows best.
+
+**How do I handle a customer with many branches?**
+Model branches as children of the tenant. Users belong to the tenant and get access to specific branches. Reports can then be per branch or across the whole business.
+
+### Building an offline-first POS and inventory app in Flutter
+
+URL: https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app · Published: 2026-12-07
+
+How to build a Flutter POS and inventory app that keeps selling without internet: a local database, an outbox, stock as movements and safe sync.
+
+**Which local database is best for a Flutter POS app?**
+I prefer SQLite through drift for POS and inventory apps, because the data is relational (sales, lines, products, movements) and you need transactions and real queries for reports. Key-value stores are fine for settings, but not for billing data.
+
+**Can Firebase handle offline sales instead?**
+Cloud Firestore has offline persistence and syncs automatically, which can work for simpler apps. For a POS with strict stock rules, reports and accounting exports, I usually prefer my own backend with SQL, for the reasons in Firebase vs a custom backend.
+
+**How long can a device stay offline?**
+Technically as long as it has storage. In practice, set a policy with the business, for example a warning after a day without sync, because an offline device can't receive price changes and its sales aren't in central reports yet.
+
+### How to publish a Flutter app on Google Play: a complete checklist
+
+URL: https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist · Published: 2026-12-07
+
+Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.
+
+**How long does Google Play review take?**
+It varies by app and account. Simple updates are often reviewed quickly, while new apps, apps for children and apps with sensitive permissions can take several days or longer. Plan launches with a buffer.
+
+**Do I need a Mac to publish a Flutter app on Google Play?**
+No. You can build and publish Android apps from Windows, macOS or Linux. You need a Mac only for building and publishing the iOS version on the App Store.
+
+**Can I change the package name after publishing?**
+No. The application ID is permanent for that listing. Changing it means publishing a new app, and existing users won't get it as an update.
+
+### RAG explained for app developers: add "ask your documents" to your app
+
+URL: https://www.ansariatif.tech/blog/rag-explained-for-app-developers · Published: 2026-12-07
+
+Retrieval-augmented generation in plain terms: chunking, embeddings, pgvector search, answers with sources, permissions and testing, with a simple setup.
+
+**Is RAG better than fine-tuning?**
+They solve different problems. RAG gives the model facts at question time and is easy to update. Fine-tuning changes the model's behaviour or style and is harder to update. For answering questions from company documents, RAG is usually the right first choice.
+
+**Can RAG stop the model from making things up?**
+It reduces it a lot, but not to zero. Instruct the model to answer only from sources and to say when it doesn't know, show citations, and test with questions whose answers aren't in your documents to check it refuses properly.
+
+**How much does a RAG system cost to run?**
+Costs come from creating embeddings (mostly once, plus updates), storing vectors, and the model calls for each question. Sending a few relevant chunks instead of whole documents keeps per-question costs down. Estimate from your expected number of questions per month.
+
+### How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming
+
+URL: https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely · Published: 2026-12-07
+
+Never ship an AI API key in your Flutter app. Use a backend proxy with auth, rate limits and cost caps, then stream replies to the app, with code.
+
+**Can I use Firebase or a serverless function as the backend?**
+Yes. A Cloud Function, a serverless function or any small server can act as the proxy, as long as it verifies the user, keeps the key secret, limits usage and streams the response. Use whatever your app already runs on.
+
+**Is it safe to store the API key with --dart-define or an .env file in the app?**
+No. Both end up inside the compiled app, where they can be extracted. They're fine for non-secret configuration, like your backend's URL, but not for provider API keys.
+
+**Which model should I use for a chat feature in my app?**
+Start with a mid-sized, cheaper model, test it on real user questions, and move up only if quality isn't good enough. Keep the model name in server configuration so you can change it without an app update.
+
+### Using the WhatsApp Business API for bookings and notifications: a developer's guide
+
+URL: https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications · Published: 2026-12-07
+
+Send booking confirmations and reminders with the WhatsApp Business Platform: templates, the 24-hour window, webhooks, opt-in and per-message pricing.
+
+**Can I send bulk promotional messages with the API?**
+You can send marketing templates to customers who opted in to receive them, within your messaging limits and WhatsApp's policies. Sending unwanted promotions quickly leads to blocks and lower quality ratings, so be selective.
+
+**Do I need a separate phone number for the API?**
+Plan on a dedicated business number for the platform and check Meta's current onboarding options for numbers already used in the WhatsApp Business app. The number must be able to receive a verification code during setup.
+
+**Can a WhatsApp bot handle bookings fully automatically?**
+Yes, if it's connected to the real booking system and can check availability and create bookings through your backend. Keep an easy handover to staff for unusual requests and complaints.
+
 ### Razorpay in Flutter: orders, checkout, signature verification and webhooks
 
 URL: https://www.ansariatif.tech/blog/razorpay-flutter-integration · Published: 2026-11-14

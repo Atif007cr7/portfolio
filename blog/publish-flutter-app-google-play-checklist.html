@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publish a Flutter App on Google Play: Checklist | Atif</title>
+  <meta name="description" content="Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Publish a Flutter App on Google Play: Checklist | Atif">
+  <meta property="og:description" content="Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/publish-flutter-app-google-play-checklist/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Google Play publishing checklist cover for Flutter apps: sign the app bundle, run closed testing, complete the policy forms and release">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Google Play">
+  <meta property="article:tag" content="Mobile apps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Publish a Flutter App on Google Play: Checklist | Atif">
+  <meta name="twitter:description" content="Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/publish-flutter-app-google-play-checklist/cover.png">
+  <meta name="twitter:image:alt" content="Google Play publishing checklist cover for Flutter apps: sign the app bundle, run closed testing, complete the policy forms and release">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist#article",
+      "headline": "How to publish a Flutter app on Google Play: a complete checklist",
+      "description": "Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.",
+      "url": "https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/publish-flutter-app-google-play-checklist/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Flutter",
+        "Google Play",
+        "Mobile apps"
+      ],
+      "wordCount": 1452,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How long does Google Play review take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It varies by app and account. Simple updates are often reviewed quickly, while new apps, apps for children and apps with sensitive permissions can take several days or longer. Plan launches with a buffer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a Mac to publish a Flutter app on Google Play?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. You can build and publish Android apps from Windows, macOS or Linux. You need a Mac only for building and publishing the iOS version on the App Store."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I change the package name after publishing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The application ID is permanent for that listing. Changing it means publishing a new app, and existing users won't get it as an update."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to publish a Flutter app on Google Play: a complete checklist",
+          "item": "https://www.ansariatif.tech/blog/publish-flutter-app-google-play-checklist"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Flutter · Google Play · Mobile apps</p>
+          <h1 class="post-h1">How to publish a Flutter app on Google Play: a complete checklist</h1>
+          <p class="post-dek">Publish a Flutter app on Google Play step by step: signing, app bundle, target API level, closed testing, Data safety, privacy policy and account deletion.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/publish-flutter-app-google-play-checklist/cover.png" alt="Google Play publishing checklist cover for Flutter apps: sign the app bundle, run closed testing, complete the policy forms and release" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#before-you-start-the-developer-account">Before you start: the developer account</a></li><li><a href="#step-1-set-the-app-s-identity">Step 1: set the app's identity</a></li><li><a href="#step-2-check-the-target-api-level">Step 2: check the target API level</a></li><li><a href="#step-3-create-an-upload-key-and-sign-the-release">Step 3: create an upload key and sign the release</a></li><li><a href="#step-4-build-the-app-bundle">Step 4: build the app bundle</a></li><li><a href="#step-5-create-the-app-in-play-console">Step 5: create the app in Play Console</a></li><li><a href="#step-6-the-store-listing">Step 6: the store listing</a></li><li><a href="#step-7-testing-tracks">Step 7: testing tracks</a></li><li><a href="#step-8-release-to-production">Step 8: release to production</a></li><li><a href="#step-9-after-launch">Step 9: after launch</a></li><li><a href="#common-rejection-reasons-i-ve-seen">Common rejection reasons I've seen</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>To publish a Flutter app on Google Play, you build a signed Android App Bundle with <code>flutter build appbundle</code>, create the app in Play Console, complete the store listing and policy forms (privacy policy, Data safety, content rating, target audience), upload the bundle to a testing track, and then promote it to production. New personal developer accounts must first run a closed test with at least 12 testers for 14 days.</p>
+<p>I've published and updated Flutter apps on Google Play for clients and for myself, including a children's app under the stricter Families policy. This is the checklist I follow, in order.</p>
+<h2 id="before-you-start-the-developer-account">Before you start: the developer account</h2>
+<p>You need a Google Play developer account, either personal or organisation. Organisation accounts need business verification details. Decide this carefully: apps are tied to the account, and moving them later takes effort. For a client's business app, the app should usually live in the client's own organisation account, with you added as a user.</p>
+<h3 id="the-closed-testing-requirement-for-new-personal-accounts">The closed testing requirement for new personal accounts</h3>
+<p>According to Google's Play Console Help, personal developer accounts created after 13 November 2023 must run a closed test with <strong>a minimum of 12 testers who have been opted in continuously for at least 14 days</strong> before they can apply for production access (<a href="https://support.google.com/googleplay/android-developer/answer/14151465" target="_blank" rel="noopener">Google Play Console Help</a>). Plan for this: line up testers early, and give them a reason to actually use the app, because Google also asks about your testing when you apply.</p>
+<h2 id="step-1-set-the-app-s-identity">Step 1: set the app's identity</h2>
+<ul><li><strong>Application ID:</strong> set <code>applicationId</code> in <code>android/app/build.gradle</code> (or <code>build.gradle.kts</code>), for example <code>com.yourcompany.yourapp</code>. It can never change after publishing.</li><li><strong>App name and icon:</strong> set the label in <code>AndroidManifest.xml</code> and generate adaptive icons for all densities.</li><li><strong>Version:</strong> in <code>pubspec.yaml</code>, <code>version: 1.0.0+1</code> means version name 1.0.0 and version code 1. Every upload needs a higher version code.</li></ul>
+<h2 id="step-2-check-the-target-api-level">Step 2: check the target API level</h2>
+<p>Google Play requires apps to target a recent Android API level. Google's <a href="https://support.google.com/googleplay/android-developer/answer/11926878" target="_blank" rel="noopener">target API level requirements page</a> says that from 31 August 2026, new apps and app updates must target Android 16 (API level 36) or higher. Check <code>targetSdk</code> in your app's Gradle file. Flutter templates often read it from Flutter's defaults, so confirm the actual value with your Flutter version, and test the app on an Android 16 device or emulator.</p>
+<h2 id="step-3-create-an-upload-key-and-sign-the-release">Step 3: create an upload key and sign the release</h2>
+<p>Create a keystore once and keep it safe, with a backup outside your laptop:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Terminal</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="bash"><code><span class="tok-fn">keytool</span> <span class="tok-attr">-genkey</span> <span class="tok-attr">-v</span> <span class="tok-attr">-keystore</span> ~/upload-keystore.jks <span class="tok-attr">-keyalg</span> RSA \
+  <span class="tok-attr">-keysize</span> 2048 <span class="tok-attr">-validity</span> 10000 <span class="tok-attr">-alias</span> upload</code></pre></div>
+<p>Reference it from a <code>key.properties</code> file that is <strong>not</strong> committed to Git, and configure the release signing config in Gradle as described in Flutter's Android deployment docs. Enrol in <strong>Play App Signing</strong> (the default for new apps): Google keeps the app signing key, and you sign uploads with your upload key. If you lose the upload key, Google can reset it; if you managed the app signing key yourself and lost it, you couldn't update the app.</p>
+<h2 id="step-4-build-the-app-bundle">Step 4: build the app bundle</h2>
+<div class="code"><div class="code-bar"><span class="code-lang">Terminal</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="bash"><code><span class="tok-fn">flutter</span> build appbundle <span class="tok-attr">--release</span></code></pre></div>
+<p>The output is <code>build/app/outputs/bundle/release/app-release.aab</code>. Google Play needs app bundles for new apps; it generates optimised APKs for each device from it.</p>
+<p>Before uploading, install a release build on a real device and test the main flows. Release mode can reveal problems that debug mode hides, such as code shrinking removing classes a plugin needs, or a missing internet permission.</p>
+<h2 id="step-5-create-the-app-in-play-console">Step 5: create the app in Play Console</h2>
+<p>Create the app, choose the default language, app or game, and free or paid. <strong>Free can't be changed to paid later</strong>, so decide carefully.</p>
+<p>Then work through the <strong>Set up your app</strong> section of the dashboard. The main items:</p>
+<h3 id="privacy-policy">Privacy policy</h3>
+<p>Every app needs a privacy policy URL that accurately describes what the app collects, including what third-party SDKs such as ads, analytics and crash reporting collect. Host it on your website, not in a document-sharing link. Write it to match the app, not from a generic template. For example, my <a href="/privacy-policy">ABC Fun Land privacy policy</a> states exactly what the kids' app does and doesn't collect.</p>
+<h3 id="app-access">App access</h3>
+<p>If parts of the app need a login, give the reviewers working test credentials and clear instructions. Missing credentials are one of the most common reasons for rejection.</p>
+<h3 id="ads">Ads</h3>
+<p>Declare whether the app contains ads. This shows as &quot;Contains ads&quot; on the store listing.</p>
+<h3 id="content-rating">Content rating</h3>
+<p>Fill in the questionnaire honestly. The rating is generated from your answers.</p>
+<h3 id="target-audience-and-content">Target audience and content</h3>
+<p>Choose the age groups. If you include children, the Families policy applies, with extra rules for ads, content and data. I wrote about what that means in practice in <a href="/blog/build-kids-learning-app-flutter">building a kids' learning app in Flutter</a>.</p>
+<h3 id="data-safety">Data safety</h3>
+<p>Declare what data the app collects and shares, why, and whether it's encrypted in transit and can be deleted. This must match your privacy policy and what your SDKs actually do. Check each SDK's documentation for its Data safety guidance.</p>
+<h3 id="account-deletion">Account deletion</h3>
+<p>If your app lets users create an account, Google Play's User Data policy requires you to let users request deletion of their account and associated data, both from inside the app and through a web link that works without reinstalling the app. You enter that link in the Data safety form. A simple web page with a request form or email address is enough, as long as it actually leads to deletion.</p>
+<h3 id="government-financial-health-and-other-declarations">Government, financial, health and other declarations</h3>
+<p>Depending on your app's category, there may be extra declarations, such as for health apps, financial features or apps using sensitive permissions like location in the background. Answer only what applies, and remove any permission you don't need.</p>
+<h2 id="step-6-the-store-listing">Step 6: the store listing</h2>
+<ul><li><strong>Short description</strong> and <strong>full description</strong>: describe what the app does in plain words. Don't stuff keywords or mention other apps.</li><li><strong>App icon:</strong> 512×512 PNG.</li><li><strong>Feature graphic:</strong> 1024×500.</li><li><strong>Screenshots:</strong> real screenshots of the app for phones, and tablets if you support them.</li><li><strong>Category and contact details:</strong> a support email is required.</li></ul>
+<p>Make sure screenshots and descriptions match the actual app. Misleading listings are a policy violation.</p>
+<h2 id="step-7-testing-tracks">Step 7: testing tracks</h2>
+<p>Play Console has internal testing, closed testing and open testing tracks before production.</p>
+<ul><li><strong>Internal testing</strong> is fast and good for your own team.</li><li><strong>Closed testing</strong> is required for new personal accounts, as described above, and useful for any app.</li><li><strong>Pre-launch report:</strong> Google runs your app on test devices and reports crashes, accessibility issues and security warnings. Read it.</li></ul>
+<h2 id="step-8-release-to-production">Step 8: release to production</h2>
+<p>When testing is done, create a production release, add release notes, and choose a <strong>staged rollout</strong>, for example starting with a small percentage of users. If crash reports look fine, increase it. If something goes wrong, you can halt the rollout.</p>
+<p>Review times vary. New apps and apps for children can take longer, so don't plan a launch event for the day you submit.</p>
+<h2 id="step-9-after-launch">Step 9: after launch</h2>
+<ul><li>Watch <strong>Android vitals</strong> for crashes and ANRs (app not responding)</li><li>Reply to reviews, especially negative ones, politely and with a fix</li><li>Keep the target API level current every year</li><li>Update the Data safety form whenever you add an SDK or start collecting new data</li></ul>
+<h2 id="common-rejection-reasons-i-ve-seen">Common rejection reasons I've seen</h2>
+<ul><li>Login required but no test account provided</li><li>Privacy policy missing, generic, or not matching the Data safety form</li><li>A permission requested without a clear need, such as SMS or background location</li><li>Store listing that mentions features the app doesn't have</li><li>Children's apps using an ad SDK or ad settings not suitable for children</li></ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-long-does-google-play-review-take">How long does Google Play review take?</h3>
+<p>It varies by app and account. Simple updates are often reviewed quickly, while new apps, apps for children and apps with sensitive permissions can take several days or longer. Plan launches with a buffer.</p>
+<h3 id="do-i-need-a-mac-to-publish-a-flutter-app-on-google-play">Do I need a Mac to publish a Flutter app on Google Play?</h3>
+<p>No. You can build and publish Android apps from Windows, macOS or Linux. You need a Mac only for building and publishing the iOS version on the App Store.</p>
+<h3 id="can-i-change-the-package-name-after-publishing">Can I change the package name after publishing?</h3>
+<p>No. The application ID is permanent for that listing. Changing it means publishing a new app, and existing users won't get it as an update.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Publishing a Flutter app on Google Play is mostly careful paperwork around a signed app bundle: the right target API level, safe signing keys, honest policy forms, a real privacy policy and account deletion, plus the closed test for new personal accounts. Do it in order, test the release build on real devices, and use a staged rollout.</p>
+<p>If you'd rather have the app built and published for you, see my <a href="/mobile-app-development">mobile app development</a> and <a href="/flutter-development">Flutter development</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/build-kids-learning-app-flutter"><span class="small-caps">Flutter · Google Play · Mobile apps</span><strong>Building a kids' learning app in Flutter: design, privacy and Google Play Families</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/flutter-vs-react-native-how-i-choose"><span class="small-caps">Flutter · Mobile apps</span><strong>Flutter vs React Native: how I choose for client projects</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/dart-features-every-flutter-developer-should-know"><span class="small-caps">Dart · Flutter</span><strong>10 Dart features every Flutter developer should know, with code examples</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/mobile-app-development"><span>Mobile app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

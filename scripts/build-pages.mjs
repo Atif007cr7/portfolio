@@ -47,9 +47,9 @@ const fmtDate = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { 
 // One Markdown file per post: content/blog/<slug>.md, images in assets/blog/<slug>/.
 // The syntax is documented in scripts/markdown.mjs. Add `draft: true` to keep a post out of the build.
 const BLOG = {
-  title: "Flutter, Dart & Backend Development Blog | Atif",
-  description: "Hands-on tutorials on Flutter, Dart, Serverpod, BLoC and backend development, written for students and developers by freelance developer Ansari Mohd Atif.",
-  h1: "Hands-on Flutter and backend tutorials",
+  title: "Flutter, AI & Backend Development Blog | Atif",
+  description: "Tutorials and practical guides on Flutter, Dart, backend development, AI and automation, written from real project work by developer Ansari Mohd Atif.",
+  h1: "Flutter, AI and backend development articles",
 };
 const BLOG_SRC = join(ROOT, "content/blog");
 const posts = (existsSync(BLOG_SRC) ? readdirSync(BLOG_SRC) : [])
@@ -377,7 +377,9 @@ function postPage(p) {
   const r = p.rendered;
   const url = SITE + p.path;
   const [cw, ch] = imageSize(join(ROOT, p.cover));
-  const others = posts.filter((o) => o !== p).slice(0, 3);
+  // "Read next": the posts sharing the most tags, newest first among equals (posts is already sorted that way).
+  const shared = (o) => o.tags.filter((t) => p.tags.includes(t)).length;
+  const others = posts.filter((o) => o !== p).map((o, i) => ({ o, i, n: shared(o) })).sort((a, b) => b.n - a.n || a.i - b.i).slice(0, 3).map(({ o }) => o);
   const faqs = htmlFaqs(r.html);
   const schema = {
     "@context": "https://schema.org",
@@ -512,7 +514,7 @@ function blogIndex() {
       <div class="wrap">
         <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></nav>
         <h1 class="sp-h1">${esc(BLOG.h1)}</h1>
-        <div class="sp-intro"><p>Step-by-step guides on Flutter, Dart, Serverpod, state management and APIs. Each one builds something real and explains why the code is shaped the way it is. They're written for students and developers who learn by building.</p></div>${tags.length ? `
+        <div class="sp-intro"><p>Tutorials, checklists and practical guides on Flutter, Dart, backends, AI and business automation, plus AI news roundups for developers. They're written from real project work, for developers who learn by building and for businesses planning an app or an AI feature.</p></div>${tags.length ? `
         <ul class="sp-stack" aria-label="Topics">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
       </div>
     </section>

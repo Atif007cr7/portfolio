@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RAG Explained for App Developers | Atif</title>
+  <meta name="description" content="Retrieval-augmented generation in plain terms: chunking, embeddings, pgvector search, answers with sources, permissions and testing, with a simple setup.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/rag-explained-for-app-developers">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="RAG Explained for App Developers | Atif">
+  <meta property="og:description" content="Retrieval-augmented generation in plain terms: chunking, embeddings, pgvector search, answers with sources, permissions and testing, with a simple setup.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/rag-explained-for-app-developers">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/rag-explained-for-app-developers/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RAG explained cover showing documents split into chunks, turned into embeddings, searched for a question and passed to the model with sources">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="AI">
+  <meta property="article:tag" content="RAG">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RAG Explained for App Developers | Atif">
+  <meta name="twitter:description" content="Retrieval-augmented generation in plain terms: chunking, embeddings, pgvector search, answers with sources, permissions and testing, with a simple setup.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/rag-explained-for-app-developers/cover.png">
+  <meta name="twitter:image:alt" content="RAG explained cover showing documents split into chunks, turned into embeddings, searched for a question and passed to the model with sources">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/rag-explained-for-app-developers#article",
+      "headline": "RAG explained for app developers: add \"ask your documents\" to your app",
+      "description": "Retrieval-augmented generation in plain terms: chunking, embeddings, pgvector search, answers with sources, permissions and testing, with a simple setup.",
+      "url": "https://www.ansariatif.tech/blog/rag-explained-for-app-developers",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/rag-explained-for-app-developers",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/rag-explained-for-app-developers/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "AI",
+        "RAG",
+        "Backend"
+      ],
+      "wordCount": 1286,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/rag-explained-for-app-developers#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is RAG better than fine-tuning?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They solve different problems. RAG gives the model facts at question time and is easy to update. Fine-tuning changes the model's behaviour or style and is harder to update. For answering questions from company documents, RAG is usually the right first choice."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can RAG stop the model from making things up?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It reduces it a lot, but not to zero. Instruct the model to answer only from sources and to say when it doesn't know, show citations, and test with questions whose answers aren't in your documents to check it refuses properly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does a RAG system cost to run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Costs come from creating embeddings (mostly once, plus updates), storing vectors, and the model calls for each question. Sending a few relevant chunks instead of whole documents keeps per-question costs down. Estimate from your expected number of questions per month."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/rag-explained-for-app-developers#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "RAG explained for app developers: add \"ask your documents\" to your app",
+          "item": "https://www.ansariatif.tech/blog/rag-explained-for-app-developers"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">AI · RAG · Backend</p>
+          <h1 class="post-h1">RAG explained for app developers: add &quot;ask your documents&quot; to your app</h1>
+          <p class="post-dek">Retrieval-augmented generation in plain terms: chunking, embeddings, pgvector search, answers with sources, permissions and testing, with a simple setup.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>6 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/rag-explained-for-app-developers/cover.png" alt="RAG explained cover showing documents split into chunks, turned into embeddings, searched for a question and passed to the model with sources" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#why-not-just-ask-the-model">Why not just ask the model?</a></li><li><a href="#do-you-even-need-rag">Do you even need RAG?</a></li><li><a href="#the-pieces-of-a-rag-system">The pieces of a RAG system</a></li><li><a href="#permissions-the-part-people-forget">Permissions: the part people forget</a></li><li><a href="#keeping-the-index-fresh">Keeping the index fresh</a></li><li><a href="#measuring-quality">Measuring quality</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#putting-it-in-a-mobile-or-web-app">Putting it in a mobile or web app</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>Retrieval-augmented generation (RAG) lets an AI model answer questions using your own documents. When a user asks something, your backend searches your documents for the most relevant passages, adds them to the prompt, and asks the model to answer using only those passages and to cite them. The model doesn't need to be retrained; it just reads the right information at the right time.</p>
+<p>This is how you build features like &quot;ask our help centre&quot;, &quot;search our policies&quot; or &quot;chat with the product manual&quot; inside an app. In this post I explain each piece in plain terms, with a simple architecture you can build on PostgreSQL.</p>
+<h2 id="why-not-just-ask-the-model">Why not just ask the model?</h2>
+<p>A general model doesn't know your company's policies, your product's latest prices or your internal procedures. If you ask anyway, it may answer confidently and wrongly. RAG fixes that by giving the model the facts it needs for each question, and it makes answers checkable because you can show the sources.</p>
+<h2 id="do-you-even-need-rag">Do you even need RAG?</h2>
+<p>Before building anything, check the size of your content. Some current models accept very large inputs; Google's Gemini 4 Neon, for example, lists a 1 million token context window. If all your documents fit comfortably in the prompt, and they don't change per user, you might simply include them, using prompt caching if your provider supports it to reduce cost.</p>
+<p>RAG becomes worthwhile when:</p>
+<ul><li>The content is too large to send with every question</li><li>Different users may see different documents</li><li>The content changes often</li><li>You want to show exactly which source an answer came from</li><li>Cost per question matters, because sending less text costs less</li></ul>
+<h2 id="the-pieces-of-a-rag-system">The pieces of a RAG system</h2>
+<h3 id="1-ingestion-get-the-text-out">1. Ingestion: get the text out</h3>
+<p>Collect your documents (PDFs, web pages, help articles, database records) and extract clean text. This step is unglamorous and decides a lot of the quality. Remove menus, footers and repeated headers. Keep titles, headings and the source URL or file name for every piece.</p>
+<h3 id="2-chunking-split-into-passages">2. Chunking: split into passages</h3>
+<p>Split the text into chunks of a few paragraphs each. Chunks that are too small lose context; chunks that are too large dilute the search and waste prompt space. Split along headings and paragraphs rather than at a fixed character count, and include the document title and section heading with each chunk so it makes sense on its own.</p>
+<h3 id="3-embeddings-turn-text-into-vectors">3. Embeddings: turn text into vectors</h3>
+<p>An embedding model converts text into a list of numbers (a vector) that represents its meaning. Texts with similar meaning get vectors that are close together. You create one embedding per chunk and store it. Use the same embedding model for chunks and for questions, otherwise the vectors aren't comparable.</p>
+<h3 id="4-storage-a-vector-index">4. Storage: a vector index</h3>
+<p>You need a database that can find the nearest vectors quickly. If you already use PostgreSQL, the <a href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector</a> extension adds a vector column type and similarity search, so your chunks, their metadata and your app data live in one database:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sql</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="sql"><code>CREATE EXTENSION IF NOT EXISTS vector;
+
+CREATE TABLE doc_chunks (
+  id          uuid PRIMARY KEY,
+  tenant_id   uuid NOT NULL,
+  source_url  text NOT NULL,
+  title       text NOT NULL,
+  content     text NOT NULL,
+  embedding   vector(1024) NOT NULL   -- size depends on the embedding model
+);</code></pre></div>
+<p>Dedicated vector databases exist too, and they make sense at large scale. For most business apps, PostgreSQL with pgvector is simpler to run and enough.</p>
+<h3 id="5-retrieval-find-the-relevant-chunks">5. Retrieval: find the relevant chunks</h3>
+<p>When a question comes in, embed it and find the closest chunks, filtered by what the user may see:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">sql</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="sql"><code>SELECT id, title, source_url, content
+FROM doc_chunks
+WHERE tenant_id = $1
+ORDER BY embedding &lt;=&gt; $2      -- cosine distance to the question's embedding
+LIMIT 6;</code></pre></div>
+<p>Vector search is good at meaning but can miss exact terms like product codes, error numbers or names. Combining it with ordinary keyword search, sometimes called hybrid search, usually improves results noticeably.</p>
+<h3 id="6-generation-answer-from-the-sources">6. Generation: answer from the sources</h3>
+<p>Build a prompt with the retrieved chunks and clear instructions:</p>
+<div class="code"><div class="code-bar"><span class="code-lang"></span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="text"><code>Answer the user's question using only the sources below.
+If the sources don't contain the answer, say you don't know and suggest contacting support.
+Cite sources as [1], [2] after the sentences they support.
+
+[1] Refund policy, section 2: ...
+[2] Shipping FAQ: ...
+
+Question: Can I return an item after 10 days?</code></pre></div>
+<p>Show the cited sources in the app as links, so users can check the answer. This one feature does a lot for trust.</p>
+<h2 id="permissions-the-part-people-forget">Permissions: the part people forget</h2>
+<p>If different users can see different documents, the retrieval step must filter by permission <strong>before</strong> anything reaches the model. Never retrieve everything and ask the model to &quot;only use documents the user is allowed to see&quot;; the model can't enforce access control. Store tenant, team or role information with each chunk, and filter in the SQL query, exactly like any other data access. I cover tenant isolation in more depth in <a href="/blog/multi-tenant-saas-architecture-lessons">multi-tenant SaaS architecture lessons</a>.</p>
+<h2 id="keeping-the-index-fresh">Keeping the index fresh</h2>
+<p>Documents change. Plan for:</p>
+<ul><li>Re-ingesting a document when it's edited, and deleting its old chunks</li><li>Removing chunks when a document is deleted or unpublished</li><li>Re-embedding everything if you switch embedding models</li></ul>
+<p>Store a content hash per document so you only re-embed what actually changed.</p>
+<h2 id="measuring-quality">Measuring quality</h2>
+<p>Don't judge a RAG system by trying a few questions. Build a test set of real questions with the expected answer and the document it should come from. Then measure two things separately:</p>
+<ol><li><strong>Retrieval:</strong> did the right chunk appear in the results?</li><li><strong>Answer:</strong> was the answer correct, complete and supported by the sources?</li></ol>
+<p>When answers are wrong, it's usually retrieval, not the model. Fix chunking, add keyword search or improve the documents before changing models. Re-run the test set after every change.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li><strong>Skipping text cleanup.</strong> Garbage in the chunks, like repeated headers or broken tables, means garbage in the answers.</li><li><strong>Chunks with no context.</strong> A chunk that says &quot;this applies within 30 days&quot; is useless without knowing which policy it belongs to. Prefix each chunk with its document title and heading.</li><li><strong>Filtering permissions in the prompt.</strong> Access control must happen in the database query.</li><li><strong>Only vector search.</strong> Exact codes, names and numbers often need keyword search too.</li><li><strong>No &quot;I don't know&quot;.</strong> Without explicit instructions and testing, the model may answer from general knowledge when the sources don't cover a question.</li><li><strong>Never re-testing.</strong> Content and models change, so re-run your test set regularly.</li></ul>
+<h2 id="putting-it-in-a-mobile-or-web-app">Putting it in a mobile or web app</h2>
+<p>The app never talks to the model or the vector database directly. It sends the question to your backend with the user's token; the backend checks permissions, retrieves, calls the model and streams the answer with its sources. That's the same secure pattern I describe in <a href="/blog/use-llm-api-in-flutter-app-securely">adding an LLM API to a Flutter app securely</a>.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-rag-better-than-fine-tuning">Is RAG better than fine-tuning?</h3>
+<p>They solve different problems. RAG gives the model facts at question time and is easy to update. Fine-tuning changes the model's behaviour or style and is harder to update. For answering questions from company documents, RAG is usually the right first choice.</p>
+<h3 id="can-rag-stop-the-model-from-making-things-up">Can RAG stop the model from making things up?</h3>
+<p>It reduces it a lot, but not to zero. Instruct the model to answer only from sources and to say when it doesn't know, show citations, and test with questions whose answers aren't in your documents to check it refuses properly.</p>
+<h3 id="how-much-does-a-rag-system-cost-to-run">How much does a RAG system cost to run?</h3>
+<p>Costs come from creating embeddings (mostly once, plus updates), storing vectors, and the model calls for each question. Sending a few relevant chunks instead of whole documents keeps per-question costs down. Estimate from your expected number of questions per month.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>RAG is a search system plus a model: extract and chunk your documents, embed them, store them with permissions, retrieve the best passages for each question and let the model answer from those, with citations. Most of the quality comes from clean text, good chunking, hybrid search and testing, not from the model choice.</p>
+<p>If you want an &quot;ask your documents&quot; feature in your app or website, see my <a href="/ai-development">AI development</a> and <a href="/backend-development">backend development</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/ai-booking-bot-for-appointment-businesses"><span class="small-caps">AI · Automation · WhatsApp</span><strong>How I build AI booking bots for salons, clinics and other appointment businesses</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/use-llm-api-in-flutter-app-securely"><span class="small-caps">Flutter · AI · Backend</span><strong>How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-automation-small-business-what-to-automate-first"><span class="small-caps">AI · Automation</span><strong>AI automation for small businesses: what to automate first</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/ai-development"><span>AI development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/backend-development"><span>Backend &amp; API development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

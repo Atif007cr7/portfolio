@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter Testing Strategy: Unit, Widget, Integration | Atif</title>
+  <meta name="description" content="Which Flutter tests to write and where: unit tests for logic, widget tests for screens, integration tests for key flows, with fakes, mocktail and CI.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/flutter-testing-strategy">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Flutter Testing Strategy: Unit, Widget, Integration | Atif">
+  <meta property="og:description" content="Which Flutter tests to write and where: unit tests for logic, widget tests for screens, integration tests for key flows, with fakes, mocktail and CI.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/flutter-testing-strategy">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/flutter-testing-strategy/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flutter testing strategy cover showing many fast unit tests, fewer widget tests and a small set of integration tests for critical user flows">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Testing">
+  <meta property="article:tag" content="Dart">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flutter Testing Strategy: Unit, Widget, Integration | Atif">
+  <meta name="twitter:description" content="Which Flutter tests to write and where: unit tests for logic, widget tests for screens, integration tests for key flows, with fakes, mocktail and CI.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/flutter-testing-strategy/cover.png">
+  <meta name="twitter:image:alt" content="Flutter testing strategy cover showing many fast unit tests, fewer widget tests and a small set of integration tests for critical user flows">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/flutter-testing-strategy#article",
+      "headline": "A practical Flutter testing strategy: what to test with unit, widget and integration tests",
+      "description": "Which Flutter tests to write and where: unit tests for logic, widget tests for screens, integration tests for key flows, with fakes, mocktail and CI.",
+      "url": "https://www.ansariatif.tech/blog/flutter-testing-strategy",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/flutter-testing-strategy",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/flutter-testing-strategy/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Flutter",
+        "Testing",
+        "Dart"
+      ],
+      "wordCount": 1322,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/flutter-testing-strategy#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much test coverage should a Flutter app have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There's no magic number. High coverage of business logic, payments, bookings and data handling matters far more than coverage of simple UI code. Use coverage reports to find untested important code, not as a target in itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use mockito or mocktail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both work. Mocktail doesn't need code generation, which keeps setup simpler, so I use it in most projects. Hand-written fakes are also fine, and often clearer for repositories."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are integration tests worth it for a small app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A few, yes: for sign-in and the main flow that earns the business money. Even two or three integration tests catch problems that unit and widget tests can't, like a broken plugin or a navigation issue on a real device."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/flutter-testing-strategy#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A practical Flutter testing strategy: what to test with unit, widget and integration tests",
+          "item": "https://www.ansariatif.tech/blog/flutter-testing-strategy"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Flutter · Testing · Dart</p>
+          <h1 class="post-h1">A practical Flutter testing strategy: what to test with unit, widget and integration tests</h1>
+          <p class="post-dek">Which Flutter tests to write and where: unit tests for logic, widget tests for screens, integration tests for key flows, with fakes, mocktail and CI.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/flutter-testing-strategy/cover.png" alt="Flutter testing strategy cover showing many fast unit tests, fewer widget tests and a small set of integration tests for critical user flows" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#why-bother-testing-a-flutter-app">Why bother testing a Flutter app?</a></li><li><a href="#design-for-testability-first">Design for testability first</a></li><li><a href="#layer-1-unit-tests">Layer 1: unit tests</a></li><li><a href="#layer-2-widget-tests">Layer 2: widget tests</a></li><li><a href="#layer-3-integration-tests">Layer 3: integration tests</a></li><li><a href="#test-data-fakes-and-helpers">Test data, fakes and helpers</a></li><li><a href="#what-not-to-test">What not to test</a></li><li><a href="#run-tests-automatically">Run tests automatically</a></li><li><a href="#when-a-bug-escapes">When a bug escapes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>A practical Flutter testing strategy has three layers: many fast <strong>unit tests</strong> for business logic and state classes, a good number of <strong>widget tests</strong> for screens and their states, and a small set of <strong>integration tests</strong> that run the most important user flows on a real device or emulator. Test the logic where bugs are expensive, keep the slow tests few, and run everything automatically on every push.</p>
+<p>On client projects, I don't aim for a coverage percentage. I aim for confidence that the things which would hurt the business, like payments, bookings, stock and sign-in, can't break silently. Here's how I organise that.</p>
+<h2 id="why-bother-testing-a-flutter-app">Why bother testing a Flutter app?</h2>
+<p>Manual testing catches obvious problems, but not the ones that come back later: a fix in the cart breaks the discount calculation, a refactor changes what happens when the API returns an empty list, a package upgrade changes date formatting. Automated tests catch those in seconds, every time.</p>
+<p>Tests also make AI-assisted coding safer. When an assistant changes code, a good test suite tells you immediately if it broke something, which I talk about in <a href="/blog/ai-coding-assistants-without-shipping-bugs">using AI coding assistants without shipping bugs</a>.</p>
+<h2 id="design-for-testability-first">Design for testability first</h2>
+<p>Testing is easy when the code is structured for it and painful when it isn't. Three habits make the biggest difference:</p>
+<ul><li><strong>Keep logic out of widgets.</strong> Calculations, validation and decisions belong in plain Dart classes, use cases, or state classes (Bloc, Cubit, notifiers), not inside <code>build</code> methods.</li><li><strong>Depend on interfaces.</strong> Screens and state classes should depend on a repository interface, not directly on HTTP or the database. Then tests can pass in a fake.</li><li><strong>Inject dependencies.</strong> Pass dependencies in through constructors or your state management's dependency system, so tests can swap them.</li></ul>
+<p>I describe this layered structure in detail in my <a href="/blog/serverpod-flutter-bloc-clean-architecture">Serverpod, BLoC and clean architecture tutorial</a>.</p>
+<h2 id="layer-1-unit-tests">Layer 1: unit tests</h2>
+<p>Unit tests check one class or function with no Flutter UI. They run in milliseconds, so you can have hundreds.</p>
+<p><strong>What to unit test:</strong></p>
+<ul><li>Calculations: totals, taxes, discounts, stock levels</li><li>Validation rules</li><li>Parsing and mapping JSON to models</li><li>State classes: given these inputs, which states come out?</li><li>Date and time logic, which is a frequent source of bugs</li></ul>
+<div class="code"><div class="code-bar"><span class="code-file">test/cart/cart_totals_test.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">import</span> <span class="tok-str">'package:test/test.dart'</span>;
+
+<span class="tok-kw">void</span> <span class="tok-fn">main</span>() {
+  <span class="tok-fn">group</span>(<span class="tok-str">'CartTotals'</span>, () {
+    <span class="tok-fn">test</span>(<span class="tok-str">'applies GST on the discounted subtotal'</span>, () {
+      <span class="tok-kw">final</span> totals = <span class="tok-type">CartTotals</span>.<span class="tok-fn">from</span>(
+        lines: [<span class="tok-type">CartLine</span>(pricePaise: <span class="tok-num">10000</span>, qty: <span class="tok-num">2</span>)],
+        discountPaise: <span class="tok-num">2000</span>,
+        gstPercent: <span class="tok-num">18</span>,
+      );
+      <span class="tok-fn">expect</span>(totals.subtotalPaise, <span class="tok-num">18000</span>);
+      <span class="tok-fn">expect</span>(totals.taxPaise, <span class="tok-num">3240</span>);
+      <span class="tok-fn">expect</span>(totals.totalPaise, <span class="tok-num">21240</span>);
+    });
+
+    <span class="tok-fn">test</span>(<span class="tok-str">'never goes below zero when the discount is larger than the subtotal'</span>, () {
+      <span class="tok-kw">final</span> totals = <span class="tok-type">CartTotals</span>.<span class="tok-fn">from</span>(
+        lines: [<span class="tok-type">CartLine</span>(pricePaise: <span class="tok-num">500</span>, qty: <span class="tok-num">1</span>)],
+        discountPaise: <span class="tok-num">1000</span>,
+        gstPercent: <span class="tok-num">18</span>,
+      );
+      <span class="tok-fn">expect</span>(totals.totalPaise, <span class="tok-num">0</span>);
+    });
+  });
+}</code></pre></div>
+<p>Notice the second test. The edge cases are where tests earn their keep.</p>
+<h3 id="testing-state-classes">Testing state classes</h3>
+<p>For Bloc and Cubit, the <code>bloc_test</code> package lets you describe &quot;when this happens, expect these states&quot;. With <code>mocktail</code> you can fake the repository without code generation:</p>
+<div class="code"><div class="code-bar"><span class="code-file">test/products/products_bloc_test.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">MockProductRepository</span> <span class="tok-kw">extends</span> <span class="tok-type">Mock</span> <span class="tok-kw">implements</span> <span class="tok-type">ProductRepository</span> {}
+
+<span class="tok-kw">void</span> <span class="tok-fn">main</span>() {
+  <span class="tok-kw">late</span> <span class="tok-type">MockProductRepository</span> repo;
+  <span class="tok-fn">setUp</span>(() =&gt; repo = <span class="tok-type">MockProductRepository</span>());
+
+  <span class="tok-fn">blocTest</span>&lt;<span class="tok-type">ProductsBloc</span>, <span class="tok-type">ProductsState</span>&gt;(
+    <span class="tok-str">'emits loading then loaded when the repository returns products'</span>,
+    setUp: () =&gt; <span class="tok-kw">when</span>(() =&gt; repo.<span class="tok-fn">fetchProducts</span>()).<span class="tok-fn">thenAnswer</span>((_) <span class="tok-kw">async</span> =&gt; [testProduct]),
+    build: () =&gt; <span class="tok-type">ProductsBloc</span>(repo),
+    act: (bloc) =&gt; bloc.<span class="tok-fn">add</span>(<span class="tok-type">ProductsRequested</span>()),
+    expect: () =&gt; [<span class="tok-fn">isA</span>&lt;<span class="tok-type">ProductsLoading</span>&gt;(), <span class="tok-fn">isA</span>&lt;<span class="tok-type">ProductsLoaded</span>&gt;()],
+  );
+
+  <span class="tok-fn">blocTest</span>&lt;<span class="tok-type">ProductsBloc</span>, <span class="tok-type">ProductsState</span>&gt;(
+    <span class="tok-str">'emits failed when the repository throws'</span>,
+    setUp: () =&gt; <span class="tok-kw">when</span>(() =&gt; repo.<span class="tok-fn">fetchProducts</span>()).<span class="tok-fn">thenThrow</span>(<span class="tok-type">Exception</span>(<span class="tok-str">'offline'</span>)),
+    build: () =&gt; <span class="tok-type">ProductsBloc</span>(repo),
+    act: (bloc) =&gt; bloc.<span class="tok-fn">add</span>(<span class="tok-type">ProductsRequested</span>()),
+    expect: () =&gt; [<span class="tok-fn">isA</span>&lt;<span class="tok-type">ProductsLoading</span>&gt;(), <span class="tok-fn">isA</span>&lt;<span class="tok-type">ProductsFailed</span>&gt;()],
+  );
+}</code></pre></div>
+<p>With Riverpod, create a <code>ProviderContainer</code> with overrides for the repository provider and read the provider under test. The idea is the same: real logic, fake data source. I compare the libraries in <a href="/blog/flutter-state-management-provider-riverpod-bloc">Provider vs Riverpod vs Bloc</a>.</p>
+<h2 id="layer-2-widget-tests">Layer 2: widget tests</h2>
+<p>Widget tests render a widget in a test environment, without a device, and let you tap, type and check what's on screen. They're slower than unit tests but still fast.</p>
+<p><strong>What to widget test:</strong></p>
+<ul><li>Each important screen in each state: loading, data, empty and error</li><li>Forms: validation messages appear, the submit button is disabled until the form is valid</li><li>Navigation from a tap to the right screen</li><li>Accessibility basics, such as tappable elements having labels</li></ul>
+<div class="code"><div class="code-bar"><span class="code-file">test/products/products_page_test.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">void</span> <span class="tok-fn">main</span>() {
+  <span class="tok-fn">testWidgets</span>(<span class="tok-str">'shows a retry button when loading fails'</span>, (tester) <span class="tok-kw">async</span> {
+    <span class="tok-kw">final</span> bloc = <span class="tok-type">MockProductsBloc</span>();
+    <span class="tok-kw">when</span>(() =&gt; bloc.state).<span class="tok-fn">thenReturn</span>(<span class="tok-type">ProductsFailed</span>());
+
+    <span class="tok-kw">await</span> tester.<span class="tok-fn">pumpWidget</span>(
+      <span class="tok-type">MaterialApp</span>(
+        home: <span class="tok-type">BlocProvider</span>&lt;<span class="tok-type">ProductsBloc</span>&gt;.<span class="tok-fn">value</span>(value: bloc, child: <span class="tok-kw">const</span> <span class="tok-type">ProductsPage</span>()),
+      ),
+    );
+
+    <span class="tok-fn">expect</span>(find.<span class="tok-fn">text</span>(<span class="tok-str">'Could not load products'</span>), findsOneWidget);
+    <span class="tok-kw">await</span> tester.<span class="tok-fn">tap</span>(find.<span class="tok-fn">text</span>(<span class="tok-str">'Retry'</span>));
+    <span class="tok-fn">verify</span>(() =&gt; bloc.<span class="tok-fn">add</span>(<span class="tok-fn">any</span>(that: <span class="tok-fn">isA</span>&lt;<span class="tok-type">ProductsRequested</span>&gt;()))).<span class="tok-fn">called</span>(<span class="tok-num">1</span>);
+  });
+}</code></pre></div>
+<p>A few tips:</p>
+<ul><li>Use <code>pumpAndSettle</code> carefully; it waits for all animations and can hang on endless ones like progress indicators. Use <code>pump</code> with a duration instead.</li><li>Find widgets by text or by <code>Key</code> for important elements, rather than by type, which breaks easily.</li><li>Test empty and error states. They're often untested and broken in production.</li></ul>
+<h3 id="golden-tests">Golden tests</h3>
+<p>Golden tests compare a screenshot of a widget with a saved reference image. They catch unintended visual changes in design-heavy components. They can be fragile across platforms and font rendering, so I use them only for a few key components, and generate the reference images on the same platform as CI.</p>
+<h2 id="layer-3-integration-tests">Layer 3: integration tests</h2>
+<p>Integration tests run the real app on a device or emulator, using Flutter's <code>integration_test</code> package. They're slow and more fragile, so keep them for the flows that matter most:</p>
+<ul><li>Sign in and sign out</li><li>The main money flow: add to cart, checkout, payment success screen</li><li>Creating a booking end to end</li><li>Anything that depends on platform behaviour, like permissions or deep links</li></ul>
+<p>Point integration tests at a test backend or a local mock server, never production. Seed known test data before each run so results are predictable.</p>
+<h2 id="test-data-fakes-and-helpers">Test data, fakes and helpers</h2>
+<p>As a test suite grows, setup code starts to repeat. A little organisation keeps tests readable:</p>
+<ul><li><strong>Test data builders.</strong> A small function like <code>testProduct(price: 500)</code> that fills in sensible defaults for every other field. Tests then show only the values that matter to them.</li><li><strong>Fakes for repositories.</strong> A <code>FakeProductRepository</code> that keeps products in a list is often clearer than a mock with many <code>when</code> calls, and it can be reused across unit and widget tests.</li><li><strong>A shared <code>pumpApp</code> helper</strong> for widget tests that wraps the widget in the app's theme, localisation and providers, so each test doesn't repeat that setup.</li><li><strong>Fixed clocks.</strong> Code that uses <code>DateTime.now()</code> directly is hard to test. Pass in a clock or a &quot;now&quot; function, so tests can control the date and time.</li></ul>
+<p>Keep test files mirroring the <code>lib</code> folder structure, so it's obvious where the tests for any class live.</p>
+<h2 id="what-not-to-test">What not to test</h2>
+<ul><li>Flutter's own widgets: you don't need to test that a <code>Text</code> shows text</li><li>Trivial getters and constructors with no logic</li><li>Implementation details that change often, like exact widget nesting</li></ul>
+<p>Every test has a maintenance cost. Spend it where a bug would hurt.</p>
+<h2 id="run-tests-automatically">Run tests automatically</h2>
+<p>Tests that aren't run don't protect anything. Set up CI, for example GitHub Actions, to run on every push and pull request:</p>
+<div class="code"><div class="code-bar"><span class="code-file">.github/workflows/test.yml</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="yaml"><code><span class="tok-key">name</span>: test
+<span class="tok-key">on</span>: [push, pull_request]
+<span class="tok-key">jobs</span>:
+  <span class="tok-key">test</span>:
+    <span class="tok-key">runs-on</span>: ubuntu-latest
+    <span class="tok-key">steps</span>:
+      - <span class="tok-key">uses</span>: actions/checkout@v4
+      - <span class="tok-key">uses</span>: subosito/flutter-action@v2
+        <span class="tok-key">with</span>:
+          <span class="tok-key">channel</span>: stable
+      - <span class="tok-key">run</span>: flutter pub get
+      - <span class="tok-key">run</span>: flutter analyze
+      - <span class="tok-key">run</span>: flutter test</code></pre></div>
+<p>Run the slower integration tests on a schedule or before releases, and block merges when unit or widget tests fail.</p>
+<h2 id="when-a-bug-escapes">When a bug escapes</h2>
+<p>When a bug reaches users, write a test that reproduces it before fixing it. The test fails, you fix the code, the test passes, and that bug can't return unnoticed. Over time, your suite becomes a record of every real problem the app has had.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-much-test-coverage-should-a-flutter-app-have">How much test coverage should a Flutter app have?</h3>
+<p>There's no magic number. High coverage of business logic, payments, bookings and data handling matters far more than coverage of simple UI code. Use coverage reports to find untested important code, not as a target in itself.</p>
+<h3 id="should-i-use-mockito-or-mocktail">Should I use mockito or mocktail?</h3>
+<p>Both work. Mocktail doesn't need code generation, which keeps setup simpler, so I use it in most projects. Hand-written fakes are also fine, and often clearer for repositories.</p>
+<h3 id="are-integration-tests-worth-it-for-a-small-app">Are integration tests worth it for a small app?</h3>
+<p>A few, yes: for sign-in and the main flow that earns the business money. Even two or three integration tests catch problems that unit and widget tests can't, like a broken plugin or a navigation issue on a real device.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Structure your app so logic lives outside widgets behind interfaces, then test in three layers: lots of fast unit tests for logic and state, widget tests for each screen's states, and a few integration tests for the flows that matter most. Run them on every push, and turn every escaped bug into a new test.</p>
+<p>If you want an app built with tests from the start, or tests added to an existing app, see my <a href="/flutter-development">Flutter development</a> and <a href="/mobile-app-development">mobile app development</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/dart-features-every-flutter-developer-should-know"><span class="small-caps">Dart · Flutter</span><strong>10 Dart features every Flutter developer should know, with code examples</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/flutter-state-management-provider-riverpod-bloc"><span class="small-caps">Flutter · Dart · State management</span><strong>Flutter state management: how to choose between Provider, Riverpod and Bloc</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/offline-first-flutter-pos-inventory-app"><span class="small-caps">Flutter · Dart · Architecture</span><strong>Building an offline-first POS and inventory app in Flutter</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/mobile-app-development"><span>Mobile app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

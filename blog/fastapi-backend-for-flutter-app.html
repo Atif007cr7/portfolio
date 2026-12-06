@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FastAPI Backend for a Flutter App: Auth &amp; Structure | Atif</title>
+  <meta name="description" content="How I structure a FastAPI backend for Flutter apps: folders, JWT access and refresh tokens, Pydantic schemas, errors, pagination and a Dart client.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="FastAPI Backend for a Flutter App: Auth &amp; Structure | Atif">
+  <meta property="og:description" content="How I structure a FastAPI backend for Flutter apps: folders, JWT access and refresh tokens, Pydantic schemas, errors, pagination and a Dart client.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/fastapi-backend-for-flutter-app/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FastAPI backend for Flutter cover showing the app calling versioned REST endpoints with JWT tokens, backed by services and a SQL database">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="FastAPI">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FastAPI Backend for a Flutter App: Auth &amp; Structure | Atif">
+  <meta name="twitter:description" content="How I structure a FastAPI backend for Flutter apps: folders, JWT access and refresh tokens, Pydantic schemas, errors, pagination and a Dart client.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/fastapi-backend-for-flutter-app/cover.png">
+  <meta name="twitter:image:alt" content="FastAPI backend for Flutter cover showing the app calling versioned REST endpoints with JWT tokens, backed by services and a SQL database">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app#article",
+      "headline": "Building a FastAPI backend for a Flutter app: project structure, auth and API design",
+      "description": "How I structure a FastAPI backend for Flutter apps: folders, JWT access and refresh tokens, Pydantic schemas, errors, pagination and a Dart client.",
+      "url": "https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/fastapi-backend-for-flutter-app/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "FastAPI",
+        "Flutter",
+        "Backend"
+      ],
+      "wordCount": 1405,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is FastAPI fast enough for a production mobile app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For typical business apps, yes. Performance usually depends more on database queries, indexes and caching than on the framework. Profile slow endpoints and fix the queries first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "FastAPI, Laravel, Node.js or Serverpod: which should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "All of them work well behind Flutter. FastAPI is great when you want Python, for example for AI and data features; Laravel when you want batteries-included PHP; Node.js for JavaScript teams; and Serverpod when you want Dart end to end."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use GraphQL instead of REST for a Flutter app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "REST is simpler to build, cache and debug, and it's enough for most apps. GraphQL helps when many different screens need different shapes of the same data. Start with REST unless you have that specific problem."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Building a FastAPI backend for a Flutter app: project structure, auth and API design",
+          "item": "https://www.ansariatif.tech/blog/fastapi-backend-for-flutter-app"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">FastAPI · Flutter · Backend</p>
+          <h1 class="post-h1">Building a FastAPI backend for a Flutter app: project structure, auth and API design</h1>
+          <p class="post-dek">How I structure a FastAPI backend for Flutter apps: folders, JWT access and refresh tokens, Pydantic schemas, errors, pagination and a Dart client.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/fastapi-backend-for-flutter-app/cover.png" alt="FastAPI backend for Flutter cover showing the app calling versioned REST endpoints with JWT tokens, backed by services and a SQL database" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#project-structure">Project structure</a></li><li><a href="#settings-from-the-environment">Settings from the environment</a></li><li><a href="#schemas-the-contract-with-the-app">Schemas: the contract with the app</a></li><li><a href="#authentication-with-access-and-refresh-tokens">Authentication with access and refresh tokens</a></li><li><a href="#routers-and-services">Routers and services</a></li><li><a href="#consistent-errors">Consistent errors</a></li><li><a href="#pagination">Pagination</a></li><li><a href="#idempotency-for-writes-from-mobile">Idempotency for writes from mobile</a></li><li><a href="#the-flutter-client">The Flutter client</a></li><li><a href="#file-uploads">File uploads</a></li><li><a href="#background-jobs">Background jobs</a></li><li><a href="#logging-and-monitoring">Logging and monitoring</a></li><li><a href="#testing">Testing</a></li><li><a href="#deployment">Deployment</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>FastAPI is a good backend for Flutter apps: it's fast to build with, uses Python type hints for validation, and generates interactive API docs automatically. A clean setup has routers for HTTP, services for business logic and repositories for the database, short-lived JWT access tokens with refresh tokens, Pydantic schemas that define exactly what the app sends and receives, and consistent errors and pagination that the Flutter client can rely on.</p>
+<p>I've used FastAPI behind Flutter apps, including an inventory management app with a SQL database. This post shows the structure and conventions I use, so the backend stays easy to change as the app grows.</p>
+<h2 id="project-structure">Project structure</h2>
+<div class="code"><div class="code-bar"><span class="code-lang"></span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="text"><code>app/
+  main.py              # creates the app, includes routers
+  config.py            # settings from environment variables
+  db.py                # engine and session
+  models/              # SQLAlchemy tables
+  schemas/             # Pydantic request and response models
+  routers/             # HTTP endpoints, thin
+  services/            # business logic
+  repositories/        # database queries
+  auth/                # tokens, password hashing, current_user
+tests/</code></pre></div>
+<p>The rule I follow: <strong>routers are thin</strong>. They read the request, call a service and return a response. Business rules live in services, and database queries live in repositories. Then the same service can be used by an API endpoint, a background job and a test.</p>
+<h2 id="settings-from-the-environment">Settings from the environment</h2>
+<p>Never hard-code secrets. Read them from environment variables with Pydantic settings:</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/config.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>from pydantic_settings import BaseSettings
+
+class Settings(BaseSettings):
+    database_url: str
+    jwt_secret: str
+    access_token_minutes: int = 15
+    refresh_token_days: int = 30
+
+settings = Settings()</code></pre></div>
+<p>Keep a <code>.env.example</code> in Git with dummy values, and the real <code>.env</code> out of it.</p>
+<h2 id="schemas-the-contract-with-the-app">Schemas: the contract with the app</h2>
+<p>Pydantic models define exactly what the Flutter app sends and receives. Keep request and response models separate from database models, so you never accidentally return a password hash or an internal field.</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/schemas/product.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>from pydantic import BaseModel, Field
+
+class ProductCreate(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    price_paise: int = Field(ge=0)
+    sku: str | None = None
+
+class ProductOut(BaseModel):
+    id: str
+    name: str
+    price_paise: int
+    sku: str | None</code></pre></div>
+<p>FastAPI validates every request against these models and returns a clear 422 error if something's wrong, before your code runs.</p>
+<h2 id="authentication-with-access-and-refresh-tokens">Authentication with access and refresh tokens</h2>
+<p>For mobile apps, I use two tokens:</p>
+<ul><li>A short-lived <strong>access token</strong> (minutes), sent with every request in the <code>Authorization</code> header</li><li>A long-lived <strong>refresh token</strong> (days or weeks), used only to get a new access token, stored securely on the device</li></ul>
+<p>When the access token expires, the app silently calls the refresh endpoint. If the refresh token is revoked, for example after a password change or logout, the user signs in again.</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/auth/deps.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+import jwt
+
+bearer = HTTPBearer()
+
+def current_user(creds: HTTPAuthorizationCredentials = Depends(bearer)) -&gt; User:
+    try:
+        payload = jwt.decode(creds.credentials, settings.jwt_secret, algorithms=[&quot;HS256&quot;])
+    except jwt.PyJWTError:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, &quot;Invalid or expired token&quot;)
+    if payload.get(&quot;type&quot;) != &quot;access&quot;:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, &quot;Wrong token type&quot;)
+    user = users.get(payload[&quot;sub&quot;])
+    if user is None or not user.active:
+        raise HTTPException(status.HTTP_401_UNAUTHORIZED, &quot;User not found&quot;)
+    return user</code></pre></div>
+<p>A few rules that prevent common mistakes:</p>
+<ul><li>Hash passwords with a slow algorithm made for passwords, such as Argon2 or bcrypt, never with plain SHA hashes</li><li>Store refresh tokens (or their IDs) in the database so you can revoke them</li><li>Rotate the refresh token each time it's used</li><li>Rate-limit the login and OTP endpoints</li></ul>
+<p>If you use Firebase Authentication or another identity provider instead, the backend verifies that provider's ID token in <code>current_user</code>, and the rest of the structure stays the same.</p>
+<h2 id="routers-and-services">Routers and services</h2>
+<div class="code"><div class="code-bar"><span class="code-file">app/routers/products.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>from fastapi import APIRouter, Depends, Query
+
+router = APIRouter(prefix=&quot;/v1/products&quot;, tags=[&quot;products&quot;])
+
+@router.get(&quot;&quot;, response_model=Page[ProductOut])
+def list_products(
+    cursor: str | None = None,
+    limit: int = Query(20, ge=1, le=100),
+    user: User = Depends(current_user),
+    service: ProductService = Depends(get_product_service),
+):
+    return service.list_for_store(user.store_id, cursor=cursor, limit=limit)
+
+@router.post(&quot;&quot;, response_model=ProductOut, status_code=201)
+def create_product(
+    body: ProductCreate,
+    user: User = Depends(current_user),
+    service: ProductService = Depends(get_product_service),
+):
+    return service.create(user, body)</code></pre></div>
+<p>Notice the <code>/v1</code> prefix. Mobile apps stay installed for months or years on some phones, so you can't change an endpoint's behaviour without breaking old versions. Version the API from the start, add new fields instead of renaming old ones, and only remove a version after old app versions are no longer in use.</p>
+<h2 id="consistent-errors">Consistent errors</h2>
+<p>The Flutter app needs to show meaningful messages. Return errors in one shape everywhere:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">json</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="json"><code>{ &quot;error&quot;: { &quot;code&quot;: &quot;out_of_stock&quot;, &quot;message&quot;: &quot;Only 3 left in stock&quot; } }</code></pre></div>
+<p>Use HTTP status codes properly (400 for bad input, 401 unauthenticated, 403 not allowed, 404 not found, 409 conflict, 429 too many requests), and include a stable machine-readable <code>code</code> the app can switch on. Translate the human message in the app if you support several languages.</p>
+<h2 id="pagination">Pagination</h2>
+<p>Lists grow. Paginate from day one, because adding it later breaks old app versions that expect the full list. For feeds and lists that change often, I prefer cursor-based pagination:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">json</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="json"><code>{ &quot;items&quot;: [ ... ], &quot;next_cursor&quot;: &quot;eyJpZCI6IjEyMyJ9&quot; }</code></pre></div>
+<p>The app passes <code>next_cursor</code> to get the next page and stops when it's null. Cursors avoid duplicates and gaps when new items are added while the user scrolls.</p>
+<h2 id="idempotency-for-writes-from-mobile">Idempotency for writes from mobile</h2>
+<p>Mobile networks drop requests. If the app retries &quot;create order&quot; after a timeout, the server may create two orders. For important writes, let the app send an <code>Idempotency-Key</code> header (a UUID per action), store it with the result, and return the stored result for repeats. My <a href="/blog/offline-first-flutter-pos-inventory-app">offline-first POS app post</a> shows the same idea using client-generated IDs.</p>
+<h2 id="the-flutter-client">The Flutter client</h2>
+<p>On the Dart side, I wrap all requests in one API client that adds the token, refreshes it on 401 and turns error responses into typed exceptions:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/data/api_client.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">ApiClient</span> {
+  <span class="tok-type">ApiClient</span>(<span class="tok-kw">this</span>._http, <span class="tok-kw">this</span>._tokens);
+  <span class="tok-kw">final</span> http.<span class="tok-type">Client</span> _http;
+  <span class="tok-kw">final</span> <span class="tok-type">TokenStore</span> _tokens;
+
+  <span class="tok-type">Future</span>&lt;<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-kw">dynamic</span>&gt;&gt; <span class="tok-kw">get</span>(<span class="tok-type">String</span> path) =&gt; <span class="tok-fn">_send</span>(<span class="tok-str">'GET'</span>, path);
+
+  <span class="tok-type">Future</span>&lt;<span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-kw">dynamic</span>&gt;&gt; <span class="tok-fn">_send</span>(<span class="tok-type">String</span> method, <span class="tok-type">String</span> path, {<span class="tok-type">Object</span>? body, bool retried = <span class="tok-kw">false</span>}) <span class="tok-kw">async</span> {
+    <span class="tok-kw">final</span> request = http.<span class="tok-type">Request</span>(method, <span class="tok-type">Uri</span>.<span class="tok-fn">parse</span>(<span class="tok-str">'$baseUrl$path'</span>))
+      ..headers[<span class="tok-str">'Authorization'</span>] = <span class="tok-str">'Bearer ${await _tokens.access()}'</span>
+      ..headers[<span class="tok-str">'Content-Type'</span>] = <span class="tok-str">'application/json'</span>;
+    <span class="tok-kw">if</span> (body != <span class="tok-kw">null</span>) request.body = <span class="tok-fn">jsonEncode</span>(body);
+
+    <span class="tok-kw">final</span> response = <span class="tok-kw">await</span> http.<span class="tok-type">Response</span>.<span class="tok-fn">fromStream</span>(<span class="tok-kw">await</span> _http.<span class="tok-fn">send</span>(request));
+    <span class="tok-kw">if</span> (response.statusCode == <span class="tok-num">401</span> &amp;&amp; !retried &amp;&amp; <span class="tok-kw">await</span> _tokens.<span class="tok-fn">refresh</span>()) {
+      <span class="tok-kw">return</span> <span class="tok-fn">_send</span>(method, path, body: body, retried: <span class="tok-kw">true</span>);
+    }
+    <span class="tok-kw">final</span> json = response.body.isEmpty ? &lt;<span class="tok-type">String</span>, <span class="tok-kw">dynamic</span>&gt;{} : <span class="tok-fn">jsonDecode</span>(response.body) <span class="tok-kw">as</span> <span class="tok-type">Map</span>&lt;<span class="tok-type">String</span>, <span class="tok-kw">dynamic</span>&gt;;
+    <span class="tok-kw">if</span> (response.statusCode &gt;= <span class="tok-num">400</span>) <span class="tok-kw">throw</span> <span class="tok-type">ApiException</span>.<span class="tok-fn">fromJson</span>(response.statusCode, json);
+    <span class="tok-kw">return</span> json;
+  }
+}</code></pre></div>
+<p>Store tokens in secure storage (Keychain on iOS, Keystore-backed storage on Android), not in plain shared preferences.</p>
+<h2 id="file-uploads">File uploads</h2>
+<p>Apps often upload photos, receipts or documents. Don't stream large files through your API server if you can avoid it. A cleaner pattern is for the app to ask the API for a short-lived, pre-signed upload URL for object storage (such as S3 or a compatible service), upload the file directly there, and then tell the API the file's key. The API checks the file type and size, links it to the right record and generates thumbnails in a background job. Never trust the file name or type the app sends; check the content on the server.</p>
+<h2 id="background-jobs">Background jobs</h2>
+<p>Some work shouldn't happen inside the request the app is waiting for: sending emails and WhatsApp messages, generating PDFs and reports, resizing images, syncing with an accounting system or calling a slow AI model. Put these in a job queue processed by a separate worker. The endpoint saves the request, queues the job and returns quickly, and the app either polls for the result or receives a push notification when it's ready.</p>
+<p>Jobs should be safe to retry, because workers crash and networks fail. Store a job status in the database, so support staff can see what's stuck and retry it.</p>
+<h2 id="logging-and-monitoring">Logging and monitoring</h2>
+<p>When a user reports &quot;the app says something went wrong&quot;, you need to find that request quickly. Log every request with a request ID, the user ID, the endpoint, the status code and the time it took, and return the request ID in a response header so the app can include it in error reports. Add error tracking so exceptions with stack traces reach you without anyone having to report them, and set up alerts for spikes in 5xx errors or slow responses. Never log passwords, tokens, OTPs or full payment details.</p>
+<h2 id="testing">Testing</h2>
+<p>FastAPI's test client makes API tests quick. I write tests for each endpoint's happy path, validation errors, permissions (user A can't see user B's data) and the auth flow, using a separate test database. Run them in CI on every push.</p>
+<h2 id="deployment">Deployment</h2>
+<p>Run FastAPI with a production ASGI server behind a reverse proxy with HTTPS, apply database migrations with Alembic as part of deployment, and keep logs and error tracking from day one. My <a href="/devops-server-management">DevOps and server management</a> service covers this part.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-fastapi-fast-enough-for-a-production-mobile-app">Is FastAPI fast enough for a production mobile app?</h3>
+<p>For typical business apps, yes. Performance usually depends more on database queries, indexes and caching than on the framework. Profile slow endpoints and fix the queries first.</p>
+<h3 id="fastapi-laravel-node-js-or-serverpod-which-should-i-use">FastAPI, Laravel, Node.js or Serverpod: which should I use?</h3>
+<p>All of them work well behind Flutter. FastAPI is great when you want Python, for example for AI and data features; Laravel when you want batteries-included PHP; Node.js for JavaScript teams; and Serverpod when you want Dart end to end.</p>
+<h3 id="should-i-use-graphql-instead-of-rest-for-a-flutter-app">Should I use GraphQL instead of REST for a Flutter app?</h3>
+<p>REST is simpler to build, cache and debug, and it's enough for most apps. GraphQL helps when many different screens need different shapes of the same data. Start with REST unless you have that specific problem.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A maintainable FastAPI backend for Flutter has thin routers, services for logic, repositories for data, Pydantic schemas as the contract, short-lived access tokens with refresh tokens, versioned endpoints, consistent errors, pagination and idempotent writes. Set these up on day one and the backend stays easy to extend as the app grows.</p>
+<p>If you need a backend for your app, see my <a href="/backend-development">backend development</a> and <a href="/api-integration">API integration</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/use-llm-api-in-flutter-app-securely"><span class="small-caps">Flutter · AI · Backend</span><strong>How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/firebase-vs-custom-backend-flutter"><span class="small-caps">Firebase · Flutter · Backend</span><strong>Firebase vs a custom backend for Flutter apps: how to choose</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/offline-first-flutter-pos-inventory-app"><span class="small-caps">Flutter · Dart · Architecture</span><strong>Building an offline-first POS and inventory app in Flutter</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/backend-development"><span>Backend &amp; API development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/api-integration"><span>API integration</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

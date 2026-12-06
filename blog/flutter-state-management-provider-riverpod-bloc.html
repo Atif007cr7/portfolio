@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Provider vs Riverpod vs Bloc: Flutter State Guide | Atif</title>
+  <meta name="description" content="Provider, Riverpod or Bloc? A practical way to choose Flutter state management by app size, team, testing and async data, from real project work.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Provider vs Riverpod vs Bloc: Flutter State Guide | Atif">
+  <meta property="og:description" content="Provider, Riverpod or Bloc? A practical way to choose Flutter state management by app size, team, testing and async data, from real project work.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/flutter-state-management-provider-riverpod-bloc/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Provider vs Riverpod vs Bloc cover comparing the three Flutter state management options: simple sharing, compile-safe async data, and event-driven state">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Dart">
+  <meta property="article:tag" content="State management">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Provider vs Riverpod vs Bloc: Flutter State Guide | Atif">
+  <meta name="twitter:description" content="Provider, Riverpod or Bloc? A practical way to choose Flutter state management by app size, team, testing and async data, from real project work.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/flutter-state-management-provider-riverpod-bloc/cover.png">
+  <meta name="twitter:image:alt" content="Provider vs Riverpod vs Bloc cover comparing the three Flutter state management options: simple sharing, compile-safe async data, and event-driven state">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc#article",
+      "headline": "Flutter state management: how to choose between Provider, Riverpod and Bloc",
+      "description": "Provider, Riverpod or Bloc? A practical way to choose Flutter state management by app size, team, testing and async data, from real project work.",
+      "url": "https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/flutter-state-management-provider-riverpod-bloc/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Flutter",
+        "Dart",
+        "State management"
+      ],
+      "wordCount": 1481,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Provider deprecated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Provider is not deprecated and still works well. Its author later created Riverpod to solve Provider's limitations, but plenty of production apps run on Provider and there's no need to migrate a working app just because something newer exists."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Riverpod and Bloc together?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can, for example using Riverpod for dependency injection and Bloc for screen state. I avoid it unless there's a strong reason, because new developers then need to learn two systems and the boundary between them becomes a source of bugs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Bloc overkill for a small app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Full Bloc with events usually is. A Cubit is not: it's a small class with methods that emit states, and it keeps the option to move to Bloc later without changing the widgets much."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which one is best for beginners?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with setState, then Provider, so you understand how state flows through the widget tree. After that, learn Riverpod or Bloc depending on what the jobs or projects around you use."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Flutter state management: how to choose between Provider, Riverpod and Bloc",
+          "item": "https://www.ansariatif.tech/blog/flutter-state-management-provider-riverpod-bloc"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Flutter · Dart · State management</p>
+          <h1 class="post-h1">Flutter state management: how to choose between Provider, Riverpod and Bloc</h1>
+          <p class="post-dek">Provider, Riverpod or Bloc? A practical way to choose Flutter state management by app size, team, testing and async data, from real project work.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/flutter-state-management-provider-riverpod-bloc/cover.png" alt="Provider vs Riverpod vs Bloc cover comparing the three Flutter state management options: simple sharing, compile-safe async data, and event-driven state" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#why-this-decision-matters-more-than-it-looks">Why this decision matters more than it looks</a></li><li><a href="#the-example-a-product-list-with-a-refresh-button">The example: a product list with a refresh button</a></li><li><a href="#provider-simple-and-close-to-flutter">Provider: simple and close to Flutter</a></li><li><a href="#riverpod-async-data-without-the-boilerplate">Riverpod: async data without the boilerplate</a></li><li><a href="#bloc-events-in-states-out">Bloc: events in, states out</a></li><li><a href="#a-side-by-side-comparison">A side-by-side comparison</a></li><li><a href="#how-i-choose-on-a-real-project">How I choose on a real project</a></li><li><a href="#a-note-on-flutter-3-50">A note on Flutter 3.50</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>Pick <strong>Provider</strong> for small apps where a few objects need to be shared down the widget tree. Pick <strong>Riverpod</strong> when most of your state is async data from an API or database and you want caching, loading and error states handled for you. Pick <strong>Bloc</strong> when several developers work on the app, the business rules are complex, and you want every user action recorded as an event you can test.</p>
+<p>That's the short answer. The rest of this post explains how I actually make the choice on client projects, with the same small feature written three ways so you can compare them side by side.</p>
+<h2 id="why-this-decision-matters-more-than-it-looks">Why this decision matters more than it looks</h2>
+<p>State management is the part of a Flutter app you touch on every screen. Change it halfway through and you rewrite most of the presentation layer. I've joined projects where three approaches were mixed in the same codebase because each developer used what they knew, and every new feature started with the question &quot;which pattern does this screen use?&quot;</p>
+<p>The good news is that all three options are mature and well maintained. At the time of writing, pub.dev lists <a href="https://pub.dev/packages/provider" target="_blank" rel="noopener">provider</a> 6.1.5+1, <a href="https://pub.dev/packages/flutter_riverpod" target="_blank" rel="noopener">flutter_riverpod</a> 3.5.0 and <a href="https://pub.dev/packages/flutter_bloc" target="_blank" rel="noopener">flutter_bloc</a> 9.1.2. None of them is a wrong answer. The wrong answer is choosing without thinking about the app you're actually building.</p>
+<h2 id="the-example-a-product-list-with-a-refresh-button">The example: a product list with a refresh button</h2>
+<p>To compare fairly, here's one feature: load a list of products from an API, show a spinner while loading, show an error with a retry button if it fails, and let the user pull to refresh. This is exactly the kind of screen I build in inventory and POS apps.</p>
+<p>Assume a repository that already exists:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/data/product_repository.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">ProductRepository</span> {
+  <span class="tok-type">ProductRepository</span>(<span class="tok-kw">this</span>._api);
+  <span class="tok-kw">final</span> <span class="tok-type">ApiClient</span> _api;
+
+  <span class="tok-type">Future</span>&lt;<span class="tok-type">List</span>&lt;<span class="tok-type">Product</span>&gt;&gt; <span class="tok-fn">fetchProducts</span>() <span class="tok-kw">async</span> {
+    <span class="tok-kw">final</span> json = <span class="tok-kw">await</span> _api.<span class="tok-kw">get</span>(<span class="tok-str">'/products'</span>);
+    <span class="tok-kw">return</span> (json <span class="tok-kw">as</span> <span class="tok-type">List</span>).<span class="tok-fn">map</span>((e) =&gt; <span class="tok-type">Product</span>.<span class="tok-fn">fromJson</span>(e)).<span class="tok-fn">toList</span>();
+  }
+}</code></pre></div>
+<p>The repository stays the same in all three versions. Only the layer between it and the widgets changes.</p>
+<h2 id="provider-simple-and-close-to-flutter">Provider: simple and close to Flutter</h2>
+<p>Provider is a thin wrapper around Flutter's own <code>InheritedWidget</code>. You usually pair it with a <code>ChangeNotifier</code> that holds the state and calls <code>notifyListeners()</code> when something changes.</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/products/product_notifier.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">ProductNotifier</span> <span class="tok-kw">extends</span> <span class="tok-type">ChangeNotifier</span> {
+  <span class="tok-type">ProductNotifier</span>(<span class="tok-kw">this</span>._repo);
+  <span class="tok-kw">final</span> <span class="tok-type">ProductRepository</span> _repo;
+
+  <span class="tok-type">List</span>&lt;<span class="tok-type">Product</span>&gt; products = [];
+  bool loading = <span class="tok-kw">false</span>;
+  <span class="tok-type">String</span>? error;
+
+  <span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">load</span>() <span class="tok-kw">async</span> {
+    loading = <span class="tok-kw">true</span>;
+    error = <span class="tok-kw">null</span>;
+    <span class="tok-fn">notifyListeners</span>();
+    <span class="tok-kw">try</span> {
+      products = <span class="tok-kw">await</span> _repo.<span class="tok-fn">fetchProducts</span>();
+    } <span class="tok-kw">catch</span> (e) {
+      error = <span class="tok-str">'Could not load products'</span>;
+    } <span class="tok-kw">finally</span> {
+      loading = <span class="tok-kw">false</span>;
+      <span class="tok-fn">notifyListeners</span>();
+    }
+  }
+}</code></pre></div>
+<p><strong>Where it shines:</strong> small apps, prototypes, and teams new to Flutter. There's very little to learn, and the code reads like plain Dart.</p>
+<p><strong>Where it hurts:</strong> you manage the loading and error flags yourself on every screen, and it's easy to forget one. Nothing stops you from setting <code>loading = false</code> and forgetting <code>notifyListeners()</code>. As the app grows, notifiers start depending on each other, and the order in which you create them in the widget tree starts to matter. Provider also throws at runtime, not compile time, if you read a type that was never provided above that widget.</p>
+<h2 id="riverpod-async-data-without-the-boilerplate">Riverpod: async data without the boilerplate</h2>
+<p>Riverpod was written by the same author as Provider to fix those problems. Providers are declared globally, not in the widget tree, so reading a missing one is impossible. Async state is a first-class type: <code>AsyncValue</code> is either data, loading or error, and the UI has to handle all three.</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/products/products_provider.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">final</span> productRepositoryProvider = <span class="tok-type">Provider</span>((ref) =&gt; <span class="tok-type">ProductRepository</span>(ref.<span class="tok-fn">watch</span>(apiClientProvider)));
+
+<span class="tok-kw">final</span> productsProvider = <span class="tok-type">FutureProvider</span>&lt;<span class="tok-type">List</span>&lt;<span class="tok-type">Product</span>&gt;&gt;((ref) {
+  <span class="tok-kw">return</span> ref.<span class="tok-fn">watch</span>(productRepositoryProvider).<span class="tok-fn">fetchProducts</span>();
+});</code></pre></div>
+<p>And the screen:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/products/products_page.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">ProductsPage</span> <span class="tok-kw">extends</span> <span class="tok-type">ConsumerWidget</span> {
+  <span class="tok-kw">const</span> <span class="tok-type">ProductsPage</span>({<span class="tok-kw">super</span>.key});
+
+  <span class="tok-meta">@override</span>
+  <span class="tok-type">Widget</span> <span class="tok-fn">build</span>(<span class="tok-type">BuildContext</span> context, <span class="tok-type">WidgetRef</span> ref) {
+    <span class="tok-kw">final</span> products = ref.<span class="tok-fn">watch</span>(productsProvider);
+    <span class="tok-kw">return</span> <span class="tok-type">RefreshIndicator</span>(
+      onRefresh: () =&gt; ref.<span class="tok-fn">refresh</span>(productsProvider.future),
+      child: products.<span class="tok-kw">when</span>(
+        data: (items) =&gt; <span class="tok-type">ProductList</span>(items: items),
+        loading: () =&gt; <span class="tok-kw">const</span> <span class="tok-type">Center</span>(child: <span class="tok-type">CircularProgressIndicator</span>()),
+        error: (e, _) =&gt; <span class="tok-type">RetryView</span>(onRetry: () =&gt; ref.<span class="tok-fn">invalidate</span>(productsProvider)),
+      ),
+    );
+  }
+}</code></pre></div>
+<p>That's the whole feature. Caching, refresh and the three states come free. If another screen watches <code>productsProvider</code>, it reuses the same data instead of calling the API again.</p>
+<p><strong>Where it shines:</strong> apps that are mostly &quot;fetch, show, refresh&quot;: dashboards, catalogues, profile screens. Testing is pleasant because you override any provider in a <code>ProviderContainer</code> without touching the widget tree. Riverpod also has optional code generation with <code>@riverpod</code> annotations; the <a href="https://pub.dev/packages/riverpod_generator" target="_blank" rel="noopener">riverpod_generator</a> page itself says it's entirely optional, so I only add it when the team already uses build_runner.</p>
+<p><strong>Where it hurts:</strong> the mental model is different from plain Flutter. <code>ref.watch</code>, <code>ref.read</code>, <code>ref.listen</code>, auto-dispose and family providers take time to learn, and I've seen juniors use <code>ref.read</code> inside <code>build</code> and then wonder why the screen doesn't update.</p>
+<h2 id="bloc-events-in-states-out">Bloc: events in, states out</h2>
+<p>Bloc separates what happened (events) from what the screen should show (states). Every user action becomes an event object, and the bloc turns events into new states.</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/products/products_bloc.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">sealed</span> <span class="tok-kw">class</span> <span class="tok-type">ProductsEvent</span> {}
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> <span class="tok-type">ProductsRequested</span> <span class="tok-kw">extends</span> <span class="tok-type">ProductsEvent</span> {}
+
+<span class="tok-kw">sealed</span> <span class="tok-kw">class</span> <span class="tok-type">ProductsState</span> {}
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> <span class="tok-type">ProductsLoading</span> <span class="tok-kw">extends</span> <span class="tok-type">ProductsState</span> {}
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> <span class="tok-type">ProductsLoaded</span> <span class="tok-kw">extends</span> <span class="tok-type">ProductsState</span> {
+  <span class="tok-type">ProductsLoaded</span>(<span class="tok-kw">this</span>.items);
+  <span class="tok-kw">final</span> <span class="tok-type">List</span>&lt;<span class="tok-type">Product</span>&gt; items;
+}
+<span class="tok-kw">final</span> <span class="tok-kw">class</span> <span class="tok-type">ProductsFailed</span> <span class="tok-kw">extends</span> <span class="tok-type">ProductsState</span> {}
+
+<span class="tok-kw">class</span> <span class="tok-type">ProductsBloc</span> <span class="tok-kw">extends</span> <span class="tok-type">Bloc</span>&lt;<span class="tok-type">ProductsEvent</span>, <span class="tok-type">ProductsState</span>&gt; {
+  <span class="tok-type">ProductsBloc</span>(<span class="tok-kw">this</span>._repo) : <span class="tok-kw">super</span>(<span class="tok-type">ProductsLoading</span>()) {
+    <span class="tok-kw">on</span>&lt;<span class="tok-type">ProductsRequested</span>&gt;((event, emit) <span class="tok-kw">async</span> {
+      <span class="tok-fn">emit</span>(<span class="tok-type">ProductsLoading</span>());
+      <span class="tok-kw">try</span> {
+        <span class="tok-fn">emit</span>(<span class="tok-type">ProductsLoaded</span>(<span class="tok-kw">await</span> _repo.<span class="tok-fn">fetchProducts</span>()));
+      } <span class="tok-kw">catch</span> (_) {
+        <span class="tok-fn">emit</span>(<span class="tok-type">ProductsFailed</span>());
+      }
+    });
+  }
+  <span class="tok-kw">final</span> <span class="tok-type">ProductRepository</span> _repo;
+}</code></pre></div>
+<p>It's more code than Riverpod for the same feature. In return, every state is a named class, a <code>switch</code> over a sealed state class is checked by the compiler, and you can test the bloc with <code>bloc_test</code> by saying &quot;when this event arrives, expect these states in this order&quot;.</p>
+<p><strong>Where it shines:</strong> bigger apps with several developers, complex rules such as a POS checkout with discounts, taxes and offline sync, and teams that value a strict, predictable structure. Code reviews get easier because every screen follows the same shape.</p>
+<p><strong>Where it hurts:</strong> boilerplate. For a simple settings screen, events and states can feel like ceremony. That's what <strong>Cubit</strong> is for: it's part of the same package, exposes methods instead of events, and you can upgrade a Cubit to a Bloc later.</p>
+<h2 id="a-side-by-side-comparison">A side-by-side comparison</h2>
+<div class="table"><table><thead><tr><th>Question</th><th>Provider</th><th>Riverpod</th><th>Bloc</th></tr></thead><tbody><tr><td>Learning curve</td><td>Lowest</td><td>Medium</td><td>Medium to high</td></tr><tr><td>Async loading and error states</td><td>Manual</td><td>Built in with AsyncValue</td><td>Explicit state classes</td></tr><tr><td>Compile-time safety</td><td>Runtime errors possible</td><td>Strong</td><td>Strong with sealed states</td></tr><tr><td>Boilerplate</td><td>Low</td><td>Low</td><td>Higher (lower with Cubit)</td></tr><tr><td>Testing</td><td>Fine</td><td>Very good</td><td>Very good, event by event</td></tr><tr><td>Best fit</td><td>Small apps, prototypes</td><td>Data-heavy apps</td><td>Large teams, complex rules</td></tr></tbody></table></div>
+<h2 id="how-i-choose-on-a-real-project">How I choose on a real project</h2>
+<p>These are the questions I ask in the first week, before any screen is built.</p>
+<h3 id="how-big-will-the-app-be-in-a-year">How big will the app be in a year?</h3>
+<p>A small app for a single business, with ten screens and one developer, rarely needs Bloc. A product that will grow features every month, with more developers joining, benefits from Bloc's structure early, because adding structure later is a rewrite.</p>
+<h3 id="is-most-state-async-data-or-user-driven-rules">Is most state async data or user-driven rules?</h3>
+<p>If most screens load data and show it, Riverpod saves a lot of code. If the hard part is rules, such as a cart that recalculates prices, applies offers and works offline, I want those rules in a Bloc or Cubit where each step is a testable event.</p>
+<h3 id="who-will-maintain-it">Who will maintain it?</h3>
+<p>This one decides more than people admit. If the client's in-house team already knows Bloc, I use Bloc, even if I'd personally pick Riverpod for that app. A pattern the team understands beats a better pattern nobody can maintain.</p>
+<h3 id="can-the-business-logic-live-outside-the-state-layer">Can the business logic live outside the state layer?</h3>
+<p>Whatever I pick, I keep business logic in plain Dart classes (use cases or services) and the repository behind an interface. Then the state layer is thin, and switching from Provider to Riverpod later means rewriting the thin part, not the logic. I walk through that layout in my <a href="/blog/serverpod-flutter-bloc-clean-architecture">Serverpod, BLoC and clean architecture tutorial</a>.</p>
+<h2 id="a-note-on-flutter-3-50">A note on Flutter 3.50</h2>
+<p>Flutter 3.50 formally deprecated the Material and Cupertino libraries inside the framework in favour of standalone <code>material_ui</code> and <code>cupertino_ui</code> packages. That doesn't change anything in this comparison, but recent versions of these state packages already depend on the new packages. Read the official <a href="https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui" target="_blank" rel="noopener">migration guide</a> before you upgrade an existing app.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-provider-deprecated">Is Provider deprecated?</h3>
+<p>No. Provider is not deprecated and still works well. Its author later created Riverpod to solve Provider's limitations, but plenty of production apps run on Provider and there's no need to migrate a working app just because something newer exists.</p>
+<h3 id="can-i-use-riverpod-and-bloc-together">Can I use Riverpod and Bloc together?</h3>
+<p>You can, for example using Riverpod for dependency injection and Bloc for screen state. I avoid it unless there's a strong reason, because new developers then need to learn two systems and the boundary between them becomes a source of bugs.</p>
+<h3 id="is-bloc-overkill-for-a-small-app">Is Bloc overkill for a small app?</h3>
+<p>Full Bloc with events usually is. A Cubit is not: it's a small class with methods that emit states, and it keeps the option to move to Bloc later without changing the widgets much.</p>
+<h3 id="which-one-is-best-for-beginners">Which one is best for beginners?</h3>
+<p>Start with <code>setState</code>, then Provider, so you understand how state flows through the widget tree. After that, learn Riverpod or Bloc depending on what the jobs or projects around you use.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>There's no single best Flutter state management library. Provider is the simplest, Riverpod removes the most boilerplate for async data, and Bloc gives large teams a predictable structure. Decide based on the app's size, the kind of state it holds and who will maintain it, and keep your business logic outside the state layer so the decision isn't permanent.</p>
+<p>If you're starting a new app and want the architecture right from day one, have a look at my <a href="/flutter-development">Flutter development</a> service.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/dart-features-every-flutter-developer-should-know"><span class="small-caps">Dart · Flutter</span><strong>10 Dart features every Flutter developer should know, with code examples</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/flutter-testing-strategy"><span class="small-caps">Flutter · Testing · Dart</span><strong>A practical Flutter testing strategy: what to test with unit, widget and integration tests</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/offline-first-flutter-pos-inventory-app"><span class="small-caps">Flutter · Dart · Architecture</span><strong>Building an offline-first POS and inventory app in Flutter</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/mobile-app-development"><span>Mobile app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

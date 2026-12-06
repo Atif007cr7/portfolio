@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10 Dart Features Every Flutter Developer Should Know | Atif</title>
+  <meta name="description" content="Records, patterns, sealed classes, extension types, dot shorthands and more: ten Dart features that make Flutter code shorter and safer, with examples.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="10 Dart Features Every Flutter Developer Should Know | Atif">
+  <meta property="og:description" content="Records, patterns, sealed classes, extension types, dot shorthands and more: ten Dart features that make Flutter code shorter and safer, with examples.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/dart-features-every-flutter-developer-should-know/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ten Dart features for Flutter developers cover, highlighting records, patterns, sealed classes and dot shorthands">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Dart">
+  <meta property="article:tag" content="Flutter">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="10 Dart Features Every Flutter Developer Should Know | Atif">
+  <meta name="twitter:description" content="Records, patterns, sealed classes, extension types, dot shorthands and more: ten Dart features that make Flutter code shorter and safer, with examples.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/dart-features-every-flutter-developer-should-know/cover.png">
+  <meta name="twitter:image:alt" content="Ten Dart features for Flutter developers cover, highlighting records, patterns, sealed classes and dot shorthands">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know#article",
+      "headline": "10 Dart features every Flutter developer should know, with code examples",
+      "description": "Records, patterns, sealed classes, extension types, dot shorthands and more: ten Dart features that make Flutter code shorter and safer, with examples.",
+      "url": "https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/dart-features-every-flutter-developer-should-know/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Dart",
+        "Flutter"
+      ],
+      "wordCount": 1437,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which Dart version do I need for these features?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Records, patterns, sealed classes and class modifiers need Dart 3.0. Extension types need 3.3, null-aware elements need 3.8 and dot shorthands need 3.10. Set the matching lower bound in the environment: sdk: constraint in pubspec.yaml."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use records or classes for my models?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use classes for anything that represents a real thing in your app, such as a product, an order or a user, especially if it's serialised to JSON. Use records for short-lived, local results like a pair of totals returned from a function."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are sealed classes the same as enums?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. An enum has a fixed set of values with the same fields. A sealed class has a fixed set of subtypes, and each subtype can carry different data, like a receipt ID for success and a reason for failure."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "10 Dart features every Flutter developer should know, with code examples",
+          "item": "https://www.ansariatif.tech/blog/dart-features-every-flutter-developer-should-know"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Dart · Flutter</p>
+          <h1 class="post-h1">10 Dart features every Flutter developer should know, with code examples</h1>
+          <p class="post-dek">Records, patterns, sealed classes, extension types, dot shorthands and more: ten Dart features that make Flutter code shorter and safer, with examples.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/dart-features-every-flutter-developer-should-know/cover.png" alt="Ten Dart features for Flutter developers cover, highlighting records, patterns, sealed classes and dot shorthands" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#1-sound-null-safety">1. Sound null safety</a></li><li><a href="#2-records-return-more-than-one-value">2. Records: return more than one value</a></li><li><a href="#3-patterns-and-switch-expressions">3. Patterns and switch expressions</a></li><li><a href="#4-sealed-classes-for-exhaustive-state">4. Sealed classes for exhaustive state</a></li><li><a href="#5-extension-methods">5. Extension methods</a></li><li><a href="#6-extension-types-zero-cost-wrappers">6. Extension types: zero-cost wrappers</a></li><li><a href="#7-collection-if-for-spreads-and-null-aware-elements">7. Collection if, for, spreads and null-aware elements</a></li><li><a href="#8-dot-shorthands">8. Dot shorthands</a></li><li><a href="#9-async-await-futures-and-streams">9. async, await, Futures and Streams</a></li><li><a href="#10-isolates-for-heavy-work">10. Isolates for heavy work</a></li><li><a href="#newer-features-worth-watching">Newer features worth watching</a></li><li><a href="#how-to-adopt-these-features-in-an-existing-app">How to adopt these features in an existing app</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>Most Flutter developers learn just enough Dart to build widgets, then stop. That works, but you end up writing longer, more fragile code than you need to. Dart has changed a lot since version 3.0, and features like records, patterns, sealed classes and dot shorthands remove whole categories of bugs and boilerplate.</p>
+<p>Here are the ten Dart features I use most in real Flutter apps, with short examples you can paste into <a href="https://dartpad.dev" target="_blank" rel="noopener">DartPad</a> and try. Where a feature arrived in a specific Dart version, I mention it, so you know what your SDK needs.</p>
+<h2 id="1-sound-null-safety">1. Sound null safety</h2>
+<p>Null safety is the foundation of everything else. A variable of type <code>String</code> can never be null; only <code>String?</code> can. The compiler forces you to handle the null case before you use the value.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">String</span> <span class="tok-fn">greet</span>(<span class="tok-type">String</span>? name) {
+  <span class="tok-kw">if</span> (name == <span class="tok-kw">null</span>) <span class="tok-kw">return</span> <span class="tok-str">'Hello, guest'</span>;
+  <span class="tok-kw">return</span> <span class="tok-str">'Hello, $name'</span>; <span class="tok-com">// name is promoted to String here</span>
+}
+
+<span class="tok-kw">final</span> length = user.nickname?.length ?? <span class="tok-num">0</span>;</code></pre></div>
+<p>The habit that matters: don't silence the compiler with <code>!</code> everywhere. Every <code>!</code> is a promise that the value is never null, and when that promise breaks you get a crash in production instead of an error at compile time. Use <code>??</code> for defaults, <code>?.</code> for optional chains, and early returns for promotion.</p>
+<h2 id="2-records-return-more-than-one-value">2. Records: return more than one value</h2>
+<p>Before Dart 3.0, returning two values meant creating a small class or returning a <code>Map</code> and losing type safety. Records fix that.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code>(double subtotal, double tax) <span class="tok-fn">calculateTotals</span>(<span class="tok-type">List</span>&lt;<span class="tok-type">CartItem</span>&gt; items) {
+  <span class="tok-kw">final</span> subtotal = items.<span class="tok-fn">fold</span>(<span class="tok-num">0.0</span>, (sum, i) =&gt; sum + i.price * i.qty);
+  <span class="tok-kw">return</span> (subtotal, subtotal * <span class="tok-num">0.18</span>);
+}
+
+<span class="tok-kw">final</span> (subtotal, tax) = <span class="tok-fn">calculateTotals</span>(cart);</code></pre></div>
+<p>Records can also have named fields: <code>({int count, bool hasMore})</code>. I use them for small, local results like totals, pagination info or a parsed pair of values. If the same shape appears in many files, it deserves a real class instead.</p>
+<h2 id="3-patterns-and-switch-expressions">3. Patterns and switch expressions</h2>
+<p>Patterns, also new in Dart 3.0, let you check the shape of a value and pull data out of it in one step. Combined with switch expressions, they replace long <code>if-else</code> chains.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">String</span> <span class="tok-fn">describe</span>(<span class="tok-type">Object</span> response) =&gt; <span class="tok-kw">switch</span> (response) {
+      {<span class="tok-str">'status'</span>: <span class="tok-str">'ok'</span>, <span class="tok-str">'data'</span>: <span class="tok-type">List</span> items} =&gt; <span class="tok-str">'${items.length} items'</span>,
+      {<span class="tok-str">'status'</span>: <span class="tok-str">'error'</span>, <span class="tok-str">'message'</span>: <span class="tok-type">String</span> msg} =&gt; <span class="tok-str">'Error: $msg'</span>,
+      _ =&gt; <span class="tok-str">'Unexpected response'</span>,
+    };</code></pre></div>
+<p>That example matches a decoded JSON map and checks types at the same time. Patterns also work in <code>if-case</code> statements, which I use for safe JSON parsing:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">if</span> (json <span class="tok-kw">case</span> {<span class="tok-str">'id'</span>: int id, <span class="tok-str">'name'</span>: <span class="tok-type">String</span> name}) {
+  <span class="tok-kw">return</span> <span class="tok-type">Product</span>(id: id, name: name);
+}
+<span class="tok-kw">throw</span> <span class="tok-type">FormatException</span>(<span class="tok-str">'Invalid product JSON'</span>);</code></pre></div>
+<h2 id="4-sealed-classes-for-exhaustive-state">4. Sealed classes for exhaustive state</h2>
+<p>A <code>sealed</code> class can only be extended in the same library, so the compiler knows every possible subtype. A <code>switch</code> over it must handle all of them, or the code won't compile.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">sealed</span> <span class="tok-kw">class</span> <span class="tok-type">PaymentState</span> {}
+<span class="tok-kw">class</span> <span class="tok-type">PaymentIdle</span> <span class="tok-kw">extends</span> <span class="tok-type">PaymentState</span> {}
+<span class="tok-kw">class</span> <span class="tok-type">PaymentProcessing</span> <span class="tok-kw">extends</span> <span class="tok-type">PaymentState</span> {}
+<span class="tok-kw">class</span> <span class="tok-type">PaymentDone</span> <span class="tok-kw">extends</span> <span class="tok-type">PaymentState</span> {
+  <span class="tok-type">PaymentDone</span>(<span class="tok-kw">this</span>.receiptId);
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> receiptId;
+}
+<span class="tok-kw">class</span> <span class="tok-type">PaymentFailed</span> <span class="tok-kw">extends</span> <span class="tok-type">PaymentState</span> {
+  <span class="tok-type">PaymentFailed</span>(<span class="tok-kw">this</span>.reason);
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> reason;
+}
+
+<span class="tok-type">Widget</span> <span class="tok-fn">buildFor</span>(<span class="tok-type">PaymentState</span> state) =&gt; <span class="tok-kw">switch</span> (state) {
+      <span class="tok-type">PaymentIdle</span>() =&gt; <span class="tok-kw">const</span> <span class="tok-type">PayButton</span>(),
+      <span class="tok-type">PaymentProcessing</span>() =&gt; <span class="tok-kw">const</span> <span class="tok-type">CircularProgressIndicator</span>(),
+      <span class="tok-type">PaymentDone</span>(:<span class="tok-kw">final</span> receiptId) =&gt; <span class="tok-type">ReceiptView</span>(id: receiptId),
+      <span class="tok-type">PaymentFailed</span>(:<span class="tok-kw">final</span> reason) =&gt; <span class="tok-type">ErrorText</span>(reason),
+    };</code></pre></div>
+<p>This is the feature I'd teach first to anyone using Bloc or Riverpod. Add a new state next month and the compiler shows you every screen that needs updating. I compare the state management options in more detail in <a href="/blog/flutter-state-management-provider-riverpod-bloc">Provider vs Riverpod vs Bloc</a>.</p>
+<h2 id="5-extension-methods">5. Extension methods</h2>
+<p>Extensions add methods to types you don't own, such as <code>String</code>, <code>DateTime</code> or <code>BuildContext</code>, without subclassing.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">extension</span> <span class="tok-type">PriceFormat</span> <span class="tok-kw">on</span> num {
+  <span class="tok-type">String</span> <span class="tok-kw">get</span> rupees =&gt; <span class="tok-str">'₹${toStringAsFixed(2)}'</span>;
+}
+
+<span class="tok-kw">extension</span> <span class="tok-type">ContextX</span> <span class="tok-kw">on</span> <span class="tok-type">BuildContext</span> {
+  <span class="tok-kw">void</span> <span class="tok-fn">showSnack</span>(<span class="tok-type">String</span> text) =&gt;
+      <span class="tok-type">ScaffoldMessenger</span>.<span class="tok-kw">of</span>(<span class="tok-kw">this</span>).<span class="tok-fn">showSnackBar</span>(<span class="tok-type">SnackBar</span>(content: <span class="tok-type">Text</span>(text)));
+}
+
+<span class="tok-type">Text</span>(product.price.rupees);
+context.<span class="tok-fn">showSnack</span>(<span class="tok-str">'Saved'</span>);</code></pre></div>
+<p>Keep extensions small and obvious. If a teammate can't guess what <code>context.something</code> does from its name, it should be a normal function.</p>
+<h2 id="6-extension-types-zero-cost-wrappers">6. Extension types: zero-cost wrappers</h2>
+<p>Extension types, added in Dart 3.3, wrap an existing type with a new compile-time identity and no runtime cost. They're perfect for IDs that are all <code>int</code> or <code>String</code> underneath but must never be mixed up.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">extension</span> type <span class="tok-type">ProductId</span>(int value) {}
+<span class="tok-kw">extension</span> type <span class="tok-type">CustomerId</span>(int value) {}
+
+<span class="tok-kw">void</span> <span class="tok-fn">addToCart</span>(<span class="tok-type">ProductId</span> id) { <span class="tok-com">/* ... */</span> }
+
+<span class="tok-fn">addToCart</span>(<span class="tok-type">ProductId</span>(<span class="tok-num">42</span>));   <span class="tok-com">// OK</span>
+<span class="tok-fn">addToCart</span>(<span class="tok-type">CustomerId</span>(<span class="tok-num">42</span>));  <span class="tok-com">// compile error</span></code></pre></div>
+<p>In a POS or inventory app, mixing up a product ID and a store ID can silently corrupt data. Extension types make that mistake impossible to compile.</p>
+<h2 id="7-collection-if-for-spreads-and-null-aware-elements">7. Collection if, for, spreads and null-aware elements</h2>
+<p>Dart lets you build lists, sets and maps with logic inside the literal. This keeps widget trees readable.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">Column</span>(
+  children: [
+    <span class="tok-kw">const</span> <span class="tok-type">Header</span>(),
+    <span class="tok-kw">if</span> (user.isAdmin) <span class="tok-kw">const</span> <span class="tok-type">AdminPanel</span>(),
+    <span class="tok-kw">for</span> (<span class="tok-kw">final</span> order <span class="tok-kw">in</span> orders) <span class="tok-type">OrderTile</span>(order),
+    ...footerWidgets,
+  ],
+)</code></pre></div>
+<p>Dart 3.8 added <strong>null-aware elements</strong>: put <code>?</code> before an element and it's only added when it isn't null.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">final</span> <span class="tok-type">String</span>? subtitle = product.subtitle;
+<span class="tok-kw">final</span> lines = [<span class="tok-str">'Name: ${product.name}'</span>, ?subtitle];</code></pre></div>
+<p>Before this, you wrote <code>if (subtitle != null) subtitle</code>. Small change, but it adds up in forms and detail screens.</p>
+<h2 id="8-dot-shorthands">8. Dot shorthands</h2>
+<p>Dart 3.10 added dot shorthands: when the expected type is known, you can drop the type name and start with a dot. It's most useful with enums and Flutter's many alignment constants.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">enum</span> <span class="tok-type">OrderStatus</span> { pending, paid, shipped }
+
+<span class="tok-type">OrderStatus</span> status = .pending;
+
+<span class="tok-type">Row</span>(
+  mainAxisAlignment: .spaceBetween,
+  crossAxisAlignment: .center,
+  children: [<span class="tok-com">/* ... */</span>],
+)
+
+<span class="tok-type">String</span> <span class="tok-fn">label</span>(<span class="tok-type">OrderStatus</span> s) =&gt; <span class="tok-kw">switch</span> (s) {
+      .pending =&gt; <span class="tok-str">'Waiting for payment'</span>,
+      .paid =&gt; <span class="tok-str">'Paid'</span>,
+      .shipped =&gt; <span class="tok-str">'On the way'</span>,
+    };</code></pre></div>
+<p>It only works where the compiler can infer the type from context, so you'll still write the full name in some places. The official <a href="https://dart.dev/language/dot-shorthands" target="_blank" rel="noopener">dot shorthands guide</a> lists the rules.</p>
+<h2 id="9-async-await-futures-and-streams">9. async, await, Futures and Streams</h2>
+<p>Every Flutter app talks to an API, a database or a file. A <code>Future</code> is one value that arrives later; a <code>Stream</code> is many values over time.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">loadDashboard</span>() <span class="tok-kw">async</span> {
+  <span class="tok-kw">final</span> (orders, stock) = <span class="tok-kw">await</span> (api.<span class="tok-fn">fetchOrders</span>(), api.<span class="tok-fn">fetchStock</span>()).wait;
+  <span class="tok-com">// both requests ran at the same time</span>
+}
+
+<span class="tok-type">Stream</span>&lt;int&gt; <span class="tok-fn">lowStockCount</span>(<span class="tok-type">Database</span> db) =&gt;
+    db.<span class="tok-fn">watchProducts</span>().<span class="tok-fn">map</span>((list) =&gt; list.<span class="tok-fn">where</span>((p) =&gt; p.qty &lt; <span class="tok-num">5</span>).length);</code></pre></div>
+<p>The <code>.wait</code> on a record of futures runs them in parallel and gives you typed results. Two habits save a lot of debugging: always handle errors on futures you start (an unawaited future that throws is easy to miss), and cancel stream subscriptions in <code>dispose</code>.</p>
+<h2 id="10-isolates-for-heavy-work">10. Isolates for heavy work</h2>
+<p>Dart runs your code on one main thread, the same one that draws frames. Parse a large JSON file or generate a PDF there and the UI freezes. <code>Isolate.run</code> moves the work to a separate isolate with one line.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">final</span> products = <span class="tok-kw">await</span> <span class="tok-type">Isolate</span>.<span class="tok-fn">run</span>(() {
+  <span class="tok-kw">final</span> list = <span class="tok-fn">jsonDecode</span>(bigJsonString) <span class="tok-kw">as</span> <span class="tok-type">List</span>;
+  <span class="tok-kw">return</span> list.<span class="tok-fn">map</span>((e) =&gt; <span class="tok-type">Product</span>.<span class="tok-fn">fromJson</span>(e)).<span class="tok-fn">toList</span>();
+});</code></pre></div>
+<p>Flutter's <code>compute</code> function does the same thing. I reach for it when a screen stutters while processing data, which I cover in my <a href="/blog/flutter-performance-checklist">Flutter performance checklist</a>.</p>
+<h2 id="newer-features-worth-watching">Newer features worth watching</h2>
+<p>Dart keeps moving. Dart 3.12 added private named parameters, and primary constructors arrived as a new language feature in recent releases, with expanded documentation in Dart 3.13. Both cut constructor boilerplate. Check <a href="https://dart.dev/resources/whats-new" target="_blank" rel="noopener">what's new in Dart</a> before you use them, and make sure your whole team's SDK is new enough.</p>
+<h2 id="how-to-adopt-these-features-in-an-existing-app">How to adopt these features in an existing app</h2>
+<p>You don't need to rewrite a working app to use modern Dart. This is how I introduce these features into an older codebase without risk.</p>
+<p><strong>Raise the SDK constraint first.</strong> Update the <code>environment: sdk:</code> lower bound in <code>pubspec.yaml</code> to the version that has the features you want, and make sure every developer and your CI use a Flutter release that ships that Dart version. If one machine is behind, the build breaks there first, which is better than a surprise later.</p>
+<p><strong>Run the analyzer and <code>dart fix</code>.</strong> <code>dart analyze</code> shows deprecated APIs and new lint suggestions, and <code>dart fix --apply</code> can update many of them automatically. Review the diff before committing, as you would any automated change.</p>
+<p><strong>Adopt features where you touch code.</strong> When you open a file to fix a bug or add a feature, convert its state classes to a sealed hierarchy, replace a long <code>if-else</code> chain with a switch expression, or swap a temporary class for a record. Mixing old and new styles across the codebase for a while is fine.</p>
+<p><strong>Start with the features that prevent bugs.</strong> Sealed classes and exhaustive switches catch real mistakes. Dot shorthands and null-aware elements mainly make code shorter, so they're nice to have but not urgent.</p>
+<p><strong>Agree on conventions as a team.</strong> Decide together, for example, when to use a record versus a class, or whether to use dot shorthands for enums everywhere. Write it in your project's README or lint rules so code reviews don't turn into style debates.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="which-dart-version-do-i-need-for-these-features">Which Dart version do I need for these features?</h3>
+<p>Records, patterns, sealed classes and class modifiers need Dart 3.0. Extension types need 3.3, null-aware elements need 3.8 and dot shorthands need 3.10. Set the matching lower bound in the <code>environment: sdk:</code> constraint in <code>pubspec.yaml</code>.</p>
+<h3 id="should-i-use-records-or-classes-for-my-models">Should I use records or classes for my models?</h3>
+<p>Use classes for anything that represents a real thing in your app, such as a product, an order or a user, especially if it's serialised to JSON. Use records for short-lived, local results like a pair of totals returned from a function.</p>
+<h3 id="are-sealed-classes-the-same-as-enums">Are sealed classes the same as enums?</h3>
+<p>No. An enum has a fixed set of values with the same fields. A sealed class has a fixed set of subtypes, and each subtype can carry different data, like a receipt ID for success and a reason for failure.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>You don't need to learn all of Dart at once. Start with null safety done properly, then sealed classes and switch expressions for state, then records and patterns for cleaner parsing. Each one removes a type of bug you'd otherwise find in production.</p>
+<p>If you want an app built by someone who writes modern, maintainable Dart, see my <a href="/flutter-development">Flutter development</a> service.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/flutter-state-management-provider-riverpod-bloc"><span class="small-caps">Flutter · Dart · State management</span><strong>Flutter state management: how to choose between Provider, Riverpod and Bloc</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/flutter-testing-strategy"><span class="small-caps">Flutter · Testing · Dart</span><strong>A practical Flutter testing strategy: what to test with unit, widget and integration tests</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/offline-first-flutter-pos-inventory-app"><span class="small-caps">Flutter · Dart · Architecture</span><strong>Building an offline-first POS and inventory app in Flutter</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/mobile-app-development"><span>Mobile app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

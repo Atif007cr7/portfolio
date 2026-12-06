@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Using AI Coding Assistants Without Shipping Bugs | Atif</title>
+  <meta name="description" content="A practical workflow for coding with AI assistants and agents: small tasks, good context, tests first, careful review, security checks and client privacy.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Using AI Coding Assistants Without Shipping Bugs | Atif">
+  <meta property="og:description" content="A practical workflow for coding with AI assistants and agents: small tasks, good context, tests first, careful review, security checks and client privacy.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/ai-coding-assistants-without-shipping-bugs/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI coding assistant workflow cover showing a loop of small task, context, tests, AI draft, human review and CI before merging">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="AI">
+  <meta property="article:tag" content="Careers">
+  <meta property="article:tag" content="Testing">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Using AI Coding Assistants Without Shipping Bugs | Atif">
+  <meta name="twitter:description" content="A practical workflow for coding with AI assistants and agents: small tasks, good context, tests first, careful review, security checks and client privacy.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/ai-coding-assistants-without-shipping-bugs/cover.png">
+  <meta name="twitter:image:alt" content="AI coding assistant workflow cover showing a loop of small task, context, tests, AI draft, human review and CI before merging">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs#article",
+      "headline": "How to use AI coding assistants without shipping bugs: a working developer's workflow",
+      "description": "A practical workflow for coding with AI assistants and agents: small tasks, good context, tests first, careful review, security checks and client privacy.",
+      "url": "https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/ai-coding-assistants-without-shipping-bugs/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "AI",
+        "Careers",
+        "Testing"
+      ],
+      "wordCount": 1268,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do AI coding assistants make code worse?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can, if you accept large changes without review. Used with small tasks, good context, tests and careful review, they speed up the boring parts and leave you more time for the parts that need thought."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I tell clients I use AI tools?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I think so, especially if their code goes to a third-party service. Some clients are happy with it, some have rules about which tools are allowed, and some don't allow it at all. Asking first avoids problems later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which tasks should I never give to an AI assistant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There's no hard list, but be most careful with security, payments, data migrations and anything you don't understand well enough to review. If you can't judge whether the output is right, you shouldn't ship it."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to use AI coding assistants without shipping bugs: a working developer's workflow",
+          "item": "https://www.ansariatif.tech/blog/ai-coding-assistants-without-shipping-bugs"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">AI · Careers · Testing</p>
+          <h1 class="post-h1">How to use AI coding assistants without shipping bugs: a working developer's workflow</h1>
+          <p class="post-dek">A practical workflow for coding with AI assistants and agents: small tasks, good context, tests first, careful review, security checks and client privacy.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>6 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/ai-coding-assistants-without-shipping-bugs/cover.png" alt="AI coding assistant workflow cover showing a loop of small task, context, tests, AI draft, human review and CI before merging" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#why-ai-written-bugs-are-sneaky">Why AI-written bugs are sneaky</a></li><li><a href="#1-give-small-specific-tasks">1. Give small, specific tasks</a></li><li><a href="#2-give-the-right-context">2. Give the right context</a></li><li><a href="#3-ask-for-a-plan-before-code">3. Ask for a plan before code</a></li><li><a href="#4-tests-first-or-at-least-tests-together">4. Tests first, or at least tests together</a></li><li><a href="#5-review-every-line-with-a-checklist">5. Review every line, with a checklist</a></li><li><a href="#6-run-it-yourself">6. Run it yourself</a></li><li><a href="#7-be-extra-careful-in-these-areas">7. Be extra careful in these areas</a></li><li><a href="#8-watch-dependencies">8. Watch dependencies</a></li><li><a href="#9-keep-secrets-and-client-code-safe">9. Keep secrets and client code safe</a></li><li><a href="#10-let-agents-work-but-in-a-sandbox">10. Let agents work, but in a sandbox</a></li><li><a href="#keep-commits-small">Keep commits small</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>AI coding assistants make you faster only if you treat their output like a pull request from a fast but inexperienced colleague: give them small, clear tasks with the right context, ask for tests, read every line of the diff, run it yourself, and check the security-sensitive parts by hand. The bugs come from accepting large changes you haven't understood.</p>
+<p>I use AI assistants and coding agents every day for Flutter apps, backends and automation. This is the workflow that keeps my speed up without letting AI-written bugs reach clients.</p>
+<h2 id="why-ai-written-bugs-are-sneaky">Why AI-written bugs are sneaky</h2>
+<p>AI-generated code usually looks clean, follows the style of the file and compiles. That's exactly why its mistakes are easy to miss. In my own work, the typical problems are:</p>
+<ul><li><strong>Plausible but wrong logic,</strong> like an off-by-one in date ranges or a time zone ignored</li><li><strong>Missing edge cases:</strong> empty lists, null values, network failures, duplicate requests</li><li><strong>Inconsistent security:</strong> an authorisation check on one endpoint but not its sibling</li><li><strong>Invented APIs:</strong> a method or package option that doesn't exist, or exists in a different version</li><li><strong>Quiet scope creep:</strong> changes to files you didn't ask about, &quot;while it was there&quot;</li></ul>
+<p>None of these are rare among human developers either. The difference is volume: AI produces code quickly, so you can accept a lot of unreviewed code quickly.</p>
+<h2 id="1-give-small-specific-tasks">1. Give small, specific tasks</h2>
+<p>&quot;Build the orders feature&quot; produces a large, hard-to-review change. &quot;Add an endpoint <code>POST /v1/orders/{id}/cancel</code> that only works for orders in <code>pending</code> status, returns 409 otherwise, and records who cancelled it&quot; produces something you can check in a few minutes.</p>
+<p>A good task description includes:</p>
+<ul><li>What should change, and where</li><li>Inputs, outputs and error cases</li><li>Constraints: &quot;don't change the public API&quot;, &quot;use the existing repository class&quot;</li><li>How you'll know it works: the tests that should pass</li></ul>
+<p>This is the same skill as writing a good ticket for a junior developer, and it's one of the skills I mention in <a href="/blog/how-ai-is-changing-developer-jobs">how AI is changing developer jobs</a>.</p>
+<h2 id="2-give-the-right-context">2. Give the right context</h2>
+<p>Assistants do much better when they can see the relevant code: the model classes, the repository it should use, an existing endpoint to copy the style from, and your project conventions. Many tools support a project instructions file where you describe the architecture, commands and rules once. Keep it short and current.</p>
+<p>Don't give the whole repository when one folder will do. Too much irrelevant context can make results worse, not better.</p>
+<h2 id="3-ask-for-a-plan-before-code">3. Ask for a plan before code</h2>
+<p>For anything bigger than a small function, ask the assistant to outline its plan first: which files it will touch, what it will add, and what it's unsure about. Reviewing a five-line plan is much faster than reviewing a 400-line diff, and you can correct a wrong approach before any code exists.</p>
+<h2 id="4-tests-first-or-at-least-tests-together">4. Tests first, or at least tests together</h2>
+<p>Tests are the best defence against plausible-but-wrong code. Two approaches work well:</p>
+<ul><li><strong>You write the test, AI writes the code.</strong> You define the behaviour precisely; the assistant makes it pass.</li><li><strong>AI writes code and tests, you review the tests first.</strong> Check that the tests actually test the edge cases, not just the happy path. AI-written tests sometimes assert whatever the code currently does, bugs included.</li></ul>
+<p>A quick check: break the code on purpose and see if a test fails. If nothing fails, the tests aren't protecting you. My <a href="/blog/flutter-testing-strategy">Flutter testing strategy</a> post covers which tests to write for apps.</p>
+<h2 id="5-review-every-line-with-a-checklist">5. Review every line, with a checklist</h2>
+<p>I read AI diffs the way I'd review a colleague's pull request, with a few extra questions:</p>
+<ul><li>Does it do exactly what I asked, and nothing else?</li><li>Do the methods, packages and options it uses actually exist in the versions we use?</li><li>What happens with empty, null, very large or duplicate input?</li><li>What happens when the network or database fails?</li><li>Is authorisation checked on the server for every action?</li><li>Are errors handled and logged, not silently swallowed?</li><li>Would I be able to explain this code to someone else?</li></ul>
+<p>If I can't explain it, I don't merge it. I either ask the assistant to simplify it or rewrite it myself.</p>
+<h2 id="6-run-it-yourself">6. Run it yourself</h2>
+<p>Compiling isn't working. Run the app, call the endpoint, tap through the screen, try the failure cases. For Flutter apps, that means a real device for anything involving performance, permissions or layout on small screens.</p>
+<h2 id="7-be-extra-careful-in-these-areas">7. Be extra careful in these areas</h2>
+<p>Some code deserves a slow, manual review no matter who wrote it:</p>
+<ul><li><strong>Authentication and authorisation</strong></li><li><strong>Payments</strong>, including signature verification and webhooks; see my <a href="/blog/razorpay-flutter-integration">Razorpay integration tutorial</a> for what correct looks like</li><li><strong>Database migrations,</strong> especially ones that delete or transform data</li><li><strong>Cryptography and secrets handling</strong></li><li><strong>Anything with customers' personal data</strong></li></ul>
+<p>In these areas, I often write the core logic myself and use the assistant for the surrounding code and tests.</p>
+<h2 id="8-watch-dependencies">8. Watch dependencies</h2>
+<p>Assistants sometimes suggest packages that are outdated, unmaintained or don't exist. Attackers have started publishing malicious packages under names that AI tools tend to invent. Before adding any dependency:</p>
+<ul><li>Check it exists on the official registry (pub.dev, PyPI, npm)</li><li>Check who publishes it, when it was last updated and how widely it's used</li><li>Prefer the platform's built-in features or well-known packages</li></ul>
+<h2 id="9-keep-secrets-and-client-code-safe">9. Keep secrets and client code safe</h2>
+<ul><li>Never paste API keys, passwords or production data into an AI tool</li><li>Check whether your client allows their code to be sent to third-party AI services, and which ones; some contracts don't</li><li>Use your tool's settings to exclude secret files from context</li><li>Prefer business or enterprise plans with clear data terms for client work</li></ul>
+<h2 id="10-let-agents-work-but-in-a-sandbox">10. Let agents work, but in a sandbox</h2>
+<p>Coding agents can now run commands, edit many files and open pull requests. That's useful for well-defined tasks like upgrading a dependency or adding tests. Give them:</p>
+<ul><li>A branch, never your main branch directly</li><li>Limited permissions: no production credentials, no deploy rights</li><li>A clear definition of done, ideally passing tests</li><li>A human review before merge, with CI running the full test suite</li></ul>
+<h2 id="keep-commits-small">Keep commits small</h2>
+<p>Commit after each small, reviewed step. If the next AI change goes wrong, you can throw it away without losing good work. Small commits also make it easy to find which change introduced a bug.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="do-ai-coding-assistants-make-code-worse">Do AI coding assistants make code worse?</h3>
+<p>They can, if you accept large changes without review. Used with small tasks, good context, tests and careful review, they speed up the boring parts and leave you more time for the parts that need thought.</p>
+<h3 id="should-i-tell-clients-i-use-ai-tools">Should I tell clients I use AI tools?</h3>
+<p>I think so, especially if their code goes to a third-party service. Some clients are happy with it, some have rules about which tools are allowed, and some don't allow it at all. Asking first avoids problems later.</p>
+<h3 id="which-tasks-should-i-never-give-to-an-ai-assistant">Which tasks should I never give to an AI assistant?</h3>
+<p>There's no hard list, but be most careful with security, payments, data migrations and anything you don't understand well enough to review. If you can't judge whether the output is right, you shouldn't ship it.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>AI assistants are excellent at producing a first draft. Your job is everything around the draft: a clear task, the right context, a plan, tests that would catch the bug, a line-by-line review, running the code, and extra care with security and dependencies. Keep changes small and reviewed, and you get the speed without the bugs.</p>
+<p>If you need a developer who uses AI tools responsibly, see my <a href="/ai-development">AI development</a> and <a href="/web-app-development">web app development</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/how-ai-is-changing-developer-jobs"><span class="small-caps">AI · Careers</span><strong>How AI is changing developer jobs: a working developer's view</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-automation-small-business-what-to-automate-first"><span class="small-caps">AI · Automation</span><strong>AI automation for small businesses: what to automate first</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-booking-bot-for-appointment-businesses"><span class="small-caps">AI · Automation · WhatsApp</span><strong>How I build AI booking bots for salons, clinics and other appointment businesses</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/ai-development"><span>AI development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/web-app-development"><span>Web app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

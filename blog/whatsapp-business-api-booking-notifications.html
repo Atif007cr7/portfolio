@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WhatsApp Business API for Bookings &amp; Alerts | Atif</title>
+  <meta name="description" content="Send booking confirmations and reminders with the WhatsApp Business Platform: templates, the 24-hour window, webhooks, opt-in and per-message pricing.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="WhatsApp Business API for Bookings &amp; Alerts | Atif">
+  <meta property="og:description" content="Send booking confirmations and reminders with the WhatsApp Business Platform: templates, the 24-hour window, webhooks, opt-in and per-message pricing.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/whatsapp-business-api-booking-notifications/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WhatsApp Business API cover showing a booking confirmation template, a reminder, the 24-hour customer service window and a webhook to the backend">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="WhatsApp">
+  <meta property="article:tag" content="Automation">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="WhatsApp Business API for Bookings &amp; Alerts | Atif">
+  <meta name="twitter:description" content="Send booking confirmations and reminders with the WhatsApp Business Platform: templates, the 24-hour window, webhooks, opt-in and per-message pricing.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/whatsapp-business-api-booking-notifications/cover.png">
+  <meta name="twitter:image:alt" content="WhatsApp Business API cover showing a booking confirmation template, a reminder, the 24-hour customer service window and a webhook to the backend">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications#article",
+      "headline": "Using the WhatsApp Business API for bookings and notifications: a developer's guide",
+      "description": "Send booking confirmations and reminders with the WhatsApp Business Platform: templates, the 24-hour window, webhooks, opt-in and per-message pricing.",
+      "url": "https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/whatsapp-business-api-booking-notifications/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "WhatsApp",
+        "Automation",
+        "Backend"
+      ],
+      "wordCount": 1223,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I send bulk promotional messages with the API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You can send marketing templates to customers who opted in to receive them, within your messaging limits and WhatsApp's policies. Sending unwanted promotions quickly leads to blocks and lower quality ratings, so be selective."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a separate phone number for the API?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plan on a dedicated business number for the platform and check Meta's current onboarding options for numbers already used in the WhatsApp Business app. The number must be able to receive a verification code during setup."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a WhatsApp bot handle bookings fully automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if it's connected to the real booking system and can check availability and create bookings through your backend. Keep an easy handover to staff for unusual requests and complaints."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Using the WhatsApp Business API for bookings and notifications: a developer's guide",
+          "item": "https://www.ansariatif.tech/blog/whatsapp-business-api-booking-notifications"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">WhatsApp · Automation · Backend</p>
+          <h1 class="post-h1">Using the WhatsApp Business API for bookings and notifications: a developer's guide</h1>
+          <p class="post-dek">Send booking confirmations and reminders with the WhatsApp Business Platform: templates, the 24-hour window, webhooks, opt-in and per-message pricing.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>6 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/whatsapp-business-api-booking-notifications/cover.png" alt="WhatsApp Business API cover showing a booking confirmation template, a reminder, the 24-hour customer service window and a webhook to the backend" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#whatsapp-business-app-vs-the-business-platform">WhatsApp Business app vs the Business Platform</a></li><li><a href="#the-rules-that-shape-your-design">The rules that shape your design</a></li><li><a href="#setting-up">Setting up</a></li><li><a href="#sending-a-template-message">Sending a template message</a></li><li><a href="#receiving-messages-with-a-webhook">Receiving messages with a webhook</a></li><li><a href="#a-booking-flow-that-works">A booking flow that works</a></li><li><a href="#common-mistakes">Common mistakes</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>To send booking confirmations and reminders on WhatsApp from your own system, you use the WhatsApp Business Platform's Cloud API. Your backend sends pre-approved <strong>template messages</strong> for anything the business starts, such as confirmations, reminders and follow-ups, and receives customer replies through a <strong>webhook</strong>. When a customer messages you, a 24-hour customer service window opens, and during it you can reply with normal free-form messages. Meta charges per message.</p>
+<p>I integrate WhatsApp into booking systems and AI booking bots for appointment businesses. This guide covers the parts you need to get right, with the rules checked against Meta's own documentation.</p>
+<h2 id="whatsapp-business-app-vs-the-business-platform">WhatsApp Business app vs the Business Platform</h2>
+<p>The free <strong>WhatsApp Business app</strong> on a phone is for manual chatting. The <strong>WhatsApp Business Platform</strong> (the API) is for software: sending messages from your booking system, connecting a bot, or letting several staff members reply from a shared inbox. This post is about the platform.</p>
+<p>You can use the Cloud API directly from Meta, or go through a Business Solution Provider (BSP) that adds dashboards, inboxes and support on top. Going direct gives more control; a BSP can be faster to set up and easier for non-technical teams.</p>
+<h2 id="the-rules-that-shape-your-design">The rules that shape your design</h2>
+<h3 id="the-24-hour-customer-service-window">The 24-hour customer service window</h3>
+<p>According to Meta's <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">pricing documentation</a>, when a user messages the business, a 24-hour customer service window starts, and it resets each time the user messages again. While the window is open, the business can send non-template messages. When it's closed, the business can only send template messages.</p>
+<p>In practice:</p>
+<ul><li>A customer asks &quot;do you have a slot tomorrow?&quot; and the bot or staff can reply normally</li><li>A reminder the day before an appointment, when the customer hasn't messaged recently, must be a template</li><li>Your backend must track when each customer last messaged, so it knows which kind of message it can send</li></ul>
+<h3 id="template-messages">Template messages</h3>
+<p>Templates are message formats you submit for approval in advance, with placeholders for variable details. For example:</p>
+<aside class="note"><p>Hi {{1}}, your {{2}} appointment at {{3}} is confirmed for {{4}}. Reply CHANGE to reschedule.</p></aside>
+<p>Templates belong to categories, such as utility (confirmations, reminders, updates), marketing (offers, promotions) and authentication (one-time passwords). Choose the category honestly: a &quot;reminder&quot; that's really a promotion can be rejected or recategorised. Keep templates short, clear and specific.</p>
+<h3 id="pricing">Pricing</h3>
+<p>Meta's pricing page states that since 1 July 2025, Meta charges on a per-message basis, replacing the earlier conversation-based model. Rates depend on the template category and the recipient's country, and Meta has updated the rules for specific categories since then, including changes effective 1 October 2026. Check the <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">current pricing page</a> before quoting costs to a client, and build cost tracking into your system.</p>
+<h3 id="opt-in">Opt-in</h3>
+<p>WhatsApp requires that people agree to receive messages from the business. Collect opt-in clearly, for example a checkbox on the booking form saying the customer will receive booking updates on WhatsApp, store when and how they agreed, and make it easy to opt out. Messaging people who didn't agree leads to blocks and reports, which can lower your number's quality rating and limit your sending.</p>
+<h2 id="setting-up">Setting up</h2>
+<p>The main steps, in order:</p>
+<ol><li>Create a Meta Business account and complete business verification</li><li>Create an app in Meta's developer dashboard and add the WhatsApp product</li><li>Add and verify the phone number the business will send from</li><li>Create a system user and a permanent access token for your server</li><li>Submit your message templates for approval</li><li>Configure your webhook URL and subscribe to message events</li></ol>
+<p>Business verification and template approval can take time, so start them early in the project.</p>
+<h2 id="sending-a-template-message">Sending a template message</h2>
+<p>Your backend sends messages with an HTTP request to the Graph API's messages endpoint for your phone number ID. A booking confirmation looks like this:</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/whatsapp.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>import httpx
+
+async def send_booking_confirmation(phone: str, name: str, service: str, when: str):
+    payload = {
+        &quot;messaging_product&quot;: &quot;whatsapp&quot;,
+        &quot;to&quot;: phone,                          # international format, digits only
+        &quot;type&quot;: &quot;template&quot;,
+        &quot;template&quot;: {
+            &quot;name&quot;: &quot;booking_confirmed&quot;,
+            &quot;language&quot;: {&quot;code&quot;: &quot;en&quot;},
+            &quot;components&quot;: [{
+                &quot;type&quot;: &quot;body&quot;,
+                &quot;parameters&quot;: [
+                    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: name},
+                    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: service},
+                    {&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: when},
+                ],
+            }],
+        },
+    }
+    async with httpx.AsyncClient(timeout=10) as client:
+        r = await client.post(
+            f&quot;https://graph.facebook.com/{API_VERSION}/{PHONE_NUMBER_ID}/messages&quot;,
+            headers={&quot;Authorization&quot;: f&quot;Bearer {ACCESS_TOKEN}&quot;},
+            json=payload,
+        )
+    r.raise_for_status()
+    return r.json()[&quot;messages&quot;][0][&quot;id&quot;]      # store this to match status updates</code></pre></div>
+<p>Store the returned message ID with the booking. Status webhooks later tell you whether it was sent, delivered, read or failed.</p>
+<h2 id="receiving-messages-with-a-webhook">Receiving messages with a webhook</h2>
+<p>Meta calls your webhook URL for incoming messages and status updates. Two things are essential.</p>
+<p><strong>Verification:</strong> when you register the URL, Meta sends a GET request with a challenge that you must echo back if the verify token matches yours.</p>
+<p><strong>Signature checking:</strong> every POST carries an <code>X-Hub-Signature-256</code> header, an HMAC of the raw request body using your app secret. Verify it before trusting the payload:</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/webhook.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>import hashlib, hmac
+from fastapi import FastAPI, Request, HTTPException, Response
+
+app = FastAPI()
+
+@app.get(&quot;/webhooks/whatsapp&quot;)
+def verify(request: Request):
+    q = request.query_params
+    if q.get(&quot;hub.mode&quot;) == &quot;subscribe&quot; and q.get(&quot;hub.verify_token&quot;) == VERIFY_TOKEN:
+        return Response(q.get(&quot;hub.challenge&quot;), media_type=&quot;text/plain&quot;)
+    raise HTTPException(403)
+
+@app.post(&quot;/webhooks/whatsapp&quot;)
+async def receive(request: Request):
+    body = await request.body()
+    expected = &quot;sha256=&quot; + hmac.new(APP_SECRET.encode(), body, hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(expected, request.headers.get(&quot;X-Hub-Signature-256&quot;, &quot;&quot;)):
+        raise HTTPException(400)
+    queue.enqueue(body)        # process in the background, reply fast
+    return {&quot;ok&quot;: True}</code></pre></div>
+<p>Respond quickly and process messages in a background job. Webhooks can be retried, so handle each message ID only once, the same idempotency idea I use for payment webhooks in my <a href="/blog/razorpay-flutter-integration">Razorpay Flutter tutorial</a>.</p>
+<h2 id="a-booking-flow-that-works">A booking flow that works</h2>
+<p>Here's the flow I use for appointment businesses:</p>
+<ol><li><strong>Booking created</strong> in the app, website or by staff, with WhatsApp opt-in</li><li><strong>Confirmation</strong> sent immediately as a utility template, with the date, time and a &quot;reply to change&quot; note</li><li><strong>Reminder</strong> sent a set time before the appointment, also a template, with quick-reply buttons such as &quot;Confirm&quot; and &quot;Reschedule&quot;</li><li><strong>Customer replies</strong> and the 24-hour window opens, so a person or an AI assistant can handle the change in normal conversation</li><li><strong>Follow-up</strong> after the visit, such as a review request, only if the customer agreed to that kind of message</li></ol>
+<p>If you add an AI assistant at step 4, it should use tools that read and write the real booking system, never guess availability. I explain that design in <a href="/blog/ai-booking-bot-for-appointment-businesses">how I build AI booking bots</a>.</p>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul><li><strong>Sending free-form messages outside the window,</strong> which fail; always check the window first</li><li><strong>No opt-in records,</strong> which makes complaints hard to answer</li><li><strong>Phone numbers in the wrong format;</strong> normalise to international format when you save them</li><li><strong>Ignoring failed status webhooks,</strong> so the business thinks reminders went out when they didn't</li><li><strong>Long, vague templates</strong> that get rejected or ignored by customers</li><li><strong>Processing webhooks slowly</strong> inside the request, causing retries and duplicates</li></ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-send-bulk-promotional-messages-with-the-api">Can I send bulk promotional messages with the API?</h3>
+<p>You can send marketing templates to customers who opted in to receive them, within your messaging limits and WhatsApp's policies. Sending unwanted promotions quickly leads to blocks and lower quality ratings, so be selective.</p>
+<h3 id="do-i-need-a-separate-phone-number-for-the-api">Do I need a separate phone number for the API?</h3>
+<p>Plan on a dedicated business number for the platform and check Meta's current onboarding options for numbers already used in the WhatsApp Business app. The number must be able to receive a verification code during setup.</p>
+<h3 id="can-a-whatsapp-bot-handle-bookings-fully-automatically">Can a WhatsApp bot handle bookings fully automatically?</h3>
+<p>Yes, if it's connected to the real booking system and can check availability and create bookings through your backend. Keep an easy handover to staff for unusual requests and complaints.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>WhatsApp works well for booking confirmations and reminders when you design around its rules: templates for messages the business starts, free-form replies inside the 24-hour window, clear opt-in, verified webhooks, idempotent processing and per-message cost tracking. Get those right and WhatsApp becomes a reliable channel your customers already use.</p>
+<p>If you'd like WhatsApp connected to your booking system or app, see my <a href="/api-integration">API integration</a> and <a href="/business-automation">business automation</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/ai-booking-bot-for-appointment-businesses"><span class="small-caps">AI · Automation · WhatsApp</span><strong>How I build AI booking bots for salons, clinics and other appointment businesses</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-automation-small-business-what-to-automate-first"><span class="small-caps">AI · Automation</span><strong>AI automation for small businesses: what to automate first</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/fastapi-backend-for-flutter-app"><span class="small-caps">FastAPI · Flutter · Backend</span><strong>Building a FastAPI backend for a Flutter app: project structure, auth and API design</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/api-integration"><span>API integration</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/business-automation"><span>Business automation</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

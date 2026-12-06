@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Multi-Tenant SaaS: Lessons From a Salon App | Atif</title>
+  <meta name="description" content="How to design a multi-tenant SaaS: tenant isolation in the database, per-tenant settings, roles, time zones, billing and onboarding, from a salon platform.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Multi-Tenant SaaS: Lessons From a Salon App | Atif">
+  <meta property="og:description" content="How to design a multi-tenant SaaS: tenant isolation in the database, per-tenant settings, roles, time zones, billing and onboarding, from a salon platform.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/multi-tenant-saas-architecture-lessons/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Multi-tenant SaaS architecture cover showing several salons sharing one app and backend, with each salon's data kept separate by tenant ID">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="SaaS">
+  <meta property="article:tag" content="Architecture">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Multi-Tenant SaaS: Lessons From a Salon App | Atif">
+  <meta name="twitter:description" content="How to design a multi-tenant SaaS: tenant isolation in the database, per-tenant settings, roles, time zones, billing and onboarding, from a salon platform.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/multi-tenant-saas-architecture-lessons/cover.png">
+  <meta name="twitter:image:alt" content="Multi-tenant SaaS architecture cover showing several salons sharing one app and backend, with each salon's data kept separate by tenant ID">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons#article",
+      "headline": "Multi-tenant SaaS architecture: lessons from building a salon booking platform",
+      "description": "How to design a multi-tenant SaaS: tenant isolation in the database, per-tenant settings, roles, time zones, billing and onboarding, from a salon platform.",
+      "url": "https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/multi-tenant-saas-architecture-lessons/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "SaaS",
+        "Architecture",
+        "Backend"
+      ],
+      "wordCount": 1346,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Should I start with a database per tenant for security?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually not. A shared database with a central tenant filter, row-level security and leak tests is secure enough for most SaaS products and far cheaper to run. Offer a dedicated database later as a premium option if large customers require it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which backend stack is best for a multi-tenant SaaS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Any mainstream stack works: Laravel, FastAPI, Node.js or Serverpod with PostgreSQL. What matters more is enforcing tenant isolation in one place and testing it. Pick the stack your team knows best."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I handle a customer with many branches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Model branches as children of the tenant. Users belong to the tenant and get access to specific branches. Reports can then be per branch or across the whole business."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Multi-tenant SaaS architecture: lessons from building a salon booking platform",
+          "item": "https://www.ansariatif.tech/blog/multi-tenant-saas-architecture-lessons"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">SaaS · Architecture · Backend</p>
+          <h1 class="post-h1">Multi-tenant SaaS architecture: lessons from building a salon booking platform</h1>
+          <p class="post-dek">How to design a multi-tenant SaaS: tenant isolation in the database, per-tenant settings, roles, time zones, billing and onboarding, from a salon platform.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/multi-tenant-saas-architecture-lessons/cover.png" alt="Multi-tenant SaaS architecture cover showing several salons sharing one app and backend, with each salon's data kept separate by tenant ID" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#what-tenant-means">What &quot;tenant&quot; means</a></li><li><a href="#three-ways-to-isolate-data">Three ways to isolate data</a></li><li><a href="#enforcing-tenant-isolation">Enforcing tenant isolation</a></li><li><a href="#unique-constraints-include-the-tenant">Unique constraints include the tenant</a></li><li><a href="#roles-and-permissions">Roles and permissions</a></li><li><a href="#per-tenant-settings">Per-tenant settings</a></li><li><a href="#time-zones-and-dates">Time zones and dates</a></li><li><a href="#onboarding">Onboarding</a></li><li><a href="#billing-and-plan-limits">Billing and plan limits</a></li><li><a href="#notifications-and-ai-on-top">Notifications and AI on top</a></li><li><a href="#operating-a-saas">Operating a SaaS</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>A multi-tenant SaaS serves many businesses from one codebase and one deployment, while keeping each business's data completely separate. For most small and medium SaaS products, the right starting point is a shared database where every table has a <code>tenant_id</code>, enforced in one central place in the backend, and ideally by the database itself. Get that rule right on day one, because fixing a data leak between customers later is far harder than designing it out.</p>
+<p>I built a salon booking SaaS, where each salon signs up, sets up its services and staff, and takes bookings from its own customers. This post covers the decisions that mattered most, and the mistakes I'd warn anyone about.</p>
+<h2 id="what-tenant-means">What &quot;tenant&quot; means</h2>
+<p>A tenant is one paying customer of your SaaS: one salon, one clinic, one school. Inside a tenant there are users (owner, managers, staff) and the tenant's own customers. Sometimes a tenant has several branches, which adds a level below the tenant.</p>
+<p>Decide early what a tenant is in your product. For a salon platform I treat the business as the tenant and branches as a child entity, because the owner wants one login, one bill and reports across all branches.</p>
+<h2 id="three-ways-to-isolate-data">Three ways to isolate data</h2>
+<div class="table"><table><thead><tr><th>Approach</th><th>How it works</th><th>Good for</th><th>Downsides</th></tr></thead><tbody><tr><td>Shared tables</td><td>Every row has <code>tenant_id</code></td><td>Most small and medium SaaS</td><td>One missing filter can leak data</td></tr><tr><td>Schema per tenant</td><td>Same database, one schema each</td><td>Moderate number of tenants with stricter isolation</td><td>Migrations run per schema</td></tr><tr><td>Database per tenant</td><td>Separate database each</td><td>Large or regulated customers</td><td>Most expensive to operate</td></tr></tbody></table></div>
+<p>I started with shared tables, which is what I'd recommend to most founders. It's the cheapest to run, the simplest to migrate and the easiest to report across. You can move a large customer to its own database later if they need it.</p>
+<h2 id="enforcing-tenant-isolation">Enforcing tenant isolation</h2>
+<p>The danger with shared tables is a single query that forgets <code>WHERE tenant_id = ?</code>. One forgotten filter on one endpoint can show one salon's customers to another. So the rule should never depend on remembering.</p>
+<h3 id="resolve-the-tenant-once-per-request">Resolve the tenant once, per request</h3>
+<p>Every authenticated request carries the user's identity. The backend looks up which tenant that user belongs to and stores it in the request context. Endpoints never accept a tenant ID from the client for data access; a user who sends someone else's tenant ID must get nothing.</p>
+<h3 id="filter-in-one-place">Filter in one place</h3>
+<p>Use a data access layer that adds the tenant filter automatically. In an ORM, that might be a base repository or query scope that every model uses. Here's the idea in Python:</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/db/tenant.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>class TenantRepository:
+    def __init__(self, session, tenant_id: str):
+        self.session = session
+        self.tenant_id = tenant_id
+
+    def query(self, model):
+        return self.session.query(model).filter(model.tenant_id == self.tenant_id)
+
+    def add(self, obj):
+        obj.tenant_id = self.tenant_id   # never trust a tenant_id from the request body
+        self.session.add(obj)</code></pre></div>
+<h3 id="let-the-database-enforce-it-too">Let the database enforce it too</h3>
+<p>PostgreSQL's row-level security (RLS) can enforce the same rule inside the database: you set the current tenant on the connection, and a policy hides every row from other tenants. Even if a developer writes a raw query without the filter, the database returns nothing it shouldn't. It adds some complexity to connection handling, but for data as personal as customer bookings, I think it's worth it.</p>
+<h3 id="test-for-leaks">Test for leaks</h3>
+<p>I write tests that create two tenants with similar data, log in as tenant A and call every endpoint with tenant B's IDs. Every one must return &quot;not found&quot;. This test suite is the one I'd keep even if I deleted all the others.</p>
+<h2 id="unique-constraints-include-the-tenant">Unique constraints include the tenant</h2>
+<p>A classic bug: a unique constraint on <code>phone</code> in the customers table. Then a customer who visits two different salons can only exist in one of them. Uniqueness in a multi-tenant app is almost always per tenant: <code>UNIQUE (tenant_id, phone)</code>, <code>UNIQUE (tenant_id, service_name)</code>. Check every unique index with this in mind.</p>
+<h2 id="roles-and-permissions">Roles and permissions</h2>
+<p>A salon owner, a branch manager and a stylist need different access. I keep roles simple and fixed at first:</p>
+<ul><li><strong>Owner:</strong> everything, including billing and staff management</li><li><strong>Manager:</strong> bookings, customers and reports for assigned branches</li><li><strong>Staff:</strong> their own schedule and bookings</li></ul>
+<p>Permissions are checked on the server for every action, not just hidden in the UI. Resist building a fully custom permission editor until customers clearly need it; it's a lot of work and easy to get wrong.</p>
+<h2 id="per-tenant-settings">Per-tenant settings</h2>
+<p>Each salon has different opening hours, holidays, slot lengths, cancellation rules, tax settings and message templates. Store these as structured settings per tenant (and per branch where it differs), with sensible defaults so a new salon can start taking bookings in minutes.</p>
+<p>Avoid putting tenant-specific behaviour in code, like <code>if tenant == 'xyz'</code>. Once you start, every special case becomes permanent. Make it a setting or say no.</p>
+<h2 id="time-zones-and-dates">Time zones and dates</h2>
+<p>Even in a single-country product, store timestamps in UTC and keep each tenant's time zone as a setting. Calculate &quot;today's bookings&quot; and opening hours in the tenant's zone. It costs nothing at the start and saves a painful migration if you ever sign a customer abroad. Store dates of appointments together with the time zone used to book them.</p>
+<h2 id="onboarding">Onboarding</h2>
+<p>The first ten minutes decide whether a trial user becomes a customer. A good onboarding flow:</p>
+<ol><li>Sign up with business name and owner details</li><li>Pick a template (salon, spa, barber), which pre-fills common services</li><li>Add staff and working hours</li><li>Share a booking link</li><li>Make a test booking</li></ol>
+<p>Everything else, like branding, taxes and integrations, can wait until after the first booking.</p>
+<h2 id="billing-and-plan-limits">Billing and plan limits</h2>
+<p>Plans usually differ by number of branches, staff or messages. Keep plan limits as data, checked in one service, not scattered through the code. Decide early what happens when a payment fails: a grace period, then read-only access, never sudden deletion of a business's data.</p>
+<p>For Indian customers, recurring payments through a payment gateway have their own rules for mandates and authentication. I covered the payment side in my <a href="/blog/razorpay-flutter-integration">Razorpay Flutter integration tutorial</a>, and the same server-side verification principles apply to subscriptions.</p>
+<h2 id="notifications-and-ai-on-top">Notifications and AI on top</h2>
+<p>Once the core is solid, the features customers love are reminders on WhatsApp and SMS, and increasingly an AI assistant that answers customers and books slots. Both should respect the tenant's settings and use the tenant's own message templates. I explain the bot side in <a href="/blog/ai-booking-bot-for-appointment-businesses">how I build AI booking bots</a>.</p>
+<h2 id="operating-a-saas">Operating a SaaS</h2>
+<ul><li><strong>Per-tenant logging:</strong> every log line includes the tenant ID, so you can investigate one customer's issue quickly.</li><li><strong>Backups and restore:</strong> test restoring a single tenant's data, not only the whole database. Someone will delete their services list by accident.</li><li><strong>Data export and deletion:</strong> let a tenant export their data and delete their account. It builds trust and is increasingly a legal expectation.</li><li><strong>Noisy neighbours:</strong> rate-limit per tenant so one busy customer can't slow down everyone else.</li></ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="should-i-start-with-a-database-per-tenant-for-security">Should I start with a database per tenant for security?</h3>
+<p>Usually not. A shared database with a central tenant filter, row-level security and leak tests is secure enough for most SaaS products and far cheaper to run. Offer a dedicated database later as a premium option if large customers require it.</p>
+<h3 id="which-backend-stack-is-best-for-a-multi-tenant-saas">Which backend stack is best for a multi-tenant SaaS?</h3>
+<p>Any mainstream stack works: Laravel, FastAPI, Node.js or Serverpod with PostgreSQL. What matters more is enforcing tenant isolation in one place and testing it. Pick the stack your team knows best.</p>
+<h3 id="how-do-i-handle-a-customer-with-many-branches">How do I handle a customer with many branches?</h3>
+<p>Model branches as children of the tenant. Users belong to the tenant and get access to specific branches. Reports can then be per branch or across the whole business.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Multi-tenancy is mostly about discipline: resolve the tenant once per request, filter in one place, let the database enforce it too, make unique constraints per tenant, and test for leaks constantly. Add per-tenant settings, UTC timestamps, simple roles and clear billing rules, and you have a foundation that can grow from a few customers to many.</p>
+<p>If you're building a SaaS product, my <a href="/web-app-development">web app development</a> and <a href="/backend-development">backend development</a> services cover the full platform.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/offline-first-flutter-pos-inventory-app"><span class="small-caps">Flutter · Dart · Architecture</span><strong>Building an offline-first POS and inventory app in Flutter</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-booking-bot-for-appointment-businesses"><span class="small-caps">AI · Automation · WhatsApp</span><strong>How I build AI booking bots for salons, clinics and other appointment businesses</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/fastapi-backend-for-flutter-app"><span class="small-caps">FastAPI · Flutter · Backend</span><strong>Building a FastAPI backend for a Flutter app: project structure, auth and API design</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/web-app-development"><span>Web app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/backend-development"><span>Backend &amp; API development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

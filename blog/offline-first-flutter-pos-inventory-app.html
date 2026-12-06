@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Offline-First Flutter POS &amp; Inventory App Guide | Atif</title>
+  <meta name="description" content="How to build a Flutter POS and inventory app that keeps selling without internet: a local database, an outbox, stock as movements and safe sync.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Offline-First Flutter POS &amp; Inventory App Guide | Atif">
+  <meta property="og:description" content="How to build a Flutter POS and inventory app that keeps selling without internet: a local database, an outbox, stock as movements and safe sync.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/offline-first-flutter-pos-inventory-app/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Offline-first Flutter POS cover showing sales saved to a local database, queued in an outbox and synced to the server when the network returns">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Dart">
+  <meta property="article:tag" content="Architecture">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Offline-First Flutter POS &amp; Inventory App Guide | Atif">
+  <meta name="twitter:description" content="How to build a Flutter POS and inventory app that keeps selling without internet: a local database, an outbox, stock as movements and safe sync.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/offline-first-flutter-pos-inventory-app/cover.png">
+  <meta name="twitter:image:alt" content="Offline-first Flutter POS cover showing sales saved to a local database, queued in an outbox and synced to the server when the network returns">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app#article",
+      "headline": "Building an offline-first POS and inventory app in Flutter",
+      "description": "How to build a Flutter POS and inventory app that keeps selling without internet: a local database, an outbox, stock as movements and safe sync.",
+      "url": "https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/offline-first-flutter-pos-inventory-app/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Flutter",
+        "Dart",
+        "Architecture",
+        "Backend"
+      ],
+      "wordCount": 1336,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which local database is best for a Flutter POS app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "I prefer SQLite through drift for POS and inventory apps, because the data is relational (sales, lines, products, movements) and you need transactions and real queries for reports. Key-value stores are fine for settings, but not for billing data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can Firebase handle offline sales instead?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloud Firestore has offline persistence and syncs automatically, which can work for simpler apps. For a POS with strict stock rules, reports and accounting exports, I usually prefer my own backend with SQL, for the reasons in Firebase vs a custom backend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long can a device stay offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Technically as long as it has storage. In practice, set a policy with the business, for example a warning after a day without sync, because an offline device can't receive price changes and its sales aren't in central reports yet."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Building an offline-first POS and inventory app in Flutter",
+          "item": "https://www.ansariatif.tech/blog/offline-first-flutter-pos-inventory-app"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Flutter · Dart · Architecture · Backend</p>
+          <h1 class="post-h1">Building an offline-first POS and inventory app in Flutter</h1>
+          <p class="post-dek">How to build a Flutter POS and inventory app that keeps selling without internet: a local database, an outbox, stock as movements and safe sync.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/offline-first-flutter-pos-inventory-app/cover.png" alt="Offline-first Flutter POS cover showing sales saved to a local database, queued in an outbox and synced to the server when the network returns" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#why-online-with-a-cache-isn-t-enough">Why &quot;online with a cache&quot; isn't enough</a></li><li><a href="#the-building-blocks">The building blocks</a></li><li><a href="#client-generated-ids">Client-generated IDs</a></li><li><a href="#stock-as-movements-not-a-number">Stock as movements, not a number</a></li><li><a href="#writing-a-sale-in-one-transaction">Writing a sale in one transaction</a></li><li><a href="#the-sync-loop">The sync loop</a></li><li><a href="#making-the-server-safe-for-retries">Making the server safe for retries</a></li><li><a href="#handling-conflicts">Handling conflicts</a></li><li><a href="#what-the-cashier-sees">What the cashier sees</a></li><li><a href="#testing-offline-behaviour">Testing offline behaviour</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>A point-of-sale app must keep billing when the internet drops. The way to build that in Flutter is offline-first: every sale is written to a local database on the device first, recorded in an outbox, and synced to the server in the background when the connection returns. Stock is stored as a list of movements, not a single number, so sales made offline on two devices can be merged without losing anything.</p>
+<p>I've built an inventory management app with Flutter, FastAPI and SQL, and this post describes the patterns I'd use again for any shop-floor app: billing counters, warehouse scanners, field sales and delivery apps.</p>
+<h2 id="why-online-with-a-cache-isn-t-enough">Why &quot;online with a cache&quot; isn't enough</h2>
+<p>Many apps call the API for every action and cache the last response. That works for reading, but not for a shop counter. When the network drops in the middle of a bill:</p>
+<ul><li>The cashier can't finish the sale, and the customer waits</li><li>A retry may create the sale twice</li><li>Stock numbers on different devices drift apart</li></ul>
+<p>Offline-first flips the order. The local database is what the app reads and writes. The server is where devices share their changes, not something the UI waits for.</p>
+<h2 id="the-building-blocks">The building blocks</h2>
+<ol><li><strong>A local database</strong> with real tables and queries, such as SQLite through <a href="https://pub.dev/packages/drift" target="_blank" rel="noopener">drift</a> (pub.dev shows version 2.35.4 at the time of writing).</li><li><strong>Client-generated IDs</strong> so a record has its permanent ID before the server has seen it.</li><li><strong>An outbox table</strong> of changes waiting to be sent.</li><li><strong>A sync service</strong> that pushes the outbox and pulls changes from the server.</li><li><strong>A server API that accepts the same change twice</strong> without applying it twice.</li></ol>
+<h2 id="client-generated-ids">Client-generated IDs</h2>
+<p>If the server assigns IDs, an offline sale has no ID until it syncs, and anything that refers to it, like a receipt or a return, breaks. Generate a UUID on the device instead:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/data/tables.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">Sales</span> <span class="tok-kw">extends</span> <span class="tok-type">Table</span> {
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> id =&gt; <span class="tok-fn">text</span>()();                       <span class="tok-com">// UUID made on the device</span>
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> storeId =&gt; <span class="tok-fn">text</span>()();
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> deviceId =&gt; <span class="tok-fn">text</span>()();
+  <span class="tok-type">IntColumn</span> <span class="tok-kw">get</span> totalPaise =&gt; <span class="tok-fn">integer</span>()();
+  <span class="tok-type">DateTimeColumn</span> <span class="tok-kw">get</span> createdAt =&gt; <span class="tok-fn">dateTime</span>()();
+  <span class="tok-type">BoolColumn</span> <span class="tok-kw">get</span> synced =&gt; <span class="tok-fn">boolean</span>().<span class="tok-fn">withDefault</span>(<span class="tok-kw">const</span> <span class="tok-type">Constant</span>(<span class="tok-kw">false</span>))();
+
+  <span class="tok-meta">@override</span>
+  <span class="tok-type">Set</span>&lt;<span class="tok-type">Column</span>&gt; <span class="tok-kw">get</span> primaryKey =&gt; {id};
+}</code></pre></div>
+<p>Store money as integer paise, not <code>double</code>. Floating-point rounding errors on totals are a classic POS bug, and accountants notice them.</p>
+<h2 id="stock-as-movements-not-a-number">Stock as movements, not a number</h2>
+<p>This is the most important decision in an inventory app. If each device stores <code>quantity = 12</code> and sends &quot;set quantity to 11&quot; after a sale, two offline devices selling the same item will overwrite each other. One sale disappears from the stock count.</p>
+<p>Instead, record every change as a movement:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/data/tables.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">StockMovements</span> <span class="tok-kw">extends</span> <span class="tok-type">Table</span> {
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> id =&gt; <span class="tok-fn">text</span>()();            <span class="tok-com">// UUID</span>
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> productId =&gt; <span class="tok-fn">text</span>()();
+  <span class="tok-type">IntColumn</span> <span class="tok-kw">get</span> change =&gt; <span class="tok-fn">integer</span>()();      <span class="tok-com">// -1 for a sale, +24 for a delivery</span>
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> reason =&gt; <span class="tok-fn">text</span>()();        <span class="tok-com">// sale, purchase, return, adjustment</span>
+  <span class="tok-type">TextColumn</span> <span class="tok-kw">get</span> refId =&gt; <span class="tok-fn">text</span>().<span class="tok-fn">nullable</span>()(); <span class="tok-com">// the sale or purchase it came from</span>
+  <span class="tok-type">DateTimeColumn</span> <span class="tok-kw">get</span> createdAt =&gt; <span class="tok-fn">dateTime</span>()();
+
+  <span class="tok-meta">@override</span>
+  <span class="tok-type">Set</span>&lt;<span class="tok-type">Column</span>&gt; <span class="tok-kw">get</span> primaryKey =&gt; {id};
+}</code></pre></div>
+<p>Current stock is the sum of movements for a product. Movements from different devices never conflict: the server simply stores all of them. For speed, keep a cached total per product and update it when movements are added, but treat the movements as the truth.</p>
+<p>This also gives you an audit trail for free. When stock doesn't match the shelf, you can see every sale, delivery and adjustment that led to the number.</p>
+<h2 id="writing-a-sale-in-one-transaction">Writing a sale in one transaction</h2>
+<p>The sale, its line items, the stock movements and the outbox entry must all be saved together, or none of them:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/data/sales_repository.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">recordSale</span>(<span class="tok-type">Sale</span> sale, <span class="tok-type">List</span>&lt;<span class="tok-type">SaleLine</span>&gt; lines) {
+  <span class="tok-kw">return</span> db.<span class="tok-fn">transaction</span>(() <span class="tok-kw">async</span> {
+    <span class="tok-kw">await</span> db.<span class="tok-fn">into</span>(db.sales).<span class="tok-fn">insert</span>(sale.<span class="tok-fn">toCompanion</span>());
+    <span class="tok-kw">for</span> (<span class="tok-kw">final</span> line <span class="tok-kw">in</span> lines) {
+      <span class="tok-kw">await</span> db.<span class="tok-fn">into</span>(db.saleLines).<span class="tok-fn">insert</span>(line.<span class="tok-fn">toCompanion</span>());
+      <span class="tok-kw">await</span> db.<span class="tok-fn">into</span>(db.stockMovements).<span class="tok-fn">insert</span>(<span class="tok-type">StockMovementsCompanion</span>.<span class="tok-fn">insert</span>(
+        id: uuid.<span class="tok-fn">v4</span>(),
+        productId: line.productId,
+        change: -line.qty,
+        reason: <span class="tok-str">'sale'</span>,
+        refId: <span class="tok-type">Value</span>(sale.id),
+        createdAt: sale.createdAt,
+      ));
+    }
+    <span class="tok-kw">await</span> db.<span class="tok-fn">into</span>(db.outbox).<span class="tok-fn">insert</span>(<span class="tok-type">OutboxCompanion</span>.<span class="tok-fn">insert</span>(
+      id: uuid.<span class="tok-fn">v4</span>(),
+      kind: <span class="tok-str">'sale'</span>,
+      payload: <span class="tok-fn">jsonEncode</span>(sale.<span class="tok-fn">toSyncJson</span>(lines)),
+      createdAt: <span class="tok-type">DateTime</span>.<span class="tok-fn">now</span>(),
+    ));
+  });
+}</code></pre></div>
+<p>If the app crashes halfway, the transaction rolls back and the bill isn't half-saved.</p>
+<h2 id="the-sync-loop">The sync loop</h2>
+<p>The sync service runs when the app starts, when connectivity returns, after each sale, and on a timer as a fallback. It does two things.</p>
+<p><strong>Push:</strong> send outbox entries in order. The server responds with the IDs it accepted, and the app deletes those entries. If the request fails, the entries stay and are retried later, with a growing delay between attempts.</p>
+<p><strong>Pull:</strong> ask the server for changes since the last sync, such as new products, price changes and stock movements from other devices, and apply them locally.</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/sync/sync_service.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">push</span>() <span class="tok-kw">async</span> {
+  <span class="tok-kw">final</span> batch = <span class="tok-kw">await</span> outbox.<span class="tok-fn">oldest</span>(limit: <span class="tok-num">50</span>);
+  <span class="tok-kw">if</span> (batch.isEmpty) <span class="tok-kw">return</span>;
+  <span class="tok-kw">final</span> accepted = <span class="tok-kw">await</span> api.<span class="tok-fn">postChanges</span>(batch);  <span class="tok-com">// server returns accepted ids</span>
+  <span class="tok-kw">await</span> outbox.<span class="tok-fn">deleteIds</span>(accepted);
+}</code></pre></div>
+<p>Don't rely on a &quot;connected&quot; signal alone. A phone can show Wi-Fi with no real internet. Treat a successful request as the only proof of connectivity.</p>
+<h2 id="making-the-server-safe-for-retries">Making the server safe for retries</h2>
+<p>Retries are normal in offline-first apps: a request can reach the server and the response can be lost on the way back. The app then sends it again. The server must recognise duplicates:</p>
+<ul><li>Use the client-generated UUID as the primary key, and ignore inserts that already exist</li><li>Return success for duplicates, so the app clears its outbox</li><li>Apply each batch in a database transaction</li></ul>
+<p>In my FastAPI backends this is usually an <code>INSERT ... ON CONFLICT DO NOTHING</code> on the sale ID, then the same for its lines and movements. I go through the structure of such a backend in <a href="/blog/fastapi-backend-for-flutter-app">building a FastAPI backend for a Flutter app</a>.</p>
+<h2 id="handling-conflicts">Handling conflicts</h2>
+<p>Movements avoid most conflicts, but some data can still be edited in two places, like a product's price or name. For those, keep the rule simple and explain it to the client:</p>
+<ul><li><strong>Server wins for master data.</strong> Prices, product names and tax rates are edited in the admin panel and pushed to devices. Counter devices can't edit them.</li><li><strong>Device wins for its own transactions.</strong> A sale recorded on a device is a fact; the server never changes it, only adds returns or adjustments as new records.</li><li><strong>Price at the time of sale.</strong> Store the price used in each sale line, so a later price change doesn't rewrite old bills.</li></ul>
+<h2 id="what-the-cashier-sees">What the cashier sees</h2>
+<p>Offline-first is also a UI problem. The cashier needs to know what's happening without being worried by it:</p>
+<ul><li>A small indicator showing pending sales waiting to sync</li><li>A clear warning if sync has failed for a long time, because a device that never syncs is a risk</li><li>No spinners on billing actions: they're local, so they should be instant</li></ul>
+<p>Reports that need data from every device, like today's total for all counters, should say when they were last updated.</p>
+<h2 id="testing-offline-behaviour">Testing offline behaviour</h2>
+<p>I test these cases on real devices, not just the emulator:</p>
+<ul><li>Turn on airplane mode, make sales, turn it off and check the server</li><li>Kill the app during a sync and restart it</li><li>Make sales of the same product on two offline devices, then sync both</li><li>Send the same batch twice to the server and check nothing is doubled</li><li>Change a price on the server while a device is offline</li></ul>
+<p>The repository and sync code should also have unit tests with a fake API, so these cases are checked on every change. My <a href="/blog/flutter-testing-strategy">Flutter testing strategy</a> post covers how I organise those tests.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="which-local-database-is-best-for-a-flutter-pos-app">Which local database is best for a Flutter POS app?</h3>
+<p>I prefer SQLite through drift for POS and inventory apps, because the data is relational (sales, lines, products, movements) and you need transactions and real queries for reports. Key-value stores are fine for settings, but not for billing data.</p>
+<h3 id="can-firebase-handle-offline-sales-instead">Can Firebase handle offline sales instead?</h3>
+<p>Cloud Firestore has offline persistence and syncs automatically, which can work for simpler apps. For a POS with strict stock rules, reports and accounting exports, I usually prefer my own backend with SQL, for the reasons in <a href="/blog/firebase-vs-custom-backend-flutter">Firebase vs a custom backend</a>.</p>
+<h3 id="how-long-can-a-device-stay-offline">How long can a device stay offline?</h3>
+<p>Technically as long as it has storage. In practice, set a policy with the business, for example a warning after a day without sync, because an offline device can't receive price changes and its sales aren't in central reports yet.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>An offline-first POS app writes everything locally, uses client-generated IDs, stores stock as movements, queues changes in an outbox and syncs with a server that safely accepts retries. None of this is exotic, but each piece prevents a real problem: lost sales, double sales, or stock that never matches the shelf.</p>
+<p>If you need a POS, inventory or field app that keeps working on a bad network, see my <a href="/flutter-development">Flutter development</a> and <a href="/backend-development">backend development</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/dart-features-every-flutter-developer-should-know"><span class="small-caps">Dart · Flutter</span><strong>10 Dart features every Flutter developer should know, with code examples</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/fastapi-backend-for-flutter-app"><span class="small-caps">FastAPI · Flutter · Backend</span><strong>Building a FastAPI backend for a Flutter app: project structure, auth and API design</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/firebase-vs-custom-backend-flutter"><span class="small-caps">Firebase · Flutter · Backend</span><strong>Firebase vs a custom backend for Flutter apps: how to choose</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/backend-development"><span>Backend &amp; API development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Firebase vs Custom Backend for Flutter Apps | Atif</title>
+  <meta name="description" content="Should your Flutter app use Firebase or a custom backend with SQL? Compare speed, data model, reporting, security, cost and lock-in, plus a hybrid option.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Firebase vs Custom Backend for Flutter Apps | Atif">
+  <meta property="og:description" content="Should your Flutter app use Firebase or a custom backend with SQL? Compare speed, data model, reporting, security, cost and lock-in, plus a hybrid option.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/firebase-vs-custom-backend-flutter/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Firebase vs custom backend cover comparing a managed Firebase setup with a custom API and SQL database, and a hybrid of both">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Firebase">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firebase vs Custom Backend for Flutter Apps | Atif">
+  <meta name="twitter:description" content="Should your Flutter app use Firebase or a custom backend with SQL? Compare speed, data model, reporting, security, cost and lock-in, plus a hybrid option.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/firebase-vs-custom-backend-flutter/cover.png">
+  <meta name="twitter:image:alt" content="Firebase vs custom backend cover comparing a managed Firebase setup with a custom API and SQL database, and a hybrid of both">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter#article",
+      "headline": "Firebase vs a custom backend for Flutter apps: how to choose",
+      "description": "Should your Flutter app use Firebase or a custom backend with SQL? Compare speed, data model, reporting, security, cost and lock-in, plus a hybrid option.",
+      "url": "https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/firebase-vs-custom-backend-flutter/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Firebase",
+        "Flutter",
+        "Backend"
+      ],
+      "wordCount": 1240,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I start with Firebase and move to a custom backend later?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but plan for it. Keep Firestore access behind repository classes in your app, so only the data layer changes when you migrate. Migrating data and rules still takes real effort, so don't treat it as free."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Firebase secure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Firebase infrastructure is secure, but your app's security depends on your security rules. Rules that are too open are a common cause of data leaks. Test them with the Firebase emulator and keep them as strict as possible."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Supabase a good alternative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Supabase offers a PostgreSQL database with authentication, storage and real-time features, so it sits between Firebase and a fully custom backend. It's worth considering when you want SQL with managed convenience."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Firebase vs a custom backend for Flutter apps: how to choose",
+          "item": "https://www.ansariatif.tech/blog/firebase-vs-custom-backend-flutter"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Firebase · Flutter · Backend</p>
+          <h1 class="post-h1">Firebase vs a custom backend for Flutter apps: how to choose</h1>
+          <p class="post-dek">Should your Flutter app use Firebase or a custom backend with SQL? Compare speed, data model, reporting, security, cost and lock-in, plus a hybrid option.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>6 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/firebase-vs-custom-backend-flutter/cover.png" alt="Firebase vs custom backend cover comparing a managed Firebase setup with a custom API and SQL database, and a hybrid of both" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#what-each-option-gives-you">What each option gives you</a></li><li><a href="#comparison">Comparison</a></li><li><a href="#where-firebase-shines">Where Firebase shines</a></li><li><a href="#where-firebase-gets-hard">Where Firebase gets hard</a></li><li><a href="#where-a-custom-backend-shines">Where a custom backend shines</a></li><li><a href="#where-a-custom-backend-costs-more">Where a custom backend costs more</a></li><li><a href="#the-hybrid-i-use-most-often">The hybrid I use most often</a></li><li><a href="#questions-to-decide">Questions to decide</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>Use <strong>Firebase</strong> when you need to launch quickly, your data is simple and document-shaped, you want real-time updates and offline sync out of the box, and you don't need complex reports. Use a <strong>custom backend</strong> with a SQL database when your app has relational data like orders, stock, invoices and bookings, needs reports and integrations, has strict business rules, or must avoid depending on one vendor. Many apps do best with a <strong>hybrid</strong>: Firebase for authentication and push notifications, and a custom API with SQL for the core data.</p>
+<p>I've built Flutter apps on both. I've used Cloud Firestore with security rules for a live voting page with real-time leaderboards, and FastAPI or Laravel with SQL databases for inventory, payments and business apps. Here's how I decide.</p>
+<h2 id="what-each-option-gives-you">What each option gives you</h2>
+<p><strong>Firebase</strong> is Google's set of managed services for apps. The parts most Flutter apps use are Authentication, Cloud Firestore (a NoSQL document database), Cloud Storage, Cloud Messaging for push notifications, Cloud Functions, Crashlytics and Analytics. The Flutter app talks to most of these directly through the FlutterFire plugins, and access is controlled by security rules.</p>
+<p><strong>A custom backend</strong> is an API you write and host, for example with FastAPI, Laravel, Node.js or Serverpod, backed by a database such as PostgreSQL or MySQL. The app only talks to your API, and the API enforces every rule.</p>
+<h2 id="comparison">Comparison</h2>
+<div class="table"><table><thead><tr><th>Factor</th><th>Firebase (Firestore)</th><th>Custom backend (SQL)</th></tr></thead><tbody><tr><td>Time to first version</td><td>Very fast</td><td>Slower to start</td></tr><tr><td>Data model</td><td>Documents and collections</td><td>Tables with relations and joins</td></tr><tr><td>Real-time updates</td><td>Built in</td><td>Possible, you build it</td></tr><tr><td>Offline sync</td><td>Built in</td><td>You build it</td></tr><tr><td>Complex queries and reports</td><td>Limited</td><td>Strong</td></tr><tr><td>Business rules</td><td>Security rules and Cloud Functions</td><td>Anywhere in your code</td></tr><tr><td>Cost model</td><td>Pay per read, write and storage</td><td>Pay for servers and database</td></tr><tr><td>Vendor lock-in</td><td>High</td><td>Low</td></tr><tr><td>Operations work</td><td>Minimal</td><td>You run and monitor it</td></tr></tbody></table></div>
+<h2 id="where-firebase-shines">Where Firebase shines</h2>
+<h3 id="speed-to-launch">Speed to launch</h3>
+<p>Sign-in with Google, email or phone, a database, file uploads and push notifications can all work in a day or two. For an MVP, a hackathon project or an internal tool, this speed is valuable.</p>
+<h3 id="real-time-and-offline">Real-time and offline</h3>
+<p>Firestore pushes changes to every listening device, and its offline persistence lets the app keep working without a connection. Chat, live dashboards, collaborative lists and leaderboards are natural fits.</p>
+<h3 id="no-servers-to-manage">No servers to manage</h3>
+<p>There's no server to patch, scale or monitor. For a small team without backend experience, that removes a whole category of work.</p>
+<h2 id="where-firebase-gets-hard">Where Firebase gets hard</h2>
+<h3 id="relational-data-and-reporting">Relational data and reporting</h3>
+<p>Firestore queries are fast but limited. Questions like &quot;total sales per product per branch for last month, excluding returns&quot; are simple SQL queries but awkward in Firestore. You end up keeping duplicate data, writing Cloud Functions to maintain totals, or exporting to another system for reports.</p>
+<h3 id="security-rules-for-complex-logic">Security rules for complex logic</h3>
+<p>Security rules are powerful, but complex business rules written in them are hard to read and test. When rules decide whether a user can change stock, apply a discount or vote again, every mistake is a security hole. I keep rules strict and simple, and move complex decisions into server code.</p>
+<h3 id="cost-predictability">Cost predictability</h3>
+<p>Firestore charges per document read, write and delete. A screen that reads a large collection on every open, or a listener that refetches too much, can grow costs quietly. Design queries carefully, and set budget alerts in Google Cloud from day one.</p>
+<h3 id="lock-in">Lock-in</h3>
+<p>Your data model, queries, security rules and client code all become Firebase-specific. Moving away later means rewriting a lot. That's acceptable for some apps, but it should be a conscious choice.</p>
+<h2 id="where-a-custom-backend-shines">Where a custom backend shines</h2>
+<h3 id="business-data-with-relations">Business data with relations</h3>
+<p>Orders with line items, products with stock movements, bookings with staff and services, invoices with taxes. This is what relational databases are designed for, with transactions, constraints and joins that keep data correct. My <a href="/blog/offline-first-flutter-pos-inventory-app">offline-first POS and inventory post</a> shows why this matters for stock.</p>
+<h3 id="rules-in-one-place">Rules in one place</h3>
+<p>All rules live in server code you can read, test and review. The app can be simple, and a web dashboard or another app can use the same API with the same rules.</p>
+<h3 id="integrations">Integrations</h3>
+<p>Payment gateways, accounting tools, WhatsApp, SMS and other company systems usually need server-side code with secrets anyway. A backend gives those integrations a natural home. Payment verification, for example, must happen on a server, as I explain in my <a href="/blog/razorpay-flutter-integration">Razorpay Flutter tutorial</a>.</p>
+<h3 id="portability">Portability</h3>
+<p>SQL databases and standard APIs run on any cloud or server, so you can move hosting providers if prices or needs change.</p>
+<h2 id="where-a-custom-backend-costs-more">Where a custom backend costs more</h2>
+<ul><li><strong>Time to build:</strong> authentication, file uploads and notifications take longer than with Firebase</li><li><strong>Operations:</strong> you need hosting, backups, monitoring, security updates and scaling</li><li><strong>Real-time and offline:</strong> possible, but you build them yourself or add tools for them</li></ul>
+<h2 id="the-hybrid-i-use-most-often">The hybrid I use most often</h2>
+<p>For many business apps, I combine the strengths:</p>
+<ul><li><strong>Firebase Authentication</strong> for sign-in, because it's reliable and supports phone OTP, Google and Apple sign-in</li><li><strong>Firebase Cloud Messaging</strong> for push notifications</li><li><strong>Crashlytics</strong> for crash reports</li><li><strong>A custom API with PostgreSQL or MySQL</strong> for all business data, verifying the Firebase ID token on each request</li></ul>
+<p>The app signs in with Firebase, gets an ID token, and sends it to the API. The API verifies the token with the Firebase Admin SDK and looks up the user in its own database. You get Firebase's convenience for the commodity parts and full control over the data that matters. My <a href="/blog/fastapi-backend-for-flutter-app">FastAPI backend for Flutter</a> post shows how the API side is structured.</p>
+<p>Firebase also offers Data Connect, which puts a PostgreSQL database behind Firebase-style tooling. It's worth evaluating if you like Firebase's workflow but need relational data.</p>
+<h2 id="questions-to-decide">Questions to decide</h2>
+<ol><li><strong>Will you need reports across many records?</strong> If yes, lean towards SQL.</li><li><strong>Is real-time collaboration central to the app?</strong> If yes, Firestore is attractive.</li><li><strong>Are there integrations with payments, accounting or other systems?</strong> If yes, you need server code anyway.</li><li><strong>Who will maintain it?</strong> A team without backend skills may be better served by Firebase.</li><li><strong>How long will the app live?</strong> For a long-lived product, lock-in and cost predictability matter more.</li></ol>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-start-with-firebase-and-move-to-a-custom-backend-later">Can I start with Firebase and move to a custom backend later?</h3>
+<p>Yes, but plan for it. Keep Firestore access behind repository classes in your app, so only the data layer changes when you migrate. Migrating data and rules still takes real effort, so don't treat it as free.</p>
+<h3 id="is-firebase-secure">Is Firebase secure?</h3>
+<p>Firebase infrastructure is secure, but your app's security depends on your security rules. Rules that are too open are a common cause of data leaks. Test them with the Firebase emulator and keep them as strict as possible.</p>
+<h3 id="is-supabase-a-good-alternative">Is Supabase a good alternative?</h3>
+<p>Supabase offers a PostgreSQL database with authentication, storage and real-time features, so it sits between Firebase and a fully custom backend. It's worth considering when you want SQL with managed convenience.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Firebase is excellent for launching fast, real-time features and apps with simple data. A custom backend with SQL is better for business apps with relational data, reports, integrations and strict rules. Often the best answer is a hybrid: Firebase for authentication, notifications and crash reports, and your own API for the data that runs the business.</p>
+<p>If you're deciding for your app, my <a href="/backend-development">backend development</a> and <a href="/flutter-development">Flutter development</a> services cover both approaches.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/fastapi-backend-for-flutter-app"><span class="small-caps">FastAPI · Flutter · Backend</span><strong>Building a FastAPI backend for a Flutter app: project structure, auth and API design</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/offline-first-flutter-pos-inventory-app"><span class="small-caps">Flutter · Dart · Architecture</span><strong>Building an offline-first POS and inventory app in Flutter</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/use-llm-api-in-flutter-app-securely"><span class="small-caps">Flutter · AI · Backend</span><strong>How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/backend-development"><span>Backend &amp; API development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

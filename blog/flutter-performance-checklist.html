@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter Performance Checklist: Fix Jank Fast | Atif</title>
+  <meta name="description" content="A step-by-step Flutter performance checklist: profile in the right mode, cut rebuilds, fix slow lists and images, move heavy work off the UI thread.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/flutter-performance-checklist">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Flutter Performance Checklist: Fix Jank Fast | Atif">
+  <meta property="og:description" content="A step-by-step Flutter performance checklist: profile in the right mode, cut rebuilds, fix slow lists and images, move heavy work off the UI thread.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/flutter-performance-checklist">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/flutter-performance-checklist/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flutter performance checklist cover with a frame-timing chart, showing fewer rebuilds, lazy lists, resized images and work moved to isolates">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="Performance">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flutter Performance Checklist: Fix Jank Fast | Atif">
+  <meta name="twitter:description" content="A step-by-step Flutter performance checklist: profile in the right mode, cut rebuilds, fix slow lists and images, move heavy work off the UI thread.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/flutter-performance-checklist/cover.png">
+  <meta name="twitter:image:alt" content="Flutter performance checklist cover with a frame-timing chart, showing fewer rebuilds, lazy lists, resized images and work moved to isolates">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/flutter-performance-checklist#article",
+      "headline": "A practical Flutter performance checklist: find and fix jank, slow lists and big builds",
+      "description": "A step-by-step Flutter performance checklist: profile in the right mode, cut rebuilds, fix slow lists and images, move heavy work off the UI thread.",
+      "url": "https://www.ansariatif.tech/blog/flutter-performance-checklist",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/flutter-performance-checklist",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/flutter-performance-checklist/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Flutter",
+        "Performance"
+      ],
+      "wordCount": 1371,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/flutter-performance-checklist#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Flutter slower than native apps?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For typical business apps, a well-built Flutter app feels as smooth as a native one. Performance problems in Flutter apps almost always come from the app's own code, like the issues in this checklist, not from the framework itself."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my Flutter app smooth in the emulator but slow on my phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The emulator runs on your computer's powerful CPU, and you may also be testing in debug mode. Always test in profile mode on a real device, especially a budget phone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does state management affect performance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The library itself rarely matters. What matters is how much of the tree rebuilds when state changes. Any of the popular options can be fast if each widget listens only to the data it needs."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/flutter-performance-checklist#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "A practical Flutter performance checklist: find and fix jank, slow lists and big builds",
+          "item": "https://www.ansariatif.tech/blog/flutter-performance-checklist"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Flutter · Performance</p>
+          <h1 class="post-h1">A practical Flutter performance checklist: find and fix jank, slow lists and big builds</h1>
+          <p class="post-dek">A step-by-step Flutter performance checklist: profile in the right mode, cut rebuilds, fix slow lists and images, move heavy work off the UI thread.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>7 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/flutter-performance-checklist/cover.png" alt="Flutter performance checklist cover with a frame-timing chart, showing fewer rebuilds, lazy lists, resized images and work moved to isolates" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#1-measure-in-profile-mode-on-a-real-device">1. Measure in profile mode on a real device</a></li><li><a href="#2-find-out-whether-the-ui-thread-or-the-raster-thread-is-slow">2. Find out whether the UI thread or the raster thread is slow</a></li><li><a href="#3-cut-unnecessary-rebuilds">3. Cut unnecessary rebuilds</a></li><li><a href="#4-build-long-lists-lazily">4. Build long lists lazily</a></li><li><a href="#5-decode-images-at-the-size-you-display-them">5. Decode images at the size you display them</a></li><li><a href="#6-move-heavy-work-off-the-ui-thread">6. Move heavy work off the UI thread</a></li><li><a href="#7-watch-out-for-expensive-effects">7. Watch out for expensive effects</a></li><li><a href="#8-animations">8. Animations</a></li><li><a href="#9-memory-leaks">9. Memory leaks</a></li><li><a href="#10-app-size-and-startup-time">10. App size and startup time</a></li><li><a href="#a-quick-checklist-to-copy">A quick checklist to copy</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>Most Flutter performance problems come from a short list of causes: measuring in debug mode, rebuilding too much of the widget tree, building long lists eagerly, decoding images far larger than they're displayed, and doing heavy work like JSON parsing on the UI thread. Profile on a real device in profile mode, find the slow frames in DevTools, and fix the cause rather than guessing.</p>
+<p>This is the checklist I go through when a client says &quot;the app feels slow&quot;. It's ordered from what to check first to what to check last, because the early items fix most apps.</p>
+<h2 id="1-measure-in-profile-mode-on-a-real-device">1. Measure in profile mode on a real device</h2>
+<p>Debug mode is deliberately slow: it includes extra checks and runs code in a way that's good for hot reload, not speed. Never judge performance in debug mode or on a fast emulator.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Terminal</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="bash"><code><span class="tok-fn">flutter</span> run <span class="tok-attr">--profile</span></code></pre></div>
+<p>Use a real phone, ideally a low-cost or older one, because that's what many of your users have. A screen that's smooth on a flagship phone can stutter badly on a budget device.</p>
+<p>Then open Flutter DevTools and use the <strong>Performance</strong> view. It shows each frame, and frames that took too long to build or render are highlighted. Click a slow frame to see which widgets were built and what took the time.</p>
+<h2 id="2-find-out-whether-the-ui-thread-or-the-raster-thread-is-slow">2. Find out whether the UI thread or the raster thread is slow</h2>
+<p>DevTools shows two timings per frame:</p>
+<ul><li><strong>UI thread:</strong> your Dart code: <code>build</code> methods, layout and your logic. If this is slow, you're rebuilding too much or doing heavy work in Dart.</li><li><strong>Raster thread:</strong> turning the layer tree into pixels on the GPU. If this is slow, look at expensive effects: large blurs, many clips, opacity on big subtrees, or huge images.</li></ul>
+<p>Knowing which thread is slow tells you which half of this checklist to read.</p>
+<h2 id="3-cut-unnecessary-rebuilds">3. Cut unnecessary rebuilds</h2>
+<p>When <code>setState</code> or a state management notifier fires, Flutter rebuilds the widget that listens and everything below it. Rebuilding is usually cheap, but rebuilding an entire screen on every keystroke or every animation tick adds up.</p>
+<p><strong>Use <code>const</code> constructors</strong> wherever you can. A <code>const</code> widget is created once and skipped during rebuilds.</p>
+<p><strong>Push state down.</strong> If only a counter changes, don't call <code>setState</code> at the top of the page. Move the changing part into its own small widget.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-com">// Rebuilds only the text, not the whole page.</span>
+<span class="tok-kw">class</span> <span class="tok-type">CartBadge</span> <span class="tok-kw">extends</span> <span class="tok-type">StatelessWidget</span> {
+  <span class="tok-kw">const</span> <span class="tok-type">CartBadge</span>({<span class="tok-kw">super</span>.key});
+
+  <span class="tok-meta">@override</span>
+  <span class="tok-type">Widget</span> <span class="tok-fn">build</span>(<span class="tok-type">BuildContext</span> context) {
+    <span class="tok-kw">return</span> <span class="tok-type">ValueListenableBuilder</span>&lt;int&gt;(
+      valueListenable: cart.count,
+      builder: (context, count, _) =&gt; <span class="tok-type">Text</span>(<span class="tok-str">'$count'</span>),
+    );
+  }
+}</code></pre></div>
+<p><strong>Watch only what you need.</strong> With Riverpod, use <code>select</code> to rebuild only when one field changes. With Bloc, use <code>buildWhen</code> or <code>BlocSelector</code>. With Provider, use <code>context.select</code>. I compare these libraries in <a href="/blog/flutter-state-management-provider-riverpod-bloc">Provider vs Riverpod vs Bloc</a>.</p>
+<p><strong>Turn on rebuild tracking.</strong> DevTools can show how many times each widget rebuilt. A widget rebuilding hundreds of times while you scroll is a clear target.</p>
+<h2 id="4-build-long-lists-lazily">4. Build long lists lazily</h2>
+<p><code>ListView(children: [...])</code> builds every item up front, even ones far off screen. For long or unknown-length lists, use a builder so Flutter only builds what's visible:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">ListView</span>.<span class="tok-fn">builder</span>(
+  itemCount: products.length,
+  itemExtent: <span class="tok-num">72</span>,                       <span class="tok-com">// fixed height makes scrolling cheaper</span>
+  itemBuilder: (context, i) =&gt; <span class="tok-type">ProductTile</span>(product: products[i]),
+)</code></pre></div>
+<p>More list tips:</p>
+<ul><li>Give items a fixed height with <code>itemExtent</code> or <code>prototypeItem</code> when possible</li><li>Don't put a <code>ListView</code> inside a <code>Column</code> with <code>shrinkWrap: true</code> for long lists; it builds everything. Use <code>CustomScrollView</code> with slivers instead</li><li>Paginate data from the API rather than loading thousands of rows at once</li><li>Keep item widgets simple and <code>const</code> where possible</li></ul>
+<h2 id="5-decode-images-at-the-size-you-display-them">5. Decode images at the size you display them</h2>
+<p>A 4000×3000 photo shown as a 100×100 thumbnail still gets decoded at full size by default, using a lot of memory and time. Tell Flutter the size you need:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">Image</span>.<span class="tok-fn">network</span>(
+  product.imageUrl,
+  width: <span class="tok-num">100</span>,
+  height: <span class="tok-num">100</span>,
+  cacheWidth: <span class="tok-num">200</span>,   <span class="tok-com">// roughly display size × device pixel ratio</span>
+  fit: <span class="tok-type">BoxFit</span>.cover,
+)</code></pre></div>
+<p>Better still, ask your backend or CDN for a properly sized thumbnail. Use a caching image package for network images so the same image isn't downloaded on every scroll, and prefer WebP over PNG for photos to keep downloads small.</p>
+<h2 id="6-move-heavy-work-off-the-ui-thread">6. Move heavy work off the UI thread</h2>
+<p>Parsing a large JSON response, sorting thousands of items, generating a PDF or processing an image in Dart all run on the same thread that builds frames. While they run, the UI freezes.</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">final</span> products = <span class="tok-kw">await</span> <span class="tok-type">Isolate</span>.<span class="tok-fn">run</span>(() =&gt; <span class="tok-fn">parseProducts</span>(responseBody));</code></pre></div>
+<p><code>Isolate.run</code> (or Flutter's <code>compute</code>) runs the function on a separate isolate and returns the result. Use it for anything that takes more than a few milliseconds. It's one of the Dart features I cover in <a href="/blog/dart-features-every-flutter-developer-should-know">10 Dart features every Flutter developer should know</a>.</p>
+<p>Also check your startup: don't initialise every SDK, load every setting and open every database before showing the first screen. Initialise what the first screen needs, show it, then load the rest.</p>
+<h2 id="7-watch-out-for-expensive-effects">7. Watch out for expensive effects</h2>
+<p>On the raster side, the usual suspects are:</p>
+<ul><li><strong>Opacity on large subtrees.</strong> Animating the opacity of a whole screen is expensive. Use <code>FadeTransition</code> or <code>AnimatedOpacity</code>, or apply opacity to the colour of a single element instead.</li><li><strong>Clipping.</strong> <code>ClipRRect</code> and <code>ClipPath</code> on many list items add up. Use <code>borderRadius</code> on <code>BoxDecoration</code> or <code>Card</code> where possible.</li><li><strong>Blur.</strong> <code>BackdropFilter</code> is costly, especially over large areas or in lists.</li><li><strong>Shadows on many items.</strong> Large, soft shadows on every list item are expensive to draw.</li></ul>
+<p><code>RepaintBoundary</code> can help when one part of the screen animates constantly, like a progress indicator, and the rest is static. It separates them into different layers so the static part isn't repainted. Measure before and after; it isn't free either.</p>
+<h2 id="8-animations">8. Animations</h2>
+<ul><li>Use the built-in implicit animations (<code>AnimatedContainer</code>, <code>AnimatedOpacity</code>) for simple cases</li><li>Dispose every <code>AnimationController</code> in <code>dispose</code></li><li>Don't run animations that aren't visible, like a looping animation on a tab the user has left</li><li>Avoid rebuilding big subtrees from an animation; pass a static <code>child</code> to <code>AnimatedBuilder</code> so only the animated part rebuilds</li></ul>
+<h2 id="9-memory-leaks">9. Memory leaks</h2>
+<p>Leaks make an app slower the longer it runs. Common causes in Flutter:</p>
+<ul><li>Stream subscriptions, timers and controllers that are never cancelled or disposed</li><li>Listeners added to global objects and never removed</li><li>Caching every image or API response forever</li></ul>
+<p>DevTools' <strong>Memory</strong> view shows whether memory keeps growing as you open and close the same screen. If it does, something on that screen isn't being released.</p>
+<h2 id="10-app-size-and-startup-time">10. App size and startup time</h2>
+<p>A smaller app downloads and installs faster, which matters a lot on mobile data. Check what's taking space:</p>
+<div class="code"><div class="code-bar"><span class="code-lang">Terminal</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="bash"><code><span class="tok-fn">flutter</span> build apk <span class="tok-attr">--analyze-size</span> <span class="tok-attr">--target-platform</span> android-arm64</code></pre></div>
+<p>Then remove unused packages, compress assets, avoid bundling large fonts you don't use, and publish an Android App Bundle so the Play Store delivers only what each device needs. Measure cold start time on a low-end phone as well, and keep the work before the first frame small.</p>
+<h2 id="a-quick-checklist-to-copy">A quick checklist to copy</h2>
+<ul><li>Profile in <code>--profile</code> mode on a low-end real device</li><li>Check whether the UI or raster thread is slow</li><li>Add <code>const</code>, push state down, select only the data each widget needs</li><li>Use <code>ListView.builder</code> and slivers; paginate data</li><li>Resize images with <code>cacheWidth</code> or server-side thumbnails</li><li>Move parsing and processing to <code>Isolate.run</code></li><li>Reduce opacity, clipping, blur and heavy shadows</li><li>Dispose controllers and cancel subscriptions</li><li>Analyse app size and startup work</li></ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="is-flutter-slower-than-native-apps">Is Flutter slower than native apps?</h3>
+<p>For typical business apps, a well-built Flutter app feels as smooth as a native one. Performance problems in Flutter apps almost always come from the app's own code, like the issues in this checklist, not from the framework itself.</p>
+<h3 id="why-is-my-flutter-app-smooth-in-the-emulator-but-slow-on-my-phone">Why is my Flutter app smooth in the emulator but slow on my phone?</h3>
+<p>The emulator runs on your computer's powerful CPU, and you may also be testing in debug mode. Always test in profile mode on a real device, especially a budget phone.</p>
+<h3 id="does-state-management-affect-performance">Does state management affect performance?</h3>
+<p>The library itself rarely matters. What matters is how much of the tree rebuilds when state changes. Any of the popular options can be fast if each widget listens only to the data it needs.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Flutter performance work is mostly about measuring properly and fixing a handful of common causes: too many rebuilds, eager lists, oversized images, heavy work on the UI thread and expensive visual effects. Start with profile mode and DevTools on a real low-end device, fix the biggest problem first, and measure again.</p>
+<p>If your app feels slow and you want someone to find out why, my <a href="/flutter-development">Flutter development</a> service includes performance reviews and fixes.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/build-kids-learning-app-flutter"><span class="small-caps">Flutter · Google Play · Mobile apps</span><strong>Building a kids' learning app in Flutter: design, privacy and Google Play Families</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/dart-features-every-flutter-developer-should-know"><span class="small-caps">Dart · Flutter</span><strong>10 Dart features every Flutter developer should know, with code examples</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/fastapi-backend-for-flutter-app"><span class="small-caps">FastAPI · Flutter · Backend</span><strong>Building a FastAPI backend for a Flutter app: project structure, auth and API design</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/mobile-app-development"><span>Mobile app development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

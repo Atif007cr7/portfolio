@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How I Build AI Booking Bots for Appointments | Atif</title>
+  <meta name="description" content="The architecture behind an AI booking bot that checks real availability, books slots safely, hands over to a human and runs on WhatsApp or the web.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="How I Build AI Booking Bots for Appointments | Atif">
+  <meta property="og:description" content="The architecture behind an AI booking bot that checks real availability, books slots safely, hands over to a human and runs on WhatsApp or the web.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/ai-booking-bot-for-appointment-businesses/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="AI booking bot architecture cover showing a customer message flowing through the language model, booking tools and the calendar database">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="AI">
+  <meta property="article:tag" content="Automation">
+  <meta property="article:tag" content="WhatsApp">
+  <meta property="article:tag" content="Backend">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How I Build AI Booking Bots for Appointments | Atif">
+  <meta name="twitter:description" content="The architecture behind an AI booking bot that checks real availability, books slots safely, hands over to a human and runs on WhatsApp or the web.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/ai-booking-bot-for-appointment-businesses/cover.png">
+  <meta name="twitter:image:alt" content="AI booking bot architecture cover showing a customer message flowing through the language model, booking tools and the calendar database">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses#article",
+      "headline": "How I build AI booking bots for salons, clinics and other appointment businesses",
+      "description": "The architecture behind an AI booking bot that checks real availability, books slots safely, hands over to a human and runs on WhatsApp or the web.",
+      "url": "https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/ai-booking-bot-for-appointment-businesses/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "AI",
+        "Automation",
+        "WhatsApp",
+        "Backend"
+      ],
+      "wordCount": 1513,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I need a custom bot, or is an off-the-shelf tool enough?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If your booking software already offers a chatbot that fits how you work, start there. A custom bot makes sense when you have your own booking system, unusual rules, several branches, or you want the bot connected to other tools like billing or a CRM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the bot handle Hindi and Hinglish?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Current large language models handle Hindi and Hinglish reasonably well in my testing, but quality varies by model. Test with real messages from your customers before launch, and keep the handover option for anything the bot misunderstands."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if the AI provider is down?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The bot should fail gracefully: tell the customer it will pass the message on, flag the chat for staff and keep the booking system working. The booking system must never depend on the model being available."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does it cost to run?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on message volume, the model you choose and the channel's own charges. I estimate it per project from expected conversations per month, and set usage caps so there are no surprises."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How I build AI booking bots for salons, clinics and other appointment businesses",
+          "item": "https://www.ansariatif.tech/blog/ai-booking-bot-for-appointment-businesses"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">AI · Automation · WhatsApp · Backend</p>
+          <h1 class="post-h1">How I build AI booking bots for salons, clinics and other appointment businesses</h1>
+          <p class="post-dek">The architecture behind an AI booking bot that checks real availability, books slots safely, hands over to a human and runs on WhatsApp or the web.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>8 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/ai-booking-bot-for-appointment-businesses/cover.png" alt="AI booking bot architecture cover showing a customer message flowing through the language model, booking tools and the calendar database" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#what-a-booking-bot-has-to-do">What a booking bot has to do</a></li><li><a href="#the-architecture">The architecture</a></li><li><a href="#tools-what-the-model-is-allowed-to-do">Tools: what the model is allowed to do</a></li><li><a href="#preventing-double-bookings">Preventing double bookings</a></li><li><a href="#writing-the-system-prompt">Writing the system prompt</a></li><li><a href="#human-handover">Human handover</a></li><li><a href="#running-it-on-whatsapp">Running it on WhatsApp</a></li><li><a href="#reminders-and-no-shows">Reminders and no-shows</a></li><li><a href="#logging-privacy-and-cost">Logging, privacy and cost</a></li><li><a href="#testing-before-going-live">Testing before going live</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>An AI booking bot that actually works is mostly ordinary backend software with a language model in the middle. The model understands what the customer wants and decides which action to take; your own code checks availability, holds the slot and writes the booking to the database. The model never touches the calendar directly, and it never invents a free slot.</p>
+<p>I've built AI booking bots and a salon booking SaaS, and the same architecture works for salons, clinics, coaching classes, repair shops and any business that sells time. This post walks through it piece by piece, including the parts that tutorials usually skip: double bookings, human handover, reminders and cost.</p>
+<h2 id="what-a-booking-bot-has-to-do">What a booking bot has to do</h2>
+<p>Before choosing any technology, write down the jobs. For a typical appointment business:</p>
+<ol><li>Answer common questions: services, prices, timings, location</li><li>Find free slots for a service, a date and, sometimes, a specific staff member</li><li>Book, reschedule and cancel appointments</li><li>Send confirmations and reminders</li><li>Hand over to a person when the bot can't help</li><li>Keep a record of every conversation and every action</li></ol>
+<p>Notice that only the first item is mostly &quot;AI&quot;. Items 2 to 6 are business logic that must be exactly right.</p>
+<h2 id="the-architecture">The architecture</h2>
+<p>Here's the shape I use:</p>
+<ul><li><strong>Channel adapters:</strong> one for WhatsApp, one for a web chat widget, maybe one for Instagram. Each turns platform messages into a common format.</li><li><strong>Conversation service:</strong> loads the conversation history and the customer's details, calls the model, runs any tools it asks for and sends the reply.</li><li><strong>Language model with tool calling:</strong> reads the conversation and either replies or asks to call a tool such as <code>find_slots</code> or <code>create_booking</code>.</li><li><strong>Booking service:</strong> the existing booking system, or one you build. It's the single source of truth for availability.</li><li><strong>Scheduler:</strong> sends reminders and follow-ups.</li><li><strong>Admin panel:</strong> where staff see conversations, take over chats and fix bookings.</li></ul>
+<p>The key rule: <strong>the model proposes, your code decides.</strong> Every tool call is validated by the backend as if it came from an untrusted user, because in a sense it did.</p>
+<h2 id="tools-what-the-model-is-allowed-to-do">Tools: what the model is allowed to do</h2>
+<p>Tool calling (also called function calling) lets you describe actions to the model with a name, a description and a JSON schema for the inputs. The model then returns a structured request instead of free text when it wants to take that action. Most major model APIs support this in some form.</p>
+<p>A minimal set for a salon:</p>
+<div class="table"><table><thead><tr><th>Tool</th><th>What it does</th><th>Notes</th></tr></thead><tbody><tr><td><code>list_services</code></td><td>Returns services, durations and prices</td><td>Read-only, from the database</td></tr><tr><td><code>find_slots</code></td><td>Returns free slots for a service and date</td><td>Calculated by your code</td></tr><tr><td><code>hold_slot</code></td><td>Reserves a slot for a few minutes</td><td>Prevents double booking</td></tr><tr><td><code>create_booking</code></td><td>Confirms a held slot with the customer's name</td><td>Needs the hold ID</td></tr><tr><td><code>cancel_booking</code></td><td>Cancels the customer's own booking</td><td>Only their bookings</td></tr><tr><td><code>handover_to_staff</code></td><td>Flags the chat for a human</td><td>Always available</td></tr></tbody></table></div>
+<p>Keep the list short. Every extra tool is another way for the model to pick the wrong action.</p>
+<p>Here's a simplified version of the tool handler in Python. The important part is that every input is checked again on the server:</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/tools.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>def run_tool(name: str, args: dict, customer: Customer) -&gt; dict:
+    if name == &quot;find_slots&quot;:
+        service = services.get(args[&quot;service_id&quot;])            # unknown id -&gt; error
+        day = parse_date_in_business_timezone(args[&quot;date&quot;])
+        if day &lt; today() or day &gt; today() + timedelta(days=60):
+            return {&quot;error&quot;: &quot;Date must be within the next 60 days&quot;}
+        return {&quot;slots&quot;: availability.free_slots(service, day)}
+
+    if name == &quot;hold_slot&quot;:
+        hold = availability.hold(args[&quot;slot_id&quot;], customer.id, minutes=5)
+        return {&quot;hold_id&quot;: hold.id} if hold else {&quot;error&quot;: &quot;Slot no longer free&quot;}
+
+    if name == &quot;create_booking&quot;:
+        booking = bookings.confirm(args[&quot;hold_id&quot;], customer.id)
+        return {&quot;booking_id&quot;: booking.id, &quot;summary&quot;: booking.summary()}
+
+    if name == &quot;handover_to_staff&quot;:
+        inbox.flag(customer.id, reason=args.get(&quot;reason&quot;, &quot;&quot;))
+        return {&quot;ok&quot;: True}
+
+    return {&quot;error&quot;: f&quot;Unknown tool {name}&quot;}</code></pre></div>
+<h2 id="preventing-double-bookings">Preventing double bookings</h2>
+<p>This is where most quick bot demos fail. Two customers ask for 5 pm at the same time, both see it as free, and both get confirmed.</p>
+<p>The fix is in the database, not the prompt:</p>
+<ul><li><strong>Hold, then confirm.</strong> When the customer picks a slot, create a short-lived hold. Only a valid, unexpired hold can become a booking.</li><li><strong>Use a database constraint.</strong> A unique constraint on staff member and start time, or an exclusion constraint for overlapping time ranges in PostgreSQL, makes a double booking impossible even if two requests arrive in the same millisecond.</li><li><strong>Recheck at confirmation.</strong> Confirm inside a transaction that checks the hold and the slot again.</li></ul>
+<p>The bot should then say &quot;sorry, that slot was just taken, here are the next free ones&quot; instead of failing silently.</p>
+<h2 id="writing-the-system-prompt">Writing the system prompt</h2>
+<p>The system prompt sets the bot's role, tone and limits. Mine usually include:</p>
+<ul><li>The business name, location and what the bot can and can't do</li><li>&quot;Never state availability without calling <code>find_slots</code>&quot;</li><li>&quot;Never confirm a booking until <code>create_booking</code> succeeds&quot;</li><li>&quot;If the customer is upset, asks for a person, or you're unsure, call <code>handover_to_staff</code>&quot;</li><li>The languages to reply in. In India this often means English, Hindi and Hinglish, so I test all three</li><li>What not to discuss: medical advice for a clinic, for example</li></ul>
+<p>Keep business data like prices out of the prompt. Fetch it with tools from the database so a price change doesn't need a prompt change.</p>
+<h2 id="human-handover">Human handover</h2>
+<p>A bot that traps customers in a loop costs the business customers. Handover should be easy:</p>
+<ul><li>The customer types &quot;talk to a person&quot;, or the bot isn't confident</li><li>The chat is flagged in the admin panel, with the conversation so far</li><li>The bot tells the customer when to expect a reply, honestly, based on opening hours</li><li>While a staff member is handling the chat, the bot stays quiet</li></ul>
+<p>In my experience, staff trust the bot much more when they can see every conversation and take over any time.</p>
+<h2 id="running-it-on-whatsapp">Running it on WhatsApp</h2>
+<p>WhatsApp is where many Indian customers already are, so it's the channel most businesses ask for. A few platform rules shape the design. According to Meta's <a href="https://developers.facebook.com/docs/whatsapp/pricing" target="_blank" rel="noopener">WhatsApp Business Platform pricing page</a>, Meta has charged per message since 1 July 2025. When a customer messages the business, a 24-hour customer service window opens, during which the business can reply freely. Outside that window, the business can only send pre-approved template messages.</p>
+<p>That means reminders sent a day before an appointment must use approved templates, and the bot must know whether the window is open before it replies. I cover the setup in detail in <a href="/blog/whatsapp-business-api-booking-notifications">WhatsApp Business API for bookings and notifications</a>.</p>
+<h2 id="reminders-and-no-shows">Reminders and no-shows</h2>
+<p>Reminders are often what the business values most. The scheduler checks upcoming bookings and sends a template message at the times the business chooses, with buttons to confirm or reschedule. A reply reopens the customer service window, and the bot can then handle a reschedule in normal conversation.</p>
+<h2 id="logging-privacy-and-cost">Logging, privacy and cost</h2>
+<ul><li><strong>Log every tool call</strong> with its inputs, outputs and the conversation ID. When a customer says &quot;the bot booked the wrong day&quot;, you need to see exactly what happened.</li><li><strong>Store only what you need.</strong> A name and phone number are usually enough. Explain in the business's privacy policy what's stored and why, and follow India's Digital Personal Data Protection Act, 2023 and any rules for the client's sector.</li><li><strong>Watch model costs.</strong> Long conversation histories cost more per message. Summarise or trim old turns, and use a smaller, cheaper model for simple steps if quality allows.</li><li><strong>Rate-limit per customer</strong> to stop abuse running up a bill.</li></ul>
+<h2 id="testing-before-going-live">Testing before going live</h2>
+<p>I test with a script of real-looking conversations: simple bookings, vague requests (&quot;sometime next week, evening&quot;), changes of mind, two people booking the same slot, Hinglish messages, rude messages and requests the bot must refuse. Each one has an expected outcome. When I change the prompt or the model, I run the whole set again, because a fix for one case can break another.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="do-i-need-a-custom-bot-or-is-an-off-the-shelf-tool-enough">Do I need a custom bot, or is an off-the-shelf tool enough?</h3>
+<p>If your booking software already offers a chatbot that fits how you work, start there. A custom bot makes sense when you have your own booking system, unusual rules, several branches, or you want the bot connected to other tools like billing or a CRM.</p>
+<h3 id="can-the-bot-handle-hindi-and-hinglish">Can the bot handle Hindi and Hinglish?</h3>
+<p>Current large language models handle Hindi and Hinglish reasonably well in my testing, but quality varies by model. Test with real messages from your customers before launch, and keep the handover option for anything the bot misunderstands.</p>
+<h3 id="what-happens-if-the-ai-provider-is-down">What happens if the AI provider is down?</h3>
+<p>The bot should fail gracefully: tell the customer it will pass the message on, flag the chat for staff and keep the booking system working. The booking system must never depend on the model being available.</p>
+<h3 id="how-much-does-it-cost-to-run">How much does it cost to run?</h3>
+<p>It depends on message volume, the model you choose and the channel's own charges. I estimate it per project from expected conversations per month, and set usage caps so there are no surprises.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>A reliable AI booking bot is a careful backend with a model that chooses actions, not a clever prompt. Keep the booking system as the source of truth, validate every tool call, prevent double bookings in the database, make handover easy and log everything. Do that and the bot becomes something a business can trust with its customers.</p>
+<p>If you want one built for your business, see my <a href="/ai-development">AI development</a> and <a href="/business-automation">business automation</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/whatsapp-business-api-booking-notifications"><span class="small-caps">WhatsApp · Automation · Backend</span><strong>Using the WhatsApp Business API for bookings and notifications: a developer's guide</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-automation-small-business-what-to-automate-first"><span class="small-caps">AI · Automation</span><strong>AI automation for small businesses: what to automate first</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/make-money-with-ai-as-a-developer"><span class="small-caps">AI · Freelancing · Automation</span><strong>Practical ways developers can earn money with AI (without the hype)</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/ai-development"><span>AI development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/business-automation"><span>Business automation</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>

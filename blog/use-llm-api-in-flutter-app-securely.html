@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add an LLM API to a Flutter App Securely | Atif</title>
+  <meta name="description" content="Never ship an AI API key in your Flutter app. Use a backend proxy with auth, rate limits and cost caps, then stream replies to the app, with code.">
+  <meta name="author" content="Ansari Mohd Atif">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Ansari Mohd Atif">
+  <meta property="og:title" content="Add an LLM API to a Flutter App Securely | Atif">
+  <meta property="og:description" content="Never ship an AI API key in your Flutter app. Use a backend proxy with auth, rate limits and cost caps, then stream replies to the app, with code.">
+  <meta property="og:url" content="https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/blog/use-llm-api-in-flutter-app-securely/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Secure LLM API in Flutter cover showing the app calling your own backend, which holds the API key, checks the user and limits usage before calling the model">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://www.ansariatif.tech/">
+  <meta property="article:tag" content="Flutter">
+  <meta property="article:tag" content="AI">
+  <meta property="article:tag" content="Backend">
+  <meta property="article:tag" content="FastAPI">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Add an LLM API to a Flutter App Securely | Atif">
+  <meta name="twitter:description" content="Never ship an AI API key in your Flutter app. Use a backend proxy with auth, rate limits and cost caps, then stream replies to the app, with code.">
+  <meta name="twitter:image" content="https://www.ansariatif.tech/assets/blog/use-llm-api-in-flutter-app-securely/cover.png">
+  <meta name="twitter:image:alt" content="Secure LLM API in Flutter cover showing the app calling your own backend, which holds the API key, checks the user and limits usage before calling the model">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" title="Ansari Mohd Atif — blog" href="/blog/feed.xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page.css">
+  <link rel="stylesheet" href="/css/blog.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": "https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely#article",
+      "headline": "How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming",
+      "description": "Never ship an AI API key in your Flutter app. Use a backend proxy with auth, rate limits and cost caps, then stream replies to the app, with code.",
+      "url": "https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely",
+      "mainEntityOfPage": "https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely",
+      "image": [
+        "https://www.ansariatif.tech/assets/blog/use-llm-api-in-flutter-app-securely/cover.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "author": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "publisher": {
+        "@type": "Person",
+        "@id": "https://www.ansariatif.tech/#person",
+        "name": "Ansari Mohd Atif",
+        "url": "https://www.ansariatif.tech/",
+        "jobTitle": "Freelance Full-Stack Developer",
+        "sameAs": [
+          "https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/",
+          "https://github.com/Atif007cr7"
+        ]
+      },
+      "isPartOf": {
+        "@type": "Blog",
+        "@id": "https://www.ansariatif.tech/blog#blog",
+        "url": "https://www.ansariatif.tech/blog"
+      },
+      "keywords": [
+        "Flutter",
+        "AI",
+        "Backend",
+        "FastAPI"
+      ],
+      "wordCount": 1280,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use Firebase or a serverless function as the backend?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A Cloud Function, a serverless function or any small server can act as the proxy, as long as it verifies the user, keeps the key secret, limits usage and streams the response. Use whatever your app already runs on."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it safe to store the API key with --dart-define or an .env file in the app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Both end up inside the compiled app, where they can be extracted. They're fine for non-secret configuration, like your backend's URL, but not for provider API keys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which model should I use for a chat feature in my app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start with a mid-sized, cheaper model, test it on real user questions, and move up only if quality isn't good enough. Keep the model name in server configuration so you can change it without an app update."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.ansariatif.tech/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://www.ansariatif.tech/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming",
+          "item": "https://www.ansariatif.tech/blog/use-llm-api-in-flutter-app-securely"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <meta name="google-adsense-account" content="ca-pub-1451515368710842">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
+     crossorigin="anonymous"></script>
+</head>
+<body class="page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="nav-row">
+      <nav class="nav-group" aria-label="Main navigation">
+        <a class="chip hide-m" href="/#services">Services</a>
+        <a class="chip hide-m" href="/#work">Work</a>
+        <a class="chip hide-m" href="/#gigs">Gigs</a>
+        <a class="chip hide-m" href="/#faq">FAQ</a>
+        <button class="chip show-m menu-open" aria-expanded="false" aria-controls="menu">Menu</button>
+      </nav>
+      <a href="/" class="brand">
+        <span class="brand-badge" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs><text class="emblem-ring"><textPath href="#ring">MOBILE ✦ WEB ✦ CLOUD ✦ AUTOMATION ✦</textPath></text><path class="emblem-a" d="M60 34 L77 80 H68.5 L65 70 H55 L51.5 80 H43 Z M57.5 63 H62.5 L60 56 Z"/></svg></span>
+        <span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span>
+      </a>
+      <div class="nav-group right">
+        <a class="chip hide-m" href="/blog" aria-current="page">Blog</a>
+        <a class="chip chip-hot" href="/#contact">Hire me <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <div class="dots" aria-hidden="true"></div>
+  </header>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile navigation">
+      <a href="/">Home</a><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#gigs">Gigs</a><a href="/blog">Blog</a><a href="/#contact">Contact</a>
+    </nav>
+    <button class="chip menu-close">Close</button>
+  </div>
+
+  <main id="main">
+    <article class="post">
+      <header class="sp-hero post-hero" id="top">
+        <div class="wrap">
+          <nav class="crumbs small-caps" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog">Blog</a></li></ol></nav>
+          <p class="small-caps post-kicker">Flutter · AI · Backend · FastAPI</p>
+          <h1 class="post-h1">How to add an LLM API to a Flutter app securely: keys, a backend proxy and streaming</h1>
+          <p class="post-dek">Never ship an AI API key in your Flutter app. Use a backend proxy with auth, rate limits and cost caps, then stream replies to the app, with code.</p>
+          <p class="post-meta small-caps"><span>By <a href="/" rel="author">Ansari Mohd Atif</a></span><span><time datetime="2026-12-07">7 December 2026</time></span><span>6 min read</span></p>
+        </div>
+      </header>
+
+      <div class="paper post-body">
+        <div class="wrap">
+          <figure class="post-cover"><img src="/assets/blog/use-llm-api-in-flutter-app-securely/cover.png" alt="Secure LLM API in Flutter cover showing the app calling your own backend, which holds the API key, checks the user and limits usage before calling the model" width="1200" height="630" fetchpriority="high"></figure>
+          <div class="post-layout">
+            <nav class="toc" aria-labelledby="toc-title"><p class="small-caps" id="toc-title">On this page</p><ol><li><a href="#why-the-key-can-t-live-in-the-app">Why the key can't live in the app</a></li><li><a href="#the-architecture">The architecture</a></li><li><a href="#the-backend-a-small-fastapi-proxy">The backend: a small FastAPI proxy</a></li><li><a href="#the-flutter-side-streaming-the-reply">The Flutter side: streaming the reply</a></li><li><a href="#rate-limits-and-cost-control">Rate limits and cost control</a></li><li><a href="#prompt-injection-and-output-safety">Prompt injection and output safety</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#handling-failures">Handling failures</a></li><li><a href="#testing-the-ai-feature">Testing the AI feature</a></li><li><a href="#faq">FAQ</a></li><li><a href="#conclusion">Conclusion</a></li></ol></nav>
+            <div class="prose">
+<p>Never put an AI provider's API key inside a Flutter app. Anything shipped in an app can be extracted, and a leaked key lets anyone run up charges on your account. Instead, the app calls your own backend, the backend checks who the user is and how much they've used, adds the key, calls the model and streams the reply back to the app.</p>
+<p>This post shows that setup end to end with a small FastAPI backend and a Flutter chat screen. The same design works with any model provider and any backend language.</p>
+<h2 id="why-the-key-can-t-live-in-the-app">Why the key can't live in the app</h2>
+<p>It's tempting to call the model API directly from Flutter: one HTTP request and you're done. But:</p>
+<ul><li><strong>Apps can be decompiled.</strong> Obfuscation and <code>--dart-define</code> make extraction slightly harder, not impossible. Assume anything in the app is public.</li><li><strong>Network traffic can be inspected</strong> on a device the attacker controls.</li><li><strong>You can't control usage.</strong> With the key, anyone can call any model, with any prompt, as often as they like, on your bill.</li><li><strong>You can't change anything without an app update.</strong> Switching model, provider or prompt means waiting for every user to update.</li></ul>
+<p>The same rule applies to web apps: an API key in browser JavaScript is public.</p>
+<h2 id="the-architecture">The architecture</h2>
+<ol><li>The Flutter app signs the user in (Firebase Auth, your own auth, or anything that issues a token).</li><li>The app sends the message and the token to <strong>your</strong> backend.</li><li>The backend verifies the token, checks the user's quota and validates the input.</li><li>The backend builds the final prompt, including the system prompt, which stays on the server.</li><li>The backend calls the model with the key from an environment variable.</li><li>The reply streams back to the app, and the backend records usage.</li></ol>
+<h2 id="the-backend-a-small-fastapi-proxy">The backend: a small FastAPI proxy</h2>
+<p>Here's a minimal streaming endpoint using Anthropic's Python SDK as the example. Other providers' SDKs follow the same pattern.</p>
+<div class="code"><div class="code-bar"><span class="code-file">app/main.py</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="python"><code>import os
+from anthropic import AsyncAnthropic
+from fastapi import Depends, FastAPI, HTTPException
+from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
+
+app = FastAPI()
+client = AsyncAnthropic(api_key=os.environ[&quot;ANTHROPIC_API_KEY&quot;])
+
+SYSTEM_PROMPT = &quot;You are a helpful assistant for a recipe app. Answer cooking questions only.&quot;
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=2000)
+
+@app.post(&quot;/chat&quot;)
+async def chat(req: ChatRequest, user=Depends(current_user)):
+    if not usage.allow(user.id):                  # daily quota per user
+        raise HTTPException(429, &quot;Daily limit reached&quot;)
+
+    async def generate():
+        async with client.messages.stream(
+            model=&quot;claude-fable-5-2&quot;,
+            max_tokens=800,                       # caps the cost of one reply
+            system=SYSTEM_PROMPT,
+            messages=[{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: req.message}],
+        ) as stream:
+            async for text in stream.text_stream:
+                yield text
+            final = await stream.get_final_message()
+            usage.record(user.id, final.usage.input_tokens, final.usage.output_tokens)
+
+    return StreamingResponse(generate(), media_type=&quot;text/plain&quot;)</code></pre></div>
+<p>Things to notice:</p>
+<ul><li><strong>The key comes from an environment variable</strong>, never from code or the request.</li><li><strong><code>current_user</code></strong> verifies the auth token. Unauthenticated requests never reach the model.</li><li><strong>Input is limited</strong> in length, so nobody can send a huge prompt.</li><li><strong><code>max_tokens</code> caps each reply</strong>, and <code>usage</code> enforces a daily quota per user.</li><li><strong>The system prompt lives on the server</strong>, so you can change it without an app release.</li></ul>
+<p>For the structure of a full FastAPI backend with authentication, see <a href="/blog/fastapi-backend-for-flutter-app">FastAPI backend for a Flutter app</a>.</p>
+<h2 id="the-flutter-side-streaming-the-reply">The Flutter side: streaming the reply</h2>
+<p>Streaming makes the app feel fast: text appears as it's generated instead of after a long wait. With the <code>http</code> package, send a streamed request and decode the chunks as they arrive:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/chat/chat_api.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-kw">class</span> <span class="tok-type">ChatApi</span> {
+  <span class="tok-type">ChatApi</span>(<span class="tok-kw">this</span>._baseUrl, <span class="tok-kw">this</span>._tokenProvider);
+  <span class="tok-kw">final</span> <span class="tok-type">String</span> _baseUrl;
+  <span class="tok-kw">final</span> <span class="tok-type">Future</span>&lt;<span class="tok-type">String</span>&gt; <span class="tok-kw">Function</span>() _tokenProvider;
+
+  <span class="tok-type">Stream</span>&lt;<span class="tok-type">String</span>&gt; <span class="tok-fn">send</span>(<span class="tok-type">String</span> message) <span class="tok-kw">async</span>* {
+    <span class="tok-kw">final</span> request = http.<span class="tok-type">Request</span>(<span class="tok-str">'POST'</span>, <span class="tok-type">Uri</span>.<span class="tok-fn">parse</span>(<span class="tok-str">'$_baseUrl/chat'</span>))
+      ..headers[<span class="tok-str">'Authorization'</span>] = <span class="tok-str">'Bearer ${await _tokenProvider()}'</span>
+      ..headers[<span class="tok-str">'Content-Type'</span>] = <span class="tok-str">'application/json'</span>
+      ..body = <span class="tok-fn">jsonEncode</span>({<span class="tok-str">'message'</span>: message});
+
+    <span class="tok-kw">final</span> response = <span class="tok-kw">await</span> http.<span class="tok-type">Client</span>().<span class="tok-fn">send</span>(request);
+    <span class="tok-kw">if</span> (response.statusCode == <span class="tok-num">429</span>) <span class="tok-kw">throw</span> <span class="tok-kw">const</span> <span class="tok-type">QuotaExceeded</span>();
+    <span class="tok-kw">if</span> (response.statusCode != <span class="tok-num">200</span>) <span class="tok-kw">throw</span> <span class="tok-type">ChatFailed</span>(response.statusCode);
+
+    <span class="tok-kw">yield</span>* response.stream.<span class="tok-fn">transform</span>(utf8.decoder);
+  }
+}</code></pre></div>
+<p>In the UI, append each chunk to the message being shown:</p>
+<div class="code"><div class="code-bar"><span class="code-file">lib/chat/chat_controller.dart</span><button class="code-copy" type="button" hidden>Copy</button></div><pre data-lang="dart"><code><span class="tok-type">Future</span>&lt;<span class="tok-kw">void</span>&gt; <span class="tok-fn">ask</span>(<span class="tok-type">String</span> text) <span class="tok-kw">async</span> {
+  <span class="tok-kw">final</span> reply = <span class="tok-type">StringBuffer</span>();
+  messages.<span class="tok-fn">add</span>(<span class="tok-type">Message</span>.<span class="tok-fn">user</span>(text));
+  messages.<span class="tok-fn">add</span>(<span class="tok-type">Message</span>.<span class="tok-fn">assistant</span>(<span class="tok-str">''</span>));
+  <span class="tok-kw">try</span> {
+    <span class="tok-kw">await</span> <span class="tok-kw">for</span> (<span class="tok-kw">final</span> chunk <span class="tok-kw">in</span> api.<span class="tok-fn">send</span>(text)) {
+      reply.<span class="tok-fn">write</span>(chunk);
+      messages.last = <span class="tok-type">Message</span>.<span class="tok-fn">assistant</span>(reply.<span class="tok-fn">toString</span>());
+      <span class="tok-fn">notifyListeners</span>();
+    }
+  } <span class="tok-kw">on</span> <span class="tok-type">QuotaExceeded</span> {
+    messages.last = <span class="tok-type">Message</span>.<span class="tok-fn">assistant</span>(<span class="tok-str">&quot;You've reached today's limit. Try again tomorrow.&quot;</span>);
+    <span class="tok-fn">notifyListeners</span>();
+  }
+}</code></pre></div>
+<p>Keep the UI usable while streaming: let users scroll, show a stop button, and disable the send button until the reply finishes.</p>
+<h2 id="rate-limits-and-cost-control">Rate limits and cost control</h2>
+<p>AI costs scale with usage, and one abusive user or a bug in a loop can create a large bill. Layer your protections:</p>
+<ul><li><strong>Per-user daily or monthly quotas</strong> stored in your database</li><li><strong>A global spending alert</strong> at the provider and in your own monitoring</li><li><strong><code>max_tokens</code> on every request</strong> and a cap on conversation length</li><li><strong>Trimming old messages</strong> from long chats, or summarising them, since every message in the history is sent and billed again</li><li><strong>Choosing the smallest model that does the job well</strong> for each feature</li></ul>
+<p>Log the input and output token counts for each request. Within a week you'll know your real cost per active user, which tells you whether your pricing works.</p>
+<h2 id="prompt-injection-and-output-safety">Prompt injection and output safety</h2>
+<p>Users will try to make the assistant ignore its instructions. You can't fully prevent this with prompts alone, so limit what a successful attack can do:</p>
+<ul><li><strong>Don't put secrets in the prompt.</strong> Assume the system prompt can be revealed.</li><li><strong>Give the model only the tools and data the current user is allowed to access.</strong> If the model can call functions, check permissions in your code, not in the prompt.</li><li><strong>Treat model output as untrusted input.</strong> Never run it as code or SQL, and escape it before displaying it as HTML.</li><li><strong>Add moderation</strong> where your app's audience requires it, especially for apps used by children or the public.</li></ul>
+<h2 id="privacy">Privacy</h2>
+<p>Tell users in your privacy policy that their messages are sent to an AI provider, and check the provider's data retention and training terms. Don't send personal data the feature doesn't need. If your app is used in India, the Digital Personal Data Protection Act, 2023 applies to personal data you process; in other regions, local laws apply too.</p>
+<h2 id="handling-failures">Handling failures</h2>
+<p>Model APIs can be slow, rate-limited or briefly down. Your app should:</p>
+<ul><li>Show a clear message when a request fails, with a retry button</li><li>Time out requests that take too long</li><li>Keep the rest of the app working; an AI feature failing shouldn't break the screen around it</li><li>Retry on the server with backoff for temporary errors, but never retry endlessly</li></ul>
+<h2 id="testing-the-ai-feature">Testing the AI feature</h2>
+<p>AI features need two kinds of tests. The ordinary kind checks the plumbing: unauthenticated requests are rejected, quotas return 429, long inputs are refused, timeouts show the right message, and the app handles a stream that stops halfway. These are normal unit and widget tests with a fake API, and they should run in CI like everything else.</p>
+<p>The second kind checks the quality of the answers. Collect a set of realistic questions, including off-topic ones and attempts to make the assistant break its rules, and write down what a good answer looks like. Run the set whenever you change the system prompt, the model or the provider, and compare the results before releasing. It doesn't need to be fancy; a spreadsheet of questions and notes is a good start. What matters is that you notice when a change makes answers worse before your users do.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="can-i-use-firebase-or-a-serverless-function-as-the-backend">Can I use Firebase or a serverless function as the backend?</h3>
+<p>Yes. A Cloud Function, a serverless function or any small server can act as the proxy, as long as it verifies the user, keeps the key secret, limits usage and streams the response. Use whatever your app already runs on.</p>
+<h3 id="is-it-safe-to-store-the-api-key-with-dart-define-or-an-env-file-in-the-app">Is it safe to store the API key with --dart-define or an .env file in the app?</h3>
+<p>No. Both end up inside the compiled app, where they can be extracted. They're fine for non-secret configuration, like your backend's URL, but not for provider API keys.</p>
+<h3 id="which-model-should-i-use-for-a-chat-feature-in-my-app">Which model should I use for a chat feature in my app?</h3>
+<p>Start with a mid-sized, cheaper model, test it on real user questions, and move up only if quality isn't good enough. Keep the model name in server configuration so you can change it without an app update.</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>Adding AI to a Flutter app safely comes down to one rule: the app talks to your backend, and only your backend talks to the model. That gives you authentication, quotas, cost caps, a private system prompt and the freedom to change providers, while streaming keeps the experience fast.</p>
+<p>If you want an AI feature built into your app properly, see my <a href="/ai-development">AI development</a> and <a href="/flutter-development">Flutter development</a> services.</p>
+<p><strong>Need a Flutter app or AI automation?</strong> <a href="/#contact">Hire me</a> and tell me what you're building. I'll reply with honest next steps.</p>
+              <aside class="post-author" aria-label="About the author">
+                <p class="small-caps">Written by</p>
+                <p class="post-author-name"><a href="/">Ansari Mohd Atif</a></p>
+                <p>Ansari Mohd Atif (Atif) is a freelance full-stack developer from India. He builds Flutter apps and the backends behind them with Serverpod, Laravel, FastAPI and Node.js. <a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a></p>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="sp-section sp-blue" aria-labelledby="next-title">
+      <div class="wrap sp-two">
+        <div>
+          <p class="small-caps kicker">Keep going</p>
+          <h2 id="next-title" class="sp-h2">Read next</h2>
+          <div class="sp-posts"><a class="sp-post" href="/blog/fastapi-backend-for-flutter-app"><span class="small-caps">FastAPI · Flutter · Backend</span><strong>Building a FastAPI backend for a Flutter app: project structure, auth and API design</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/ai-booking-bot-for-appointment-businesses"><span class="small-caps">AI · Automation · WhatsApp</span><strong>How I build AI booking bots for salons, clinics and other appointment businesses</strong><em aria-hidden="true">↗</em></a><a class="sp-post" href="/blog/firebase-vs-custom-backend-flutter"><span class="small-caps">Firebase · Flutter · Backend</span><strong>Firebase vs a custom backend for Flutter apps: how to choose</strong><em aria-hidden="true">↗</em></a></div>
+          <div class="sp-related sp-related-stack"><a class="sp-rel" href="/ai-development"><span>AI development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/flutter-development"><span>Flutter development</span><em aria-hidden="true">↗</em></a><a class="sp-rel" href="/blog"><span>All articles</span><em aria-hidden="true">↗</em></a></div>
+        </div>
+        <div class="sp-cta-card">
+          <p class="small-caps">Working on an app?</p>
+          <p class="sp-cta-big">Let's build it properly.</p>
+          <p>I build Flutter apps and their backends for startups and businesses. Tell me what you're working on and I'll reply with next steps.</p>
+          <a class="chip chip-big" href="/#contact">Start a project ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="dots" aria-hidden="true"></div>
+      <div class="foot-cols foot-cols-services">
+        <div><h2 class="small-caps foot-h">Services</h2><a href="/web-development">Web development</a><a href="/web-app-development">Web app development</a><a href="/ecommerce-development">E-commerce development</a><a href="/mobile-app-development">Mobile app development</a><a href="/flutter-development">Flutter development</a><a href="/backend-development">Backend &amp; API development</a><a href="/api-integration">API integration</a><a href="/payment-gateway-integration">Payment gateway integration</a><a href="/ai-development">AI development</a><a href="/business-automation">Business automation</a><a href="/devops-server-management">DevOps &amp; server management</a></div>
+        <div><h2 class="small-caps foot-h">Work</h2><a href="/#work">Portfolio</a><a href="/#gigs">Gigs</a><a href="/#skills">Skills</a><a href="/#faq">FAQ</a><a href="/blog">Blog</a></div>
+        <div><h2 class="small-caps foot-h">Contact</h2><a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a><a href="https://www.linkedin.com/in/mohd-ansari-atif-56512a20b/" target="_blank" rel="me noopener">LinkedIn</a><a href="/#contact">Start a project</a></div>
+        <p class="foot-seo">Atif (Ansari Mohd Atif) is a freelance full-stack developer for websites, web apps, e-commerce, Flutter mobile apps, backend APIs, databases, AI, automation and DevOps, working with clients in India and internationally.</p>
+      </div>
+      <p class="wordmark" aria-hidden="true">ATIF<i>.</i></p>
+      <div class="foot-bottom small-caps"><span>© <span id="year">2026</span> Ansari Mohd Atif</span><a href="/website-privacy-policy">Privacy policy</a><a href="/privacy-policy">ABC Fun Land app privacy policy</a><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+  <div class="fabs">
+    <a class="fab" href="mailto:codewithatif@gmail.com" aria-label="Email me">✉</a>
+    <a class="fab" href="/#contact" aria-label="Start a project">↗</a>
+  </div>
+  <script src="/js/page.js" defer></script>
+</body>
+</html>
