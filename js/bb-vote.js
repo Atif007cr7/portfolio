@@ -308,7 +308,9 @@ joinForm.addEventListener("submit", async (e) => {
 emailInput.addEventListener("input", () => { emailInput.closest(".bb-field").classList.remove("bad"); say(joinMsg, ""); });
 $("bb-signout").addEventListener("click", () => { signOut(); emailInput.focus(); });
 
-// Instagram / YouTube: open the profile, then offer the claim button. We can't check follows, so it's on trust.
+// Instagram / YouTube: open the profile, then ask for the vote code shown there (bio / channel
+// description). The Firestore rules compare it with bb20_config/bonus, which the page can't read.
+const WHERE = { instagram: "in the @bmsutility Instagram bio", youtube: "in the @techfileshq YouTube channel description" };
 for (const li of document.querySelectorAll("[data-bonus]")) {
   const key = li.dataset.bonus;
   li.querySelector("[data-go]").addEventListener("click", () => {
@@ -316,19 +318,27 @@ for (const li of document.querySelectorAll("[data-bonus]")) {
     setTimeout(renderWallet, 1500);
   });
   const claim = li.querySelector("[data-claim]");
-  claim.addEventListener("click", async () => {
+  const codeInput = claim.querySelector("input");
+  const claimBtn = claim.querySelector("button");
+  claim.addEventListener("submit", async (e) => {
+    e.preventDefault();
     if (!voter) return askEmail("Enter your email to claim your 10 votes.");
     if (voter[key]) return;
-    claim.disabled = true;
+    const code = codeInput.value.replace(/\s+/g, "").toUpperCase();
+    if (!code) { say(purseMsg, `Enter the vote code. You'll find it ${WHERE[key]}.`, "bad"); codeInput.focus(); return; }
+    claimBtn.disabled = true;
     say(purseMsg, "");
     try {
-      await updateDoc(voterRef(), { [key]: true, votesLeft: increment(BONUS) });
+      await updateDoc(voterRef(), { [key]: true, [`${key}Code`]: code, votesLeft: increment(BONUS) });
       say(purseMsg, `+${BONUS} votes added. Thanks for the support!`, "info");
     } catch (err) {
       console.error(err);
-      say(purseMsg, "Couldn't add the bonus votes. Try again.", "bad");
+      say(purseMsg, err.code === "permission-denied"
+        ? `That code isn't right. Check the code ${WHERE[key]}.`
+        : "Couldn't add the bonus votes. Check your connection and try again.", "bad");
+      codeInput.select();
     } finally {
-      claim.disabled = false;
+      claimBtn.disabled = false;
     }
   });
 }

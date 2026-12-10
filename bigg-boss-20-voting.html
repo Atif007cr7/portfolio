@@ -87,16 +87,22 @@
             </li>
             <li class="bb-earn-item" data-bonus="instagram">
               <span class="bb-earn-ico" aria-hidden="true">📸</span>
-              <div class="bb-earn-text"><b>Follow on Instagram</b><small>Follow <a href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener">@bmsutility</a>, then claim 10 votes.</small></div>
+              <div class="bb-earn-text"><b>Follow on Instagram</b><small>Follow <a href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener">@bmsutility</a> and enter the vote code from our bio for 10 votes.</small></div>
               <a class="chip" href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener" data-go>Follow</a>
-              <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
+              <form class="bb-claim" data-claim hidden novalidate>
+                <input type="text" name="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from our bio" aria-label="Vote code from the @bmsutility Instagram bio">
+                <button class="chip chip-hot" type="submit">Claim +10</button>
+              </form>
               <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
             </li>
             <li class="bb-earn-item" data-bonus="youtube">
               <span class="bb-earn-ico" aria-hidden="true">▶️</span>
-              <div class="bb-earn-text"><b>Subscribe on YouTube</b><small>Subscribe to <a href="https://www.youtube.com/@techfileshq" target="_blank" rel="noopener">@techfileshq</a>, then claim 10 votes.</small></div>
+              <div class="bb-earn-text"><b>Subscribe on YouTube</b><small>Subscribe to <a href="https://www.youtube.com/@techfileshq" target="_blank" rel="noopener">@techfileshq</a> and enter the vote code from our channel description for 10 votes.</small></div>
               <a class="chip" href="https://www.youtube.com/@techfileshq?sub_confirmation=1" target="_blank" rel="noopener" data-go>Subscribe</a>
-              <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
+              <form class="bb-claim" data-claim hidden novalidate>
+                <input type="text" name="code" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Code from our channel" aria-label="Vote code from the @techfileshq YouTube channel description">
+                <button class="chip chip-hot" type="submit">Claim +10</button>
+              </form>
               <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
             </li>
           </ul>
@@ -203,7 +209,7 @@
           <h3>Your email</h3>
           <p>When you join the poll, we store your email in Google Firebase Cloud Firestore together with your vote balance, the contestants you vote for and when. We use it to run the poll: one free vote and one spin every 6 hours per email, and each social bonus once. If you tick the box to get updates, we may also email you poll results and news about Atif's apps and services, and every email lets you unsubscribe. Your email is never shown on this page and never sold. Email <a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a> to have it deleted.</p>
           <h3>Bonus votes</h3>
-          <p>Spin results are random: each spin wins 0, 1, 2 or 10 votes. The Instagram and YouTube bonuses are given when you claim them, once per email; we can't see who follows or subscribes, so please only claim them if you did.</p>
+          <p>Spin results are random: each spin wins 0, 1, 2 or 10 votes. The Instagram and YouTube bonuses need the vote code shown on our Instagram bio and YouTube channel, once per email. The codes change from time to time.</p>
           <h3>Photo credits</h3>
           <ul class="bb-credits">
             <li>Qazi Touqeer: <a href="https://commons.wikimedia.org/wiki/File:Qazi_Touqeer_in_2026.jpg" rel="noopener" target="_blank">Muzamilbhattt</a>, CC0, via Wikimedia Commons (resized).</li>

@@ -147,6 +147,14 @@
 .bb-earn-item > .chip, .bb-earn-done { white-space: nowrap; justify-content: center; text-align: center; }
 .bb-earn-item .chip:disabled { opacity: .55; cursor: not-allowed; transform: none; font-variant-numeric: tabular-nums; }
 .bb-earn-done { font-family: var(--display); font-weight: 900; color: #2c7a12; padding: 8px; }
+/* Vote code box: shows under the tile after Follow / Subscribe is tapped */
+.bb-claim { grid-column: 1 / -1; display: flex; gap: 8px; }
+.bb-claim[hidden] { display: none; }
+.bb-claim input { flex: 1; min-width: 0; border: 2px solid rgba(11,16,48,.2); border-radius: 99px; padding: 10px 16px; font: inherit; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); background: #fff; outline: none; }
+.bb-claim input:focus { border-color: var(--blue); }
+.bb-claim input::placeholder { letter-spacing: 0; text-transform: none; font-weight: 600; }
+.bb-claim .chip { white-space: nowrap; }
+.bb-claim .chip:disabled { opacity: .55; cursor: progress; transform: none; }
 #bb-purse-msg { min-height: 0; margin-top: 8px; }
 #bb-purse-msg:empty { display: none; }
 
