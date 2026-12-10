@@ -650,7 +650,7 @@ const SITE_PRIVACY = [
   ["Information you send us", [
     "The contact form on the homepage does not send your details to a server: it opens your own email app with a pre-filled message. If you email us, we receive your name, email address and whatever you write, and use it only to reply to you about your enquiry.",
     `Account deletion requests made on the <a href="/delete-account">delete account page</a> are also sent by email and used only to process that request.`,
-    `On the <a href="/bigg-boss-20-voting">Bigg Boss 20 fan vote page</a>, your mobile number is stored with your vote in Google Firebase Cloud Firestore, only so that each number can vote once every 6 hours. It is never shown on the page or shared. Your browser also remembers when you last voted (in local storage) so the page can show how long to wait.`,
+    `On the <a href="/bigg-boss-20-voting">Bigg Boss 20 fan vote page</a>, your email is stored in Google Firebase Cloud Firestore together with your vote balance, the contestants you vote for and when, so that each email gets one free vote and one spin every 6 hours and each social bonus once. If you tick the box to get updates, we may also email you poll results and news about our apps and services; every email lets you unsubscribe. Your email is never shown on the page or sold. Your browser also remembers your email (in local storage) so you don't have to type it again.`,
   ]],
   ["Information collected automatically", [
     "Like most websites, our hosting provider (Vercel) automatically records basic technical information when you visit, such as your IP address, browser type, the page requested and the time of the request. This is used to keep the website running, secure and free of abuse. Fonts, styles and scripts for this website are served from our own domain, apart from Google AdSense and, on the fan vote page, Google Firebase.",
@@ -659,7 +659,7 @@ const SITE_PRIVACY = [
     `This website is intended for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will delete it.`,
   ]],
   ["Your choices and rights", [
-    `You can ask us to see, correct or delete personal information you have sent us (for example an email or a fan vote mobile number) by writing to <a href="mailto:${EMAIL}">${EMAIL}</a>. For information held by Google for advertising, use <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or your <a href="https://myaccount.google.com" rel="noopener">Google Account</a>.`,
+    `You can ask us to see, correct or delete personal information you have sent us (for example an email you sent us or used on the fan vote page) by writing to <a href="mailto:${EMAIL}">${EMAIL}</a>. For information held by Google for advertising, use <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a> or your <a href="https://myaccount.google.com" rel="noopener">Google Account</a>.`,
   ]],
   ["Links to other websites", [
     "This website links to other websites, such as app stores, LinkedIn and the advertisers whose ads appear here. We are not responsible for their privacy practices, so please read their policies.",

@@ -11,23 +11,38 @@ service cloud.firestore {
     // ---------------------------------------------------------------------
     // Bigg Boss 20 fan poll (www.ansariatif.tech/bigg-boss-20-voting)
     //
-    // One vote = one batched write of three documents, all stamped with the
-    // same server time:
-    //   bb20_votes/{voteId}        new log entry: phone, contestantId, at
-    //   bb20_voters/{phone}        lastVoteAt, lastVoteId, lastContestant, totalVotes
-    //   bb20_contestants/{id}      votes + 1, lastVoteId
-    // Each rule checks the other two documents with getAfter(), so a vote only
-    // counts when all three are written together, a mobile number can vote
-    // once every 6 hours, and one write can add at most one vote.
-    // Voter and vote documents hold mobile numbers, so nobody can read them
-    // from the web; view them in the Firebase console.
+    // Each fan has a vote balance (votesLeft) in bb20_voters/{email}, where the
+    // document id is the lowercased email. Joining gives 1 vote; after that the
+    // balance grows by:
+    //   1 free vote every 6 hours                      freeAt
+    //   one spin every 6 hours: 0, 1, 2 or 10 votes    spinAt, spinWin
+    //   10 votes, once, for following on Instagram     instagram
+    //   10 votes, once, for subscribing on YouTube     youtube
+    // Each of those is a write of its own; a write can do only one of them.
+    //
+    // Giving votes is one batched write of three documents, all stamped with
+    // the same server time:
+    //   bb20_votes/{voteId}       new log entry: email, contestantId, count, at
+    //   bb20_voters/{email}       votesLeft - count, totalVotes + count, lastVoteId, ...
+    //   bb20_contestants/{id}     votes + count, lastVoteId
+    // Each rule checks the other two documents with getAfter(), so votes count
+    // only when all three are written together, and nobody can give more votes
+    // than they have.
+    //
+    // bb20_voters doubles as the email lead list (optIn = agreed to get emails).
+    // A voter document can be read only by its exact email, never listed, and
+    // the vote log can't be read at all: view both in the Firebase console.
+    // Documents from the earlier mobile-number version stay unreadable.
     // ---------------------------------------------------------------------
     function bbIds() {
       return ['qazi-touqeer', 'tanmay-singh', 'yung-dsa', 'gullu',
               'aamrapali-dubey', 'kanika-mann', 'mahhi-vij', 'manish-goel',
               'arishfa-khan', 'uditi-singh', 'love-gill'];
     }
-    function bbPhone(p) { return p is string && p.matches('^[6-9][0-9]{9}$'); }
+    function bbEmail(e) {
+      return e is string && e.size() <= 100
+        && e.matches('^[a-z0-9._%+-]+@[a-z0-9-]+([.][a-z0-9-]+)*[.][a-z]{2,}$');
+    }
     function bbPath(coll, id) { return /databases/$(database)/documents/$(coll)/$(id); }
 
     match /bb20_contestants/{cid} {
@@ -39,44 +54,93 @@ service cloud.firestore {
         && request.resource.data.name.size() <= 60
         && request.resource.data.votes == 0;
       allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes', 'lastVoteId'])
-        && request.resource.data.votes == resource.data.votes + 1
-        && bbFreshVote(request.resource.data.lastVoteId, cid);
+        && bbFreshVote(request.resource.data.lastVoteId, cid, request.resource.data.votes - resource.data.votes);
     }
-    function bbFreshVote(voteId, cid) {
+    function bbFreshVote(voteId, cid, n) {
       let vote = getAfter(bbPath('bb20_votes', voteId)).data;
       return voteId is string
         && vote.at == request.time
         && vote.contestantId == cid
-        && getAfter(bbPath('bb20_voters', vote.phone)).data.lastVoteId == voteId;
+        && vote.count == n
+        && getAfter(bbPath('bb20_voters', vote.email)).data.lastVoteId == voteId;
     }
 
     match /bb20_votes/{voteId} {
       allow read, update, delete: if false;
-      allow create: if request.resource.data.keys().hasOnly(['phone', 'contestantId', 'at'])
+      allow create: if request.resource.data.keys().hasOnly(['email', 'contestantId', 'count', 'at'])
         && request.resource.data.at == request.time
-        && bbPhone(request.resource.data.phone)
+        && bbEmail(request.resource.data.email)
         && request.resource.data.contestantId in bbIds()
-        && getAfter(bbPath('bb20_voters', request.resource.data.phone)).data.lastVoteId == voteId;
+        && request.resource.data.count is int
+        && request.resource.data.count >= 1
+        && getAfter(bbPath('bb20_voters', request.resource.data.email)).data.lastVoteId == voteId;
     }
 
-    match /bb20_voters/{phone} {
-      allow read, delete: if false;
-      allow create: if bbPhone(phone)
-        && bbVoterWrite(phone)
-        && request.resource.data.totalVotes == 1;
-      // The 6-hour wait between votes from the same mobile number.
-      allow update: if bbVoterWrite(phone)
-        && request.time >= resource.data.lastVoteAt + duration.value(6, 'h')
-        && request.resource.data.totalVotes == resource.data.totalVotes + 1;
+    match /bb20_voters/{email} {
+      allow get: if bbEmail(email);
+      allow list, delete: if false;
+      allow create: if bbEmail(email) && bbJoin(email);
+      allow update: if bbEmail(email)
+        && (bbRefill() || bbSpin() || bbBonus('instagram') || bbBonus('youtube') || bbOptIn() || bbGive(email));
     }
-    function bbVoterWrite(phone) {
+    function bbJoin(email) {
       let d = request.resource.data;
-      let fields = ['phone', 'lastVoteAt', 'lastVoteId', 'lastContestant', 'totalVotes'];
+      let fields = ['email', 'votesLeft', 'freeAt', 'totalVotes', 'instagram', 'youtube', 'optIn', 'createdAt'];
       return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
-        && d.phone == phone
+        && d.email == email
+        && d.votesLeft == 1
+        && d.freeAt == request.time
+        && d.createdAt == request.time
+        && d.totalVotes == 0
+        && d.instagram == false
+        && d.youtube == false
+        && d.optIn is bool;
+    }
+    function bbChanged() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    function bbGain(n) { return request.resource.data.votesLeft == resource.data.votesLeft + n; }
+    // The free vote: one every 6 hours.
+    function bbRefill() {
+      return bbChanged().hasOnly(['votesLeft', 'freeAt'])
+        && request.resource.data.freeAt == request.time
+        && request.time >= resource.data.freeAt + duration.value(6, 'h')
+        && bbGain(1);
+    }
+    // The wheel: one spin every 6 hours, worth 0, 1, 2 or 10 votes.
+    function bbSpin() {
+      let d = request.resource.data;
+      return bbChanged().hasOnly(['votesLeft', 'spinAt', 'spinWin'])
+        && d.spinAt == request.time
+        && (!('spinAt' in resource.data) || request.time >= resource.data.spinAt + duration.value(6, 'h'))
+        && d.spinWin in [0, 1, 2, 10]
+        && bbGain(d.spinWin);
+    }
+    // Instagram follow / YouTube subscribe: 10 votes, once each.
+    function bbBonus(key) {
+      return bbChanged().hasOnly(['votesLeft', key])
+        && resource.data[key] == false
+        && request.resource.data[key] == true
+        && bbGain(10);
+    }
+    function bbOptIn() {
+      return bbChanged().hasOnly(['optIn']) && request.resource.data.optIn is bool;
+    }
+    // Spending votes: checked against the vote log entry and the contestant written with it.
+    function bbGive(email) {
+      let d = request.resource.data;
+      let n = resource.data.votesLeft - d.votesLeft;
+      let vote = getAfter(bbPath('bb20_votes', d.lastVoteId)).data;
+      return bbChanged().hasOnly(['votesLeft', 'totalVotes', 'lastVoteId', 'lastVoteAt', 'lastContestant'])
         && d.lastVoteAt == request.time
         && d.lastVoteId is string
         && d.lastContestant in bbIds()
+        && d.votesLeft is int
+        && d.votesLeft >= 0
+        && n >= 1
+        && d.totalVotes == resource.data.totalVotes + n
+        && vote.email == email
+        && vote.count == n
+        && vote.contestantId == d.lastContestant
+        && vote.at == request.time
         && getAfter(bbPath('bb20_contestants', d.lastContestant)).data.lastVoteId == d.lastVoteId;
     }
 

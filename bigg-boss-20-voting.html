@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bigg Boss 20 Voting Poll — Live Fan Leaderboard</title>
-  <meta name="description" content="Unofficial Bigg Boss 20 fan poll: vote for your favourite contestant and watch the live leaderboard. One vote per mobile number every 6 hours.">
+  <meta name="description" content="Unofficial Bigg Boss 20 fan poll: vote for your favourite contestant, spin the wheel for bonus votes and watch the live leaderboard.">
   <meta name="author" content="Ansari Mohd Atif">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.ansariatif.tech/bigg-boss-20-voting">
@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="/css/bb-vote.css">
   <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebPage","@id":"https://www.ansariatif.tech/bigg-boss-20-voting#webpage","url":"https://www.ansariatif.tech/bigg-boss-20-voting","name":"Bigg Boss 20 Voting Poll — Live Fan Leaderboard","description":"Unofficial Bigg Boss 20 fan poll: vote for your favourite contestant and watch the live leaderboard. One vote per mobile number every 6 hours.","inLanguage":"en","isPartOf":{"@id":"https://www.ansariatif.tech/#website"},"author":{"@id":"https://www.ansariatif.tech/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.ansariatif.tech/assets/og-image.png","width":1200,"height":630},"breadcrumb":{"@id":"https://www.ansariatif.tech/bigg-boss-20-voting#breadcrumb"}},
+{"@type":"WebPage","@id":"https://www.ansariatif.tech/bigg-boss-20-voting#webpage","url":"https://www.ansariatif.tech/bigg-boss-20-voting","name":"Bigg Boss 20 Voting Poll — Live Fan Leaderboard","description":"Unofficial Bigg Boss 20 fan poll: vote for your favourite contestant, spin the wheel for bonus votes and watch the live leaderboard.","inLanguage":"en","isPartOf":{"@id":"https://www.ansariatif.tech/#website"},"author":{"@id":"https://www.ansariatif.tech/#person"},"primaryImageOfPage":{"@type":"ImageObject","url":"https://www.ansariatif.tech/assets/og-image.png","width":1200,"height":630},"breadcrumb":{"@id":"https://www.ansariatif.tech/bigg-boss-20-voting#breadcrumb"}},
 {"@type":"BreadcrumbList","@id":"https://www.ansariatif.tech/bigg-boss-20-voting#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.ansariatif.tech/"},{"@type":"ListItem","position":2,"name":"Bigg Boss 20 fan vote","item":"https://www.ansariatif.tech/bigg-boss-20-voting"}]}]}
   </script>
   <meta name="google-adsense-account" content="ca-pub-1451515368710842">
@@ -76,7 +76,7 @@
         <p class="small-caps kicker">Unofficial fan poll · Season 20</p>
         <h1 class="sp-h1">Bigg Boss 20 fan vote</h1>
         <div class="sp-intro">
-          <p>Pick your favourite housemate and push them up the live leaderboard. Enter your mobile number to vote. Each number gets one vote every 6 hours.</p>
+          <p>Pick your favourite housemate and push them up the live leaderboard. Enter your email for a free vote every 6 hours, then spin the wheel and follow along on Instagram and YouTube for bonus votes.</p>
         </div>
         <div class="sp-ctas">
           <a class="chip chip-hot chip-big" href="#vote">Vote for a contestant</a>
@@ -99,7 +99,55 @@
     <section class="sp-section bb-vote-sec" id="vote" aria-labelledby="vote-h">
       <div class="wrap">
         <h2 class="sp-h2" id="vote-h">Cast your vote</h2>
-        <p class="sp-lead">Tap <strong>Vote</strong> on a contestant, enter your mobile number and confirm. You can vote again 6 hours later.</p>
+        <p class="sp-lead">Enter your email to get your votes, then tap <strong>Vote</strong> on a contestant and choose how many to give.</p>
+        <div class="bb-wallet" id="bb-wallet">
+          <form class="bb-join" id="bb-join" novalidate>
+            <div class="bb-join-text">
+              <h3 class="bb-wallet-h">Get your votes</h3>
+              <p>Your email gets you <b>1 free vote every 6 hours</b>. Then win up to <b>10 more</b> on the wheel, and get <b>10 each</b> for following on Instagram and subscribing on YouTube.</p>
+            </div>
+            <div class="bb-join-fields">
+              <label class="bb-label" for="bb-email">Your email</label>
+              <div class="bb-field"><input id="bb-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="you@example.com" required aria-describedby="bb-join-msg bb-join-note"></div>
+              <label class="bb-check"><input type="checkbox" id="bb-optin" name="optin"><span>Email me the poll results and updates from Atif. Unsubscribe any time.</span></label>
+              <p class="bb-msg" id="bb-join-msg" role="status" aria-live="polite"></p>
+              <button class="chip chip-hot chip-big full" type="submit" id="bb-join-btn" disabled>Get my free vote</button>
+              <p class="bb-consent" id="bb-join-note">We save your email with your votes to run the poll. It is never shown on this page or sold.</p>
+            </div>
+          </form>
+          <div class="bb-purse" id="bb-purse" hidden>
+            <div class="bb-purse-head">
+              <div>
+                <p class="small-caps bb-purse-kicker">Your votes</p>
+                <p class="bb-balance"><b id="bb-balance">0</b> <span id="bb-balance-word">votes to give</span></p>
+                <p class="bb-free-note" id="bb-free-note"></p>
+              </div>
+              <p class="bb-me"><span id="bb-me"></span> <button type="button" class="bb-link" id="bb-signout">Change email</button></p>
+            </div>
+            <ul class="bb-earn">
+              <li class="bb-earn-item">
+                <span class="bb-earn-ico" aria-hidden="true">🎡</span>
+                <div class="bb-earn-text"><b>Spin the wheel</b><small id="bb-spin-note">Win 0, 1, 2 or 10 votes. One spin every 6 hours.</small></div>
+                <button class="chip chip-hot" type="button" id="bb-spin-open">Spin</button>
+              </li>
+              <li class="bb-earn-item" data-bonus="instagram">
+                <span class="bb-earn-ico" aria-hidden="true">📸</span>
+                <div class="bb-earn-text"><b>Follow on Instagram</b><small>Follow <a href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener">@bmsutility</a>, then claim 10 votes.</small></div>
+                <a class="chip" href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener" data-go>Follow</a>
+                <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
+                <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
+              </li>
+              <li class="bb-earn-item" data-bonus="youtube">
+                <span class="bb-earn-ico" aria-hidden="true">▶️</span>
+                <div class="bb-earn-text"><b>Subscribe on YouTube</b><small>Subscribe to <a href="https://www.youtube.com/@techfileshq" target="_blank" rel="noopener">@techfileshq</a>, then claim 10 votes.</small></div>
+                <a class="chip" href="https://www.youtube.com/@techfileshq?sub_confirmation=1" target="_blank" rel="noopener" data-go>Subscribe</a>
+                <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
+                <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
+              </li>
+            </ul>
+            <p class="bb-msg" id="bb-purse-msg" role="status" aria-live="polite"></p>
+          </div>
+        </div>
         <ul class="bb-grid" id="bb-grid">
           <li class="bb-card" data-id="qazi-touqeer" data-name="Qazi Touqeer" data-role="Singer" data-photo="/assets/bigg-boss/qazi-touqeer.jpg" data-pos="50% 8%">
             <div class="bb-photo"><img src="/assets/bigg-boss/qazi-touqeer.jpg" alt="Qazi Touqeer" width="424" height="640" fetchpriority="high" style="object-position:50% 8%"><span class="bb-rank-chip" hidden></span></div>
@@ -156,8 +204,10 @@
         <div class="sp-legal">
           <h3>Unofficial</h3>
           <p>This is an independent fan poll run by Ansari Mohd Atif. It is not connected with Bigg Boss, Colors TV, JioHotstar, Banijay or any contestant, and the results have no effect on nominations, evictions or the winner. To vote on the show, use the official app.</p>
-          <h3>Your mobile number</h3>
-          <p>When you vote, we store your mobile number, the contestant you picked and the time of your vote. We use them only to allow one vote per number every 6 hours. Your number is never shown on this page, shared or used for messages or marketing. Email <a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a> to have it deleted.</p>
+          <h3>Your email</h3>
+          <p>When you join the poll, we store your email in Google Firebase Cloud Firestore together with your vote balance, the contestants you vote for and when. We use it to run the poll: one free vote and one spin every 6 hours per email, and each social bonus once. If you tick the box to get updates, we may also email you poll results and news about Atif's apps and services, and every email lets you unsubscribe. Your email is never shown on this page and never sold. Email <a href="mailto:codewithatif@gmail.com">codewithatif@gmail.com</a> to have it deleted.</p>
+          <h3>Bonus votes</h3>
+          <p>Spin results are random: each spin wins 0, 1, 2 or 10 votes. The Instagram and YouTube bonuses are given when you claim them, once per email; we can't see who follows or subscribes, so please only claim them if you did.</p>
           <h3>Photo credits</h3>
           <ul class="bb-credits">
             <li>Qazi Touqeer: <a href="https://commons.wikimedia.org/wiki/File:Qazi_Touqeer_in_2026.jpg" rel="noopener" target="_blank">Muzamilbhattt</a>, CC0, via Wikimedia Commons (resized).</li>
@@ -179,20 +229,39 @@
       <div><p class="small-caps bb-dlg-kicker">You're voting for</p><h2 class="bb-dlg-title" id="bb-dlg-title"></h2></div>
     </div>
     <form class="bb-form" id="bb-form" novalidate>
-      <label class="bb-label" for="bb-phone">Your mobile number</label>
-      <div class="bb-phone-field">
-        <span class="bb-cc" aria-hidden="true">+91</span>
-        <input id="bb-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="18" placeholder="98765 43210" required aria-describedby="bb-msg bb-consent">
+      <p class="bb-label" id="bb-count-label">How many votes?</p>
+      <div class="bb-stepper" role="group" aria-labelledby="bb-count-label">
+        <button type="button" class="bb-step" id="bb-minus" aria-label="One vote fewer">−</button>
+        <output class="bb-count" id="bb-count" aria-live="polite">1</output>
+        <button type="button" class="bb-step" id="bb-plus" aria-label="One vote more">+</button>
+        <button type="button" class="chip bb-all" id="bb-all">All</button>
       </div>
+      <p class="bb-have" id="bb-have"></p>
       <p class="bb-msg" id="bb-msg" role="status" aria-live="polite"></p>
-      <button class="chip chip-hot chip-big full" type="submit" id="bb-submit">Confirm vote</button>
-      <p class="bb-consent" id="bb-consent">We save your number only to allow one vote every 6 hours. It is never shown or shared.</p>
+      <button class="chip chip-hot chip-big full" type="submit" id="bb-submit">Give 1 vote</button>
     </form>
+    <div class="bb-empty" id="bb-empty" hidden>
+      <p class="bb-empty-big">No votes left</p>
+      <p id="bb-empty-text">Spin the wheel or follow along on Instagram and YouTube to get more votes.</p>
+      <button class="chip chip-hot chip-big full" type="button" id="bb-get-more">Get more votes</button>
+    </div>
     <div class="bb-done" id="bb-done" hidden>
-      <p class="bb-done-big">Vote counted <span aria-hidden="true">✓</span></p>
+      <p class="bb-done-big">Votes counted <span aria-hidden="true">✓</span></p>
       <p id="bb-done-text"></p>
       <button class="chip chip-big full" type="button" id="bb-done-close">See the leaderboard</button>
     </div>
+  </dialog>
+
+  <dialog class="bb-dialog bb-spin-dlg" id="bb-spin" aria-labelledby="bb-spin-title">
+    <form method="dialog" class="bb-dlg-close-form"><button class="bb-dlg-x" aria-label="Close" value="cancel">×</button></form>
+    <h2 class="bb-dlg-title" id="bb-spin-title">Spin the wheel</h2>
+    <p class="bb-spin-sub">Win 0, 1, 2 or 10 bonus votes.</p>
+    <div class="bb-wheel-wrap">
+      <span class="bb-pointer" aria-hidden="true"></span>
+      <svg class="bb-wheel" id="bb-wheel" viewBox="-100 -100 200 200" role="img" aria-label="Prize wheel with 0, 1, 2 and 10 vote prizes"></svg>
+    </div>
+    <p class="bb-spin-result" id="bb-spin-result" role="status" aria-live="polite"></p>
+    <button class="chip chip-hot chip-big full" type="button" id="bb-spin-go">Spin</button>
   </dialog>
 
   <footer class="footer">
