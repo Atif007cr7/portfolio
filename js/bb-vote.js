@@ -186,9 +186,39 @@ const tapped = () => store.get("bb20.tapped") || {};
 function showJoin() {
   joinForm.hidden = false;
   purse.hidden = true;
+  renderEarn();
+}
+
+// No email yet: point the fan at the email box, right under the spin / follow / subscribe tiles.
+function askEmail(text) {
+  showJoin();
+  say(joinMsg, text, "info");
+  joinForm.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+  emailInput.focus({ preventScroll: true });
+}
+
+// The spin / follow / subscribe tiles show for everyone; claimed bonuses and the spin wait need an email.
+function renderEarn() {
+  const now = Date.now();
+  const spinIn = voter?.spinAt ? ms(voter.spinAt) + COOLDOWN_MS - now : 0;
+  $("bb-spin-open").disabled = spinIn > 0;
+  $("bb-spin-open").textContent = spinIn > 0 ? fmtWait(spinIn) : "Spin";
+  $("bb-spin-note").textContent = spinIn > 0
+    ? `Last spin: ${voter.spinWin ? `won ${plural(voter.spinWin)}` : "no votes"}. Spin again in ${fmtWait(spinIn)}.`
+    : "Win 0, 1, 2 or 10 votes. One spin every 6 hours.";
+
+  for (const li of document.querySelectorAll("[data-bonus]")) {
+    const key = li.dataset.bonus;
+    const done = voter?.[key] === true;
+    li.classList.toggle("done", done);
+    li.querySelector("[data-done]").hidden = !done;
+    li.querySelector("[data-claim]").hidden = done || !tapped()[key];
+    li.querySelector("[data-go]").hidden = done;
+  }
 }
 
 function renderWallet() {
+  renderEarn();
   if (!voter) return;
   const now = Date.now();
   const left = voter.votesLeft || 0;
@@ -198,22 +228,6 @@ function renderWallet() {
 
   const freeIn = ms(voter.freeAt) + COOLDOWN_MS - now;
   $("bb-free-note").textContent = freeIn > 0 ? `Next free vote in ${fmtWait(freeIn)}` : "Adding your free vote…";
-
-  const spinIn = voter.spinAt ? ms(voter.spinAt) + COOLDOWN_MS - now : 0;
-  $("bb-spin-open").disabled = spinIn > 0;
-  $("bb-spin-open").textContent = spinIn > 0 ? fmtWait(spinIn) : "Spin";
-  $("bb-spin-note").textContent = spinIn > 0
-    ? `Last spin: ${voter.spinWin ? `won ${plural(voter.spinWin)}` : "no votes"}. Spin again in ${fmtWait(spinIn)}.`
-    : "Win 0, 1, 2 or 10 votes. One spin every 6 hours.";
-
-  for (const li of document.querySelectorAll("[data-bonus]")) {
-    const key = li.dataset.bonus;
-    const done = voter[key] === true;
-    li.classList.toggle("done", done);
-    li.querySelector("[data-done]").hidden = !done;
-    li.querySelector("[data-claim]").hidden = done || !tapped()[key];
-    li.querySelector("[data-go]").hidden = done;
-  }
 
   if (dlg.open && current) renderVoteDialog();
 }
@@ -303,7 +317,8 @@ for (const li of document.querySelectorAll("[data-bonus]")) {
   });
   const claim = li.querySelector("[data-claim]");
   claim.addEventListener("click", async () => {
-    if (!voter || voter[key]) return;
+    if (!voter) return askEmail("Enter your email to claim your 10 votes.");
+    if (voter[key]) return;
     claim.disabled = true;
     say(purseMsg, "");
     try {
@@ -405,7 +420,8 @@ spinGo.addEventListener("click", async () => {
 });
 spinDlg.addEventListener("cancel", (e) => { if (spinning) e.preventDefault(); });
 spinDlg.addEventListener("click", (e) => { if (e.target === spinDlg && !spinning) spinDlg.close(); });
-$("bb-spin-open").addEventListener("click", openSpin);
+// The spin is the slot for a rewarded ad later: show the ad first, then call openSpin().
+$("bb-spin-open").addEventListener("click", () => (voter ? openSpin() : askEmail("Enter your email to spin the wheel.")));
 
 // ---------- vote dialog: give some of your votes to one contestant ----------
 const dlg = $("bb-dialog");
@@ -436,9 +452,7 @@ function openVote(id) {
   if (!email || !voter) {
     // No email yet: send the fan to the form, then come back to this contestant.
     pendingVote = id;
-    say(joinMsg, `Enter your email to vote for ${current.name}.`, "info");
-    $("bb-wallet").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
-    emailInput.focus({ preventScroll: true });
+    askEmail(`Enter your email to vote for ${current.name}.`);
     return;
   }
   $("bb-dlg-title").textContent = current.name;
@@ -465,7 +479,7 @@ $("bb-plus").addEventListener("click", () => { count++; renderVoteDialog(); });
 $("bb-all").addEventListener("click", () => { count = voter?.votesLeft || 1; renderVoteDialog(); });
 $("bb-get-more").addEventListener("click", () => {
   dlg.close();
-  $("bb-wallet").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
+  $("bb-wallet").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
 });
 $("bb-done-close").addEventListener("click", () => {
   dlg.close();

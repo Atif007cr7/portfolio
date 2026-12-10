@@ -76,11 +76,55 @@
         <p class="small-caps kicker">Unofficial fan poll · Season 20</p>
         <h1 class="sp-h1">Bigg Boss 20 fan vote</h1>
         <div class="sp-intro">
-          <p>Pick your favourite housemate and push them up the live leaderboard. Enter your email for a free vote every 6 hours, then spin the wheel and follow along on Instagram and YouTube for bonus votes.</p>
+          <p>Get more votes here: spin the wheel, follow and subscribe. Then <a href="#vote">give your votes</a> to your favourite housemate.</p>
         </div>
-        <div class="sp-ctas">
-          <a class="chip chip-hot chip-big" href="#vote">Vote for a contestant</a>
-          <a class="chip chip-big" href="#leaderboard">See the leaderboard</a>
+        <div class="bb-wallet" id="bb-wallet">
+          <ul class="bb-earn">
+            <li class="bb-earn-item">
+              <span class="bb-earn-ico" aria-hidden="true">🎡</span>
+              <div class="bb-earn-text"><b>Spin the wheel</b><small id="bb-spin-note">Win 0, 1, 2 or 10 votes. One spin every 6 hours.</small></div>
+              <button class="chip chip-hot" type="button" id="bb-spin-open">Spin</button>
+            </li>
+            <li class="bb-earn-item" data-bonus="instagram">
+              <span class="bb-earn-ico" aria-hidden="true">📸</span>
+              <div class="bb-earn-text"><b>Follow on Instagram</b><small>Follow <a href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener">@bmsutility</a>, then claim 10 votes.</small></div>
+              <a class="chip" href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener" data-go>Follow</a>
+              <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
+              <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
+            </li>
+            <li class="bb-earn-item" data-bonus="youtube">
+              <span class="bb-earn-ico" aria-hidden="true">▶️</span>
+              <div class="bb-earn-text"><b>Subscribe on YouTube</b><small>Subscribe to <a href="https://www.youtube.com/@techfileshq" target="_blank" rel="noopener">@techfileshq</a>, then claim 10 votes.</small></div>
+              <a class="chip" href="https://www.youtube.com/@techfileshq?sub_confirmation=1" target="_blank" rel="noopener" data-go>Subscribe</a>
+              <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
+              <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
+            </li>
+          </ul>
+          <p class="bb-msg" id="bb-purse-msg" role="status" aria-live="polite"></p>
+          <div class="bb-purse" id="bb-purse" hidden>
+            <div class="bb-purse-head">
+              <div>
+                <p class="small-caps bb-purse-kicker">Your votes</p>
+                <p class="bb-balance"><b id="bb-balance">0</b> <span id="bb-balance-word">votes to give</span></p>
+                <p class="bb-free-note" id="bb-free-note"></p>
+              </div>
+              <p class="bb-me"><span id="bb-me"></span> <button type="button" class="bb-link" id="bb-signout">Change email</button></p>
+            </div>
+          </div>
+          <form class="bb-join" id="bb-join" novalidate>
+            <div class="bb-join-text">
+              <h2 class="bb-wallet-h">Collect your votes</h2>
+              <p>Enter your email to get <b>1 free vote every 6 hours</b> and keep the votes you win above.</p>
+            </div>
+            <div class="bb-join-fields">
+              <label class="bb-label" for="bb-email">Your email</label>
+              <div class="bb-field"><input id="bb-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="you@example.com" required aria-describedby="bb-join-msg bb-join-note"></div>
+              <label class="bb-check"><input type="checkbox" id="bb-optin" name="optin"><span>Email me the poll results and updates from Atif. Unsubscribe any time.</span></label>
+              <p class="bb-msg" id="bb-join-msg" role="status" aria-live="polite"></p>
+              <button class="chip chip-hot chip-big full" type="submit" id="bb-join-btn" disabled>Get my free vote</button>
+              <p class="bb-consent" id="bb-join-note">We save your email with your votes to run the poll. It is never shown on this page or sold.</p>
+            </div>
+          </form>
         </div>
       </div>
     </section>
@@ -99,55 +143,7 @@
     <section class="sp-section bb-vote-sec" id="vote" aria-labelledby="vote-h">
       <div class="wrap">
         <h2 class="sp-h2" id="vote-h">Cast your vote</h2>
-        <p class="sp-lead">Enter your email to get your votes, then tap <strong>Vote</strong> on a contestant and choose how many to give.</p>
-        <div class="bb-wallet" id="bb-wallet">
-          <form class="bb-join" id="bb-join" novalidate>
-            <div class="bb-join-text">
-              <h3 class="bb-wallet-h">Get your votes</h3>
-              <p>Your email gets you <b>1 free vote every 6 hours</b>. Then win up to <b>10 more</b> on the wheel, and get <b>10 each</b> for following on Instagram and subscribing on YouTube.</p>
-            </div>
-            <div class="bb-join-fields">
-              <label class="bb-label" for="bb-email">Your email</label>
-              <div class="bb-field"><input id="bb-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="100" placeholder="you@example.com" required aria-describedby="bb-join-msg bb-join-note"></div>
-              <label class="bb-check"><input type="checkbox" id="bb-optin" name="optin"><span>Email me the poll results and updates from Atif. Unsubscribe any time.</span></label>
-              <p class="bb-msg" id="bb-join-msg" role="status" aria-live="polite"></p>
-              <button class="chip chip-hot chip-big full" type="submit" id="bb-join-btn" disabled>Get my free vote</button>
-              <p class="bb-consent" id="bb-join-note">We save your email with your votes to run the poll. It is never shown on this page or sold.</p>
-            </div>
-          </form>
-          <div class="bb-purse" id="bb-purse" hidden>
-            <div class="bb-purse-head">
-              <div>
-                <p class="small-caps bb-purse-kicker">Your votes</p>
-                <p class="bb-balance"><b id="bb-balance">0</b> <span id="bb-balance-word">votes to give</span></p>
-                <p class="bb-free-note" id="bb-free-note"></p>
-              </div>
-              <p class="bb-me"><span id="bb-me"></span> <button type="button" class="bb-link" id="bb-signout">Change email</button></p>
-            </div>
-            <ul class="bb-earn">
-              <li class="bb-earn-item">
-                <span class="bb-earn-ico" aria-hidden="true">🎡</span>
-                <div class="bb-earn-text"><b>Spin the wheel</b><small id="bb-spin-note">Win 0, 1, 2 or 10 votes. One spin every 6 hours.</small></div>
-                <button class="chip chip-hot" type="button" id="bb-spin-open">Spin</button>
-              </li>
-              <li class="bb-earn-item" data-bonus="instagram">
-                <span class="bb-earn-ico" aria-hidden="true">📸</span>
-                <div class="bb-earn-text"><b>Follow on Instagram</b><small>Follow <a href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener">@bmsutility</a>, then claim 10 votes.</small></div>
-                <a class="chip" href="https://www.instagram.com/bmsutility/" target="_blank" rel="noopener" data-go>Follow</a>
-                <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
-                <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
-              </li>
-              <li class="bb-earn-item" data-bonus="youtube">
-                <span class="bb-earn-ico" aria-hidden="true">▶️</span>
-                <div class="bb-earn-text"><b>Subscribe on YouTube</b><small>Subscribe to <a href="https://www.youtube.com/@techfileshq" target="_blank" rel="noopener">@techfileshq</a>, then claim 10 votes.</small></div>
-                <a class="chip" href="https://www.youtube.com/@techfileshq?sub_confirmation=1" target="_blank" rel="noopener" data-go>Subscribe</a>
-                <button class="chip chip-hot" type="button" data-claim hidden>Claim +10</button>
-                <span class="bb-earn-done" data-done hidden>+10 <span aria-hidden="true">✓</span></span>
-              </li>
-            </ul>
-            <p class="bb-msg" id="bb-purse-msg" role="status" aria-live="polite"></p>
-          </div>
-        </div>
+        <p class="sp-lead">Tap <strong>Vote</strong> on a contestant and choose how many votes to give. Need more? <a href="#top">Spin, follow and subscribe at the top</a>.</p>
         <ul class="bb-grid" id="bb-grid">
           <li class="bb-card" data-id="qazi-touqeer" data-name="Qazi Touqeer" data-role="Singer" data-photo="/assets/bigg-boss/qazi-touqeer.jpg" data-pos="50% 8%">
             <div class="bb-photo"><img src="/assets/bigg-boss/qazi-touqeer.jpg" alt="Qazi Touqeer" width="424" height="640" fetchpriority="high" style="object-position:50% 8%"><span class="bb-rank-chip" hidden></span></div>

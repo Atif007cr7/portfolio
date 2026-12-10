@@ -1,6 +1,9 @@
 /* Bigg Boss 20 fan vote page (bigg-boss-20-voting.html). Builds on style.css + page.css. */
 
-.bb-hero { padding-bottom: clamp(56px, 7vw, 96px); }
+/* Hero is compact so the spin / follow / subscribe tiles sit above the fold. */
+.bb-hero { padding-top: clamp(104px, 11vw, 140px); padding-bottom: clamp(40px, 5vw, 72px); }
+.bb-hero .sp-h1 { font-size: clamp(34px, 5.2vw, 76px); }
+.bb-hero .sp-intro { margin-top: 14px; }
 
 /* ---------- Leaderboard ---------- */
 .bb-board-sec { padding: clamp(56px, 7vw, 100px) 0; }
@@ -119,13 +122,14 @@
 .bb-have { font-size: 14px; font-weight: 700; opacity: .7; }
 
 /* ---------- Wallet: email form, then vote balance + ways to earn ---------- */
-.bb-wallet { margin-bottom: 40px; padding: clamp(20px, 3vw, 32px); border-radius: 30px; background: var(--cream-2); color: var(--ink); }
-.bb-join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 40px; align-items: start; }
+.bb-wallet { margin-top: clamp(20px, 2.6vw, 30px); padding: clamp(14px, 2vw, 24px); border-radius: 30px; background: var(--cream-2); color: var(--ink); }
+.bb-join { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 40px; align-items: start; margin-top: 14px; padding-top: 20px; border-top: 1.5px dashed rgba(11,16,48,.18); }
 .bb-join-fields { display: grid; gap: 10px; }
 .bb-wallet-h { font-family: var(--display); font-stretch: 115%; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 3vw, 34px); line-height: 1; color: var(--blue); margin-bottom: 12px; }
 .bb-join-text p { font-size: 17px; line-height: 1.5; }
 .bb-join .chip:disabled { opacity: .55; cursor: progress; transform: none; }
-.bb-purse-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; margin-bottom: 20px; }
+.bb-purse { margin-top: 14px; padding-top: 16px; border-top: 1.5px dashed rgba(11,16,48,.18); }
+.bb-purse-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
 .bb-purse-kicker { opacity: .55; }
 .bb-balance { display: flex; align-items: baseline; gap: 10px; margin-top: 4px; }
 .bb-balance b { font-family: var(--display); font-stretch: 115%; font-weight: 900; font-size: clamp(48px, 7vw, 72px); line-height: .9; color: var(--blue); font-variant-numeric: tabular-nums; }
@@ -133,17 +137,18 @@
 .bb-free-note { font-size: 14px; font-weight: 700; opacity: .65; margin-top: 6px; }
 .bb-me { font-size: 14px; opacity: .8; overflow-wrap: anywhere; }
 .bb-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 800; color: var(--blue); text-decoration: underline; cursor: pointer; }
-.bb-earn { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
-.bb-earn-item { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto; gap: 12px 14px; align-items: center; padding: 16px; border-radius: 22px; background: #fff; border: 1.5px solid rgba(11,16,48,.08); }
+.bb-earn { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 10px; }
+.bb-earn-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 12px 12px 14px; border-radius: 22px; background: #fff; border: 1.5px solid rgba(11,16,48,.08); }
 .bb-earn-item.done { background: rgba(200,255,94,.35); }
 .bb-earn-ico { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; background: var(--cream); }
 .bb-earn-text b { display: block; font-weight: 800; font-size: 16px; }
 .bb-earn-text small { display: block; font-size: 13px; line-height: 1.4; opacity: .75; margin-top: 2px; }
 .bb-earn-text a { color: var(--blue); font-weight: 700; }
-.bb-earn-item > .chip, .bb-earn-done { grid-column: 1 / -1; justify-content: center; text-align: center; }
+.bb-earn-item > .chip, .bb-earn-done { white-space: nowrap; justify-content: center; text-align: center; }
 .bb-earn-item .chip:disabled { opacity: .55; cursor: not-allowed; transform: none; font-variant-numeric: tabular-nums; }
 .bb-earn-done { font-family: var(--display); font-weight: 900; color: #2c7a12; padding: 8px; }
-#bb-purse-msg { margin-top: 12px; }
+#bb-purse-msg { min-height: 0; margin-top: 8px; }
+#bb-purse-msg:empty { display: none; }
 
 /* ---------- Spin the wheel ---------- */
 .bb-spin-dlg { text-align: center; }
@@ -161,6 +166,13 @@
 
 @media (max-width: 720px) {
   .bb-join { grid-template-columns: 1fr; }
+  .bb-wallet { border-radius: 24px; }
+  .bb-earn-item { gap: 10px; padding: 10px 10px 10px 12px; border-radius: 18px; }
+  .bb-earn-ico { width: 40px; height: 40px; font-size: 19px; }
+  .bb-earn-text b { font-size: 15px; }
+  .bb-earn-text small { font-size: 12px; }
+  .bb-earn-item > .chip { padding-left: 14px; padding-right: 14px; }
+  .bb-balance b { font-size: 46px; }
   .bb-row { grid-template-columns: 34px 44px minmax(0, 1fr) auto; grid-template-areas: "rank ava who num" "rank ava bar bar"; gap: 6px 12px; padding: 10px 14px 12px 10px; }
   .bb-rank { grid-area: rank; width: 34px; height: 34px; font-size: 15px; }
   .bb-row > .bb-ava { grid-area: ava; width: 44px; height: 44px; }
