@@ -16,12 +16,11 @@ service cloud.firestore {
     // balance grows by:
     //   1 free vote every 6 hours                      freeAt
     //   one spin every 6 hours: 0, 1, 2 or 10 votes    spinAt, spinWin
-    //   10 votes, once, for following on Instagram     instagram, instagramCode
-    //   10 votes, once, for subscribing on YouTube     youtube, youtubeCode
-    // A bonus needs the vote code shown in the Instagram bio / YouTube channel
-    // description. The codes live in bb20_config/bonus (fields instagram and
-    // youtube, uppercase), which nobody can read from the web: only these rules
-    // compare against it. Change the codes in the Firebase console.
+    //   10 votes, once, for following on Instagram     instagram
+    //   10 votes, once, for subscribing on YouTube     youtube
+    // Neither Instagram nor YouTube lets a website check a follow, so the bonus
+    // trusts the fan's tap; the rules only make sure it's 10 votes, once each.
+    // (Older documents may still hold instagramCode / youtubeCode: unused now.)
     // Each of those is a write of its own; a write can do only one of them.
     //
     // Giving votes is one batched write of three documents, all stamped with
@@ -40,8 +39,7 @@ service cloud.firestore {
     // ---------------------------------------------------------------------
     function bbIds() {
       return ['qazi-touqeer', 'tanmay-singh', 'yung-dsa', 'gullu',
-              'aamrapali-dubey', 'kanika-mann', 'mahhi-vij', 'manish-goel',
-              'arishfa-khan', 'uditi-singh', 'love-gill'];
+              'aamrapali-dubey', 'kanika-mann', 'arishfa-khan'];
     }
     function bbEmail(e) {
       return e is string && e.size() <= 100
@@ -118,15 +116,12 @@ service cloud.firestore {
         && d.spinWin in [0, 1, 2, 10]
         && bbGain(d.spinWin);
     }
-    // Instagram follow / YouTube subscribe: 10 votes, once each, with the code from the profile.
-    // The cheap checks come first, so other writes never read bb20_config.
+    // Instagram follow / YouTube subscribe: 10 votes, once each.
     function bbBonus(key) {
-      return bbChanged().hasOnly(['votesLeft', key, key + 'Code'])
+      return bbChanged().hasOnly(['votesLeft', key])
         && resource.data[key] == false
         && request.resource.data[key] == true
-        && bbGain(10)
-        && request.resource.data[key + 'Code'] is string
-        && request.resource.data[key + 'Code'] == get(/databases/$(database)/documents/bb20_config/bonus).data[key];
+        && bbGain(10);
     }
     function bbOptIn() {
       return bbChanged().hasOnly(['optIn']) && request.resource.data.optIn is bool;

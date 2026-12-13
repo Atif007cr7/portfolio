@@ -4,7 +4,8 @@
 //   bb20_voters/{email}    votesLeft, freeAt, spinAt, ...    (one fan's balance; also the email lead list)
 //   bb20_votes/{voteId}    email, contestantId, count, at    (private log of every vote)
 // Votes come from a free vote every 6 hours, a spin every 6 hours (0/1/2/10) and one-time
-// Instagram and YouTube bonuses (10 each). The rules in firebase/firestore.rules check every
+// Instagram and YouTube bonuses (10 each, claimed after tapping Follow / Subscribe). After voting,
+// a fan can share a story-sized fan card of their contestant. The rules in firebase/firestore.rules check every
 // write, so the limits hold even if someone skips this page and writes to Firestore directly.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
 import {
@@ -80,10 +81,14 @@ function buildRow(p) {
   return li;
 }
 
+const totalVotes = () => people.reduce((s, p) => s + (votes[p.id] || 0), 0);
+const rankedPeople = () => [...people].sort((a, b) => (votes[b.id] || 0) - (votes[a.id] || 0) || a.name.localeCompare(b.name));
+const rankOf = (id) => rankedPeople().findIndex((p) => p.id === id) + 1;
+
 let firstRender = true;
 function render() {
-  const total = people.reduce((s, p) => s + (votes[p.id] || 0), 0);
-  const ranked = [...people].sort((a, b) => (votes[b.id] || 0) - (votes[a.id] || 0) || a.name.localeCompare(b.name));
+  const total = totalVotes();
+  const ranked = rankedPeople();
   const max = Math.max(1, ...ranked.map((p) => votes[p.id] || 0));
 
   // FLIP: remember where rows were, reorder, then animate from old to new position.
@@ -179,9 +184,16 @@ let email = null;         // signed-in email (lowercased), also the voter docume
 let voter = null;         // latest bb20_voters/{email} data
 let unwatch = null;
 let pendingVote = null;   // contestant the fan tapped before entering an email
+let pendingClaim = null;  // social bonus the fan tried to claim before entering an email
 let lastRefillTry = 0;
 const voterRef = () => doc(db, "bb20_voters", email);
 const tapped = () => store.get("bb20.tapped") || {};
+// Claim shows once the fan has had time to follow: a few seconds after the tap (they're usually back by then).
+const CLAIM_AFTER_MS = 5000;
+const readyToClaim = (key) => {
+  const t = tapped()[key];
+  return t === true || (typeof t === "number" && Date.now() - t >= CLAIM_AFTER_MS);
+};
 
 function showJoin() {
   joinForm.hidden = false;
@@ -212,7 +224,7 @@ function renderEarn() {
     const done = voter?.[key] === true;
     li.classList.toggle("done", done);
     li.querySelector("[data-done]").hidden = !done;
-    li.querySelector("[data-claim]").hidden = done || !tapped()[key];
+    li.querySelector("[data-claim]").hidden = done || !readyToClaim(key);
     li.querySelector("[data-go]").hidden = done;
   }
 }
@@ -253,6 +265,7 @@ function watch() {
     purse.hidden = false;
     renderWallet();
     maybeRefill();
+    if (pendingClaim) { const key = pendingClaim; pendingClaim = null; claimBonus(key); }
     if (pendingVote) { const id = pendingVote; pendingVote = null; openVote(id); }
   }, (err) => {
     console.error(err);
@@ -308,40 +321,37 @@ joinForm.addEventListener("submit", async (e) => {
 emailInput.addEventListener("input", () => { emailInput.closest(".bb-field").classList.remove("bad"); say(joinMsg, ""); });
 $("bb-signout").addEventListener("click", () => { signOut(); emailInput.focus(); });
 
-// Instagram / YouTube: open the profile, then ask for the vote code shown there (bio / channel
-// description). The Firestore rules compare it with bb20_config/bonus, which the page can't read.
-const WHERE = { instagram: "in the @bmsutility Instagram bio", youtube: "in the @techfileshq YouTube channel description" };
+// Instagram / YouTube: open the profile, then a Claim button appears on the tile. Neither site lets a
+// web page check a follow, so the claim trusts the tap; the rules allow it once per email, +10 only.
+const NAMES = { instagram: "Instagram", youtube: "YouTube" };
+async function claimBonus(key) {
+  if (!voter) { pendingClaim = key; return askEmail("Enter your email to claim your 10 votes."); }
+  if (voter[key]) return;
+  const btn = document.querySelector(`[data-bonus="${key}"] [data-claim] button`);
+  btn.disabled = true;
+  say(purseMsg, "");
+  try {
+    await updateDoc(voterRef(), { [key]: true, votesLeft: increment(BONUS) });
+    say(purseMsg, `+${BONUS} votes added. Thanks for following on ${NAMES[key]}!`, "info");
+  } catch (err) {
+    console.error(err);
+    say(purseMsg, err.code === "permission-denied"
+      ? `You've already claimed the ${NAMES[key]} votes.`
+      : "Couldn't add the bonus votes. Check your connection and try again.", "bad");
+  } finally {
+    btn.disabled = false;
+  }
+}
 for (const li of document.querySelectorAll("[data-bonus]")) {
   const key = li.dataset.bonus;
   li.querySelector("[data-go]").addEventListener("click", () => {
-    store.set("bb20.tapped", { ...tapped(), [key]: true });
-    setTimeout(renderWallet, 1500);
+    if (!readyToClaim(key)) store.set("bb20.tapped", { ...tapped(), [key]: Date.now() });
+    setTimeout(renderEarn, CLAIM_AFTER_MS + 100);
   });
-  const claim = li.querySelector("[data-claim]");
-  const codeInput = claim.querySelector("input");
-  const claimBtn = claim.querySelector("button");
-  claim.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    if (!voter) return askEmail("Enter your email to claim your 10 votes.");
-    if (voter[key]) return;
-    const code = codeInput.value.replace(/\s+/g, "").toUpperCase();
-    if (!code) { say(purseMsg, `Enter the vote code. You'll find it ${WHERE[key]}.`, "bad"); codeInput.focus(); return; }
-    claimBtn.disabled = true;
-    say(purseMsg, "");
-    try {
-      await updateDoc(voterRef(), { [key]: true, [`${key}Code`]: code, votesLeft: increment(BONUS) });
-      say(purseMsg, `+${BONUS} votes added. Thanks for the support!`, "info");
-    } catch (err) {
-      console.error(err);
-      say(purseMsg, err.code === "permission-denied"
-        ? `That code isn't right. Check the code ${WHERE[key]}.`
-        : "Couldn't add the bonus votes. Check your connection and try again.", "bad");
-      codeInput.select();
-    } finally {
-      claimBtn.disabled = false;
-    }
-  });
+  li.querySelector("[data-claim] button").addEventListener("click", () => claimBonus(key));
 }
+// Coming back from the Instagram / YouTube tab or app.
+document.addEventListener("visibilitychange", () => { if (!document.hidden) renderEarn(); });
 
 setInterval(() => { renderWallet(); maybeRefill(); }, 30000);
 
@@ -491,6 +501,7 @@ $("bb-get-more").addEventListener("click", () => {
   dlg.close();
   $("bb-wallet").scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "start" });
 });
+$("bb-share-open").addEventListener("click", () => { const p = current; dlg.close(); openShare(p); });
 $("bb-done-close").addEventListener("click", () => {
   dlg.close();
   document.getElementById("leaderboard").scrollIntoView({ behavior: "smooth" });
@@ -521,6 +532,7 @@ form.addEventListener("submit", async (e) => {
     await batch.commit();
     const left = (voter.votesLeft || 0);
     $("bb-done-text").textContent = `${plural(n)} for ${current.name} ${n === 1 ? "is" : "are"} in. ${left ? `You have ${plural(left)} left.` : moreVotesHint()}`;
+    $("bb-rally").textContent = rallyLine(current);
     form.hidden = true;
     $("bb-empty").hidden = true;
     $("bb-done").hidden = false;
@@ -537,6 +549,183 @@ form.addEventListener("submit", async (e) => {
     renderVoteDialog();
   }
 });
+
+// ---------- share card: a 1080×1920 image, the size of an Instagram story or WhatsApp status ----------
+const PAGE_URL = "https://www.ansariatif.tech/bigg-boss-20-voting";
+const shareDlg = $("bb-share");
+const shareImg = $("bb-share-img");
+const shareGo = $("bb-share-go");
+const shareMsg = $("bb-share-msg");
+let shareFile = null;
+let shareUrl = "";
+let shareText = "";
+
+function rallyLine(p) {
+  const r = rankOf(p.id);
+  if (r === 1) return `${p.name} is leading the fan poll. Share your card to keep it that way!`;
+  return `${p.name} is #${r} right now. Share your card and get more fans voting!`;
+}
+
+const loadImg = (src) => new Promise((ok, fail) => {
+  const img = new Image();
+  img.onload = () => ok(img);
+  img.onerror = fail;
+  img.src = src;
+});
+const FONT = '"Archivo", "Arial Black", system-ui, sans-serif';
+// Largest font size (stepping down from `size`) at which `text` fits in `maxW`.
+function fit(ctx, text, maxW, size, weight = 900) {
+  for (; size > 30; size -= 4) {
+    ctx.font = `${weight} ${size}px ${FONT}`;
+    if (ctx.measureText(text).width <= maxW) break;
+  }
+  return size;
+}
+
+async function drawCard(p) {
+  const W = 1080, H = 1920;
+  const ink = "#0b1030", blue = "#1f3fd8", cream = "#ffe9bd", lime = "#c8ff5e", orange = "#ff5b2e";
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const ctx = c.getContext("2d");
+  await Promise.all([document.fonts.load(`900 100px ${FONT}`), document.fonts.load(`700 40px ${FONT}`)]).catch(() => {});
+  const [photo, ig, yt] = await Promise.all([
+    p.photo ? loadImg(p.photo).catch(() => null) : null,
+    loadImg("/assets/bigg-boss/instagram.svg").catch(() => null),
+    loadImg("/assets/bigg-boss/youtube.svg").catch(() => null),
+  ]);
+  const total = totalVotes();
+  const rank = rankOf(p.id);
+  const n = votes[p.id] || 0;
+
+  // Background: brand blue with a dot grid.
+  ctx.fillStyle = blue;
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = "rgba(255,233,189,.10)";
+  for (let y = 30; y < H; y += 60) for (let x = 30; x < W; x += 60) { ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill(); }
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = cream;
+  ctx.font = `800 36px ${FONT}`;
+  ctx.fillText("BIGG BOSS 20  ·  FAN POLL", W / 2, 130);
+  ctx.fillStyle = lime;
+  ctx.font = `900 96px ${FONT}`;
+  ctx.fillText("I VOTED FOR", W / 2, 240);
+
+  // Photo, cropped like the cards on the page (faces near the top).
+  const px = 150, py = 290, pw = 780, ph = 900;
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 56); ctx.fillStyle = ink; ctx.fill(); ctx.clip();
+  if (photo) {
+    const [fx, fy] = (p.pos || "50% 18%").split(" ").map((v) => parseFloat(v) / 100);
+    const scale = Math.max(pw / photo.naturalWidth, ph / photo.naturalHeight);
+    const dw = photo.naturalWidth * scale, dh = photo.naturalHeight * scale;
+    ctx.drawImage(photo, px + (pw - dw) * fx, py + (ph - dh) * fy, dw, dh);
+  } else {
+    ctx.fillStyle = cream;
+    ctx.font = `900 260px ${FONT}`;
+    ctx.fillText(p.initials || p.name[0], W / 2, py + ph / 2 + 90);
+  }
+  ctx.restore();
+  ctx.lineWidth = 10; ctx.strokeStyle = ink;
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 56); ctx.stroke();
+
+  // Rank badge on the photo.
+  if (total) {
+    ctx.beginPath(); ctx.arc(px + pw - 30, py + 30, 92, 0, Math.PI * 2);
+    ctx.fillStyle = rank === 1 ? lime : orange; ctx.fill();
+    ctx.lineWidth = 8; ctx.stroke();
+    ctx.fillStyle = ink;
+    ctx.font = `900 ${rank > 9 ? 62 : 76}px ${FONT}`;
+    ctx.fillText(`#${rank}`, px + pw - 30, py + 57);
+  }
+
+  // Name and standing.
+  const name = p.name.toUpperCase();
+  ctx.fillStyle = cream;
+  ctx.font = `900 ${fit(ctx, name, 960, 128)}px ${FONT}`;
+  ctx.fillText(name, W / 2, 1330);
+  ctx.fillStyle = "rgba(255,233,189,.85)";
+  ctx.font = `700 40px ${FONT}`;
+  const standing = !total ? "Be the first to vote!"
+    : rank === 1 ? `Leading with ${((n / total) * 100).toFixed(1)}% of fan votes`
+    : `#${rank} with ${((n / total) * 100).toFixed(1)}% of fan votes`;
+  ctx.fillText(standing, W / 2, 1400);
+
+  // Call to action.
+  ctx.fillStyle = cream;
+  ctx.beginPath(); ctx.roundRect(90, 1460, 900, 220, 44); ctx.fill();
+  ctx.fillStyle = ink;
+  const cta = `VOTE FOR ${p.name.toUpperCase()} TOO`;
+  ctx.font = `900 ${fit(ctx, cta, 820, 58)}px ${FONT}`;
+  ctx.fillText(cta, W / 2, 1550);
+  ctx.fillStyle = blue;
+  ctx.font = `800 ${fit(ctx, "ansariatif.tech/bigg-boss-20-voting", 820, 42, 800)}px ${FONT}`;
+  ctx.fillText("ansariatif.tech/bigg-boss-20-voting", W / 2, 1625);
+
+  // Follow line with the real Instagram and YouTube icons.
+  ctx.font = `800 40px ${FONT}`;
+  const igW = ctx.measureText("@bmsutility").width, ytW = ctx.measureText("@techfileshq").width;
+  const gap = 18, space = 70, iconIg = 60, iconYt = 70;
+  let x = (W - (iconIg + gap + igW + space + iconYt + gap + ytW)) / 2;
+  const cy = 1775;
+  ctx.textAlign = "left";
+  ctx.fillStyle = cream;
+  if (ig) ctx.drawImage(ig, x, cy - iconIg / 2, iconIg, iconIg);
+  x += iconIg + gap;
+  ctx.fillText("@bmsutility", x, cy + 14);
+  x += igW + space;
+  if (yt) ctx.drawImage(yt, x, cy - iconYt * 20 / 28 / 2, iconYt, iconYt * 20 / 28);
+  x += iconYt + gap;
+  ctx.fillText("@techfileshq", x, cy + 14);
+
+  ctx.textAlign = "center";
+  ctx.fillStyle = "rgba(255,233,189,.55)";
+  ctx.font = `600 26px ${FONT}`;
+  ctx.fillText("Unofficial fan poll. Not linked to the show.", W / 2, 1870);
+
+  return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("toBlob failed"))), "image/png"));
+}
+
+async function openShare(p) {
+  shareFile = null;
+  if (shareUrl) URL.revokeObjectURL(shareUrl);
+  shareUrl = "";
+  shareImg.hidden = true;
+  $("bb-share-wait").hidden = false;
+  shareGo.hidden = true;
+  say(shareMsg, "");
+  shareText = `I voted for ${p.name} in the Bigg Boss 20 fan poll! ${rankOf(p.id) === 1 ? `${p.name} is leading.` : `${p.name} is #${rankOf(p.id)} right now.`} Vote here: ${PAGE_URL}`;
+  $("bb-share-wa").href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+  shareDlg.showModal();
+  try {
+    const blob = await drawCard(p);
+    shareFile = new File([blob], `bigg-boss-20-${p.id}.png`, { type: "image/png" });
+    shareUrl = URL.createObjectURL(blob);
+    shareImg.src = shareUrl;
+    shareImg.alt = `Fan card: I voted for ${p.name} in the Bigg Boss 20 fan poll`;
+    shareImg.hidden = false;
+    $("bb-share-dl").href = shareUrl;
+    $("bb-share-dl").download = shareFile.name;
+    shareGo.hidden = !navigator.canShare?.({ files: [shareFile] });
+    (shareGo.hidden ? $("bb-share-wa") : shareGo).focus();
+  } catch (err) {
+    console.error(err);
+    say(shareMsg, "Couldn't make the card. You can still share the link on WhatsApp.", "bad");
+  } finally {
+    $("bb-share-wait").hidden = true;
+  }
+}
+
+shareGo.addEventListener("click", async () => {
+  if (!shareFile) return;
+  try {
+    await navigator.share({ files: [shareFile], text: shareText });
+  } catch (err) {
+    if (err.name !== "AbortError") say(shareMsg, "Couldn't open sharing. Download the card instead.", "bad");
+  }
+});
+shareDlg.addEventListener("click", (e) => { if (e.target === shareDlg) shareDlg.close(); });
 
 // ---------- start: pick up a remembered email ----------
 joinBtn.disabled = false;
