@@ -128,6 +128,14 @@
 .bb-wallet-h { font-family: var(--display); font-stretch: 115%; font-weight: 900; text-transform: uppercase; font-size: clamp(24px, 3vw, 34px); line-height: 1; color: var(--blue); margin-bottom: 12px; }
 .bb-join-text p { font-size: 17px; line-height: 1.5; }
 .bb-join .chip:disabled { opacity: .55; cursor: progress; transform: none; }
+.bb-google { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 16px 24px; border: 2px solid rgba(11,16,48,.16); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; transition: border-color .2s, transform .35s var(--ease); }
+.bb-google:hover:not(:disabled) { border-color: var(--blue); transform: translateY(-2px); }
+.bb-google:disabled { opacity: .55; cursor: progress; }
+.bb-google svg { flex: none; }
+.bb-inapp { padding: 12px 14px; border-radius: 16px; background: rgba(255,91,46,.14); font-size: 14px; line-height: 1.45; }
+.bb-inapp[hidden] { display: none; }
+.bb-inapp a { display: inline-block; margin-top: 6px; color: var(--blue); font-weight: 800; }
+.bb-inapp a[hidden] { display: none; }
 .bb-purse { margin-top: 14px; padding-top: 16px; border-top: 1.5px dashed rgba(11,16,48,.18); }
 .bb-purse-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
 .bb-purse-kicker { opacity: .55; }

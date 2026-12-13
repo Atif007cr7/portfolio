@@ -7,7 +7,12 @@
 // Instagram and YouTube bonuses (10 each, claimed after tapping Follow / Subscribe). After voting,
 // a fan can share a story-sized fan card of their contestant. The rules in firebase/firestore.rules check every
 // write, so the limits hold even if someone skips this page and writes to Firestore directly.
+// Fans sign in with Google (Firebase Auth), so every email is a real, verified one: the rules only
+// let a signed-in fan touch the voter document of their own Google email.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut as googleSignOut,
+} from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
 import {
   getFirestore, collection, doc, onSnapshot, writeBatch, serverTimestamp, increment, getDoc, setDoc, updateDoc,
 } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
@@ -22,6 +27,9 @@ const app = initializeApp({
   appId: "1:424748834710:web:180ff003ac3256ef7dc7b7",
 });
 const db = getFirestore(app);
+const auth = getAuth(app);
+const google = new GoogleAuthProvider();
+google.setCustomParameters({ prompt: "select_account" });
 
 const COOLDOWN_MS = 6 * 60 * 60 * 1000; // free vote and spin, each once per 6 hours
 const BONUS = 10;                    // Instagram / YouTube, once each
@@ -168,14 +176,13 @@ function moreVotesHint() {
 function say(el, text, kind = "") { el.textContent = text; el.className = `bb-msg ${kind}`; }
 
 // Same pattern as the Firestore rules: lowercase, no spaces, at most 100 characters.
-const normaliseEmail = (raw) => String(raw).trim().toLowerCase();
 const validEmail = (e) => e.length <= 100 && /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/.test(e);
 
 // ---------- wallet: who is voting and how many votes they have ----------
 const joinForm = $("bb-join");
-const emailInput = $("bb-email");
 const optIn = $("bb-optin");
 const joinBtn = $("bb-join-btn");
+const joinLabel = joinBtn.querySelector("span");
 const joinMsg = $("bb-join-msg");
 const purse = $("bb-purse");
 const purseMsg = $("bb-purse-msg");
@@ -201,12 +208,12 @@ function showJoin() {
   renderEarn();
 }
 
-// No email yet: point the fan at the email box, right under the spin / follow / subscribe tiles.
-function askEmail(text) {
+// Not signed in yet: point the fan at the Google button, right under the spin / follow / subscribe tiles.
+function askSignIn(text) {
   showJoin();
   say(joinMsg, text, "info");
   joinForm.scrollIntoView({ behavior: reduceMotion() ? "auto" : "smooth", block: "center" });
-  emailInput.focus({ preventScroll: true });
+  joinBtn.focus({ preventScroll: true });
 }
 
 // The spin / follow / subscribe tiles show for everyone; claimed bonuses and the spin wait need an email.
@@ -259,7 +266,7 @@ async function maybeRefill() {
 function watch() {
   unwatch?.();
   unwatch = onSnapshot(voterRef(), (snap) => {
-    if (!snap.exists()) { signOut(); return; }
+    if (!snap.exists()) { googleSignOut(auth); return; }
     voter = snap.data({ serverTimestamps: "estimate" });
     joinForm.hidden = true;
     purse.hidden = false;
@@ -274,28 +281,56 @@ function watch() {
   });
 }
 
-function signOut() {
+function leave() {
   unwatch?.(); unwatch = null;
   email = null; voter = null;
-  store.del("bb20.email");
-  emailInput.value = "";
-  say(joinMsg, "");
   showJoin();
 }
 
+// Google blocks its sign-in page inside app browsers (Instagram, Facebook, ...), where many fans
+// arrive from a bio link: show how to open the page in a real browser instead.
+const ua = navigator.userAgent;
+if (/Instagram|FBAN|FBAV|FB_IAB|FBIOS|Snapchat|Line\/|; wv\)/i.test(ua)) {
+  $("bb-inapp").hidden = false;
+  if (/Android/i.test(ua)) {
+    $("bb-inapp-open").href = `intent://${location.host}${location.pathname}#Intent;scheme=https;package=com.android.chrome;end`;
+    $("bb-inapp-open").hidden = false;
+  }
+}
+
+const SIGN_IN_ERRORS = {
+  "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+  "auth/network-request-failed": "Couldn't reach Google. Check your connection and try again.",
+  "auth/operation-not-allowed": "Google sign-in isn't switched on yet. Please try again later.",
+  "auth/unauthorized-domain": "Google sign-in isn't switched on for this site yet. Please try again later.",
+};
 joinForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const value = normaliseEmail(emailInput.value);
-  if (!validEmail(value)) {
-    emailInput.closest(".bb-field").classList.add("bad");
-    say(joinMsg, "Enter a valid email address.", "bad");
-    emailInput.focus();
+  joinBtn.disabled = true;
+  joinLabel.textContent = "Opening Google…";
+  say(joinMsg, "");
+  try {
+    await signInWithPopup(auth, google); // onAuthStateChanged below takes it from here
+  } catch (err) {
+    if (err.code !== "auth/popup-closed-by-user" && err.code !== "auth/cancelled-popup-request") {
+      console.error(err);
+      say(joinMsg, SIGN_IN_ERRORS[err.code] || "Couldn't sign in with Google. Try again.", "bad");
+    }
+  } finally {
+    joinBtn.disabled = false;
+    joinLabel.textContent = "Continue with Google";
+  }
+});
+
+// Signed in (now or from an earlier visit): make sure the voter document exists, then follow it.
+onAuthStateChanged(auth, async (user) => {
+  if (!user) { leave(); return; }
+  const value = (user.email || "").toLowerCase();
+  if (!user.emailVerified || !validEmail(value)) {
+    say(joinMsg, "This Google account has no verified email. Try another account.", "bad");
+    googleSignOut(auth);
     return;
   }
-  emailInput.closest(".bb-field").classList.remove("bad");
-  joinBtn.disabled = true;
-  joinBtn.textContent = "One moment…";
-  say(joinMsg, "");
   try {
     const ref = doc(db, "bb20_voters", value);
     const snap = await getDoc(ref);
@@ -308,24 +343,20 @@ joinForm.addEventListener("submit", async (e) => {
       await updateDoc(ref, { optIn: true });
     }
     email = value;
-    store.set("bb20.email", email);
     watch();
   } catch (err) {
     console.error(err);
+    showJoin();
     say(joinMsg, "Couldn't start voting. Check your connection and try again.", "bad");
-  } finally {
-    joinBtn.disabled = false;
-    joinBtn.textContent = "Get my free vote";
   }
 });
-emailInput.addEventListener("input", () => { emailInput.closest(".bb-field").classList.remove("bad"); say(joinMsg, ""); });
-$("bb-signout").addEventListener("click", () => { signOut(); emailInput.focus(); });
+$("bb-signout").addEventListener("click", () => { googleSignOut(auth); });
 
 // Instagram / YouTube: open the profile, then a Claim button appears on the tile. Neither site lets a
 // web page check a follow, so the claim trusts the tap; the rules allow it once per email, +10 only.
 const NAMES = { instagram: "Instagram", youtube: "YouTube" };
 async function claimBonus(key) {
-  if (!voter) { pendingClaim = key; return askEmail("Enter your email to claim your 10 votes."); }
+  if (!voter) { pendingClaim = key; return askSignIn("Sign in with Google to claim your 10 votes."); }
   if (voter[key]) return;
   const btn = document.querySelector(`[data-bonus="${key}"] [data-claim] button`);
   btn.disabled = true;
@@ -441,7 +472,7 @@ spinGo.addEventListener("click", async () => {
 spinDlg.addEventListener("cancel", (e) => { if (spinning) e.preventDefault(); });
 spinDlg.addEventListener("click", (e) => { if (e.target === spinDlg && !spinning) spinDlg.close(); });
 // The spin is the slot for a rewarded ad later: show the ad first, then call openSpin().
-$("bb-spin-open").addEventListener("click", () => (voter ? openSpin() : askEmail("Enter your email to spin the wheel.")));
+$("bb-spin-open").addEventListener("click", () => (voter ? openSpin() : askSignIn("Sign in with Google to spin the wheel.")));
 
 // ---------- vote dialog: give some of your votes to one contestant ----------
 const dlg = $("bb-dialog");
@@ -472,7 +503,7 @@ function openVote(id) {
   if (!email || !voter) {
     // No email yet: send the fan to the form, then come back to this contestant.
     pendingVote = id;
-    askEmail(`Enter your email to vote for ${current.name}.`);
+    askSignIn(`Sign in with Google to vote for ${current.name}.`);
     return;
   }
   $("bb-dlg-title").textContent = current.name;
@@ -814,8 +845,7 @@ shareGo.addEventListener("click", async () => {
 });
 shareDlg.addEventListener("click", (e) => { if (e.target === shareDlg) shareDlg.close(); });
 
-// ---------- start: pick up a remembered email ----------
+// ---------- start: Firebase Auth remembers the Google sign-in and calls onAuthStateChanged ----------
+store.del("bb20.email"); // from the typed-email version
 joinBtn.disabled = false;
-const saved = store.get("bb20.email");
-if (saved && validEmail(saved)) { email = saved; emailInput.value = saved; joinForm.hidden = true; watch(); }
-else showJoin();
+showJoin();

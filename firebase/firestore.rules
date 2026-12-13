@@ -11,8 +11,10 @@ service cloud.firestore {
     // ---------------------------------------------------------------------
     // Bigg Boss 20 fan poll (www.ansariatif.tech/bigg-boss-20-voting)
     //
-    // Each fan has a vote balance (votesLeft) in bb20_voters/{email}, where the
-    // document id is the lowercased email. Joining gives 1 vote; after that the
+    // Fans sign in with Google (Firebase Authentication). Each fan has a vote
+    // balance (votesLeft) in bb20_voters/{email}, where the document id is the
+    // lowercased, Google-verified email of the signed-in fan: nobody can read or
+    // write anyone else's balance, or vote with a made-up email. Joining gives 1 vote; after that the
     // balance grows by:
     //   1 free vote every 6 hours                      freeAt
     //   one spin every 6 hours: 0, 1, 2 or 10 votes    spinAt, spinWin
@@ -33,7 +35,7 @@ service cloud.firestore {
     // than they have.
     //
     // bb20_voters doubles as the email lead list (optIn = agreed to get emails).
-    // A voter document can be read only by its exact email, never listed, and
+    // A voter document can be read only by its own signed-in fan, never listed, and
     // the vote log can't be read at all: view both in the Firebase console.
     // Documents from the earlier mobile-number version stay unreadable.
     // ---------------------------------------------------------------------
@@ -44,6 +46,12 @@ service cloud.firestore {
     function bbEmail(e) {
       return e is string && e.size() <= 100
         && e.matches('^[a-z0-9._%+-]+@[a-z0-9-]+([.][a-z0-9-]+)*[.][a-z]{2,}$');
+    }
+    // The signed-in fan owns this email: Google verified it, and it matches.
+    function bbMe(email) {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == email;
     }
     function bbPath(coll, id) { return /databases/$(database)/documents/$(coll)/$(id); }
 
@@ -72,6 +80,7 @@ service cloud.firestore {
       allow create: if request.resource.data.keys().hasOnly(['email', 'contestantId', 'count', 'at'])
         && request.resource.data.at == request.time
         && bbEmail(request.resource.data.email)
+        && bbMe(request.resource.data.email)
         && request.resource.data.contestantId in bbIds()
         && request.resource.data.count is int
         && request.resource.data.count >= 1
@@ -79,10 +88,10 @@ service cloud.firestore {
     }
 
     match /bb20_voters/{email} {
-      allow get: if bbEmail(email);
+      allow get: if bbEmail(email) && bbMe(email);
       allow list, delete: if false;
-      allow create: if bbEmail(email) && bbJoin(email);
-      allow update: if bbEmail(email)
+      allow create: if bbEmail(email) && bbMe(email) && bbJoin(email);
+      allow update: if bbEmail(email) && bbMe(email)
         && (bbRefill() || bbSpin() || bbBonus('instagram') || bbBonus('youtube') || bbOptIn() || bbGive(email));
     }
     function bbJoin(email) {
