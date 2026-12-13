@@ -164,8 +164,8 @@
 .bb-share-dlg { text-align: center; max-height: calc(100dvh - 24px); overflow-y: auto; }
 .bb-share-dlg .bb-dlg-title { margin: 0 40px 6px; }
 .bb-share-sub { font-size: 15px; opacity: .7; margin-bottom: 14px; }
-.bb-share-preview { display: grid; place-items: center; height: min(52dvh, 440px); margin-bottom: 10px; }
-.bb-share-preview img { height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 18px; box-shadow: 0 14px 30px -12px rgba(11,16,48,.5); }
+.bb-share-preview { display: flex; justify-content: center; align-items: center; min-height: min(50dvh, 420px); margin-bottom: 10px; }
+.bb-share-preview img { display: block; height: min(50dvh, 420px); width: auto; max-width: 100%; aspect-ratio: 9 / 16; object-fit: contain; border-radius: 18px; box-shadow: 0 14px 30px -12px rgba(11,16,48,.5); }
 .bb-share-preview img[hidden], .bb-share-wait[hidden] { display: none; }
 .bb-share-wait { font-weight: 800; opacity: .6; }
 .bb-share-actions { display: grid; gap: 10px; }

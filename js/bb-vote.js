@@ -572,14 +572,36 @@ const loadImg = (src) => new Promise((ok, fail) => {
   img.onerror = fail;
   img.src = src;
 });
-const FONT = '"Archivo", "Arial Black", system-ui, sans-serif';
+// Card fonts: Archivo is a variable font, and a canvas can't set its width axis reliably, so register two
+// faces pinned to a width range: CardWide (headlines, expanded like the page) and CardText (normal width).
+let cardFonts = null;
+function loadCardFonts() {
+  cardFonts ||= Promise.all([
+    ["CardWide", "112% 125%"],
+    ["CardText", "100%"],
+  ].map(([family, stretch]) => new FontFace(family, "url(/assets/fonts/archivo-latin.woff2) format('woff2')", { weight: "100 900", stretch })
+    .load().then((f) => document.fonts.add(f)))).catch(() => {});
+  return cardFonts;
+}
+const WIDE = 'CardWide, "Arial Black", sans-serif';
+const TEXT = 'CardText, Arial, sans-serif';
+const font = (ctx, weight, size, family = TEXT) => { ctx.font = `${weight} ${size}px ${family}`; };
 // Largest font size (stepping down from `size`) at which `text` fits in `maxW`.
-function fit(ctx, text, maxW, size, weight = 900) {
-  for (; size > 30; size -= 4) {
-    ctx.font = `${weight} ${size}px ${FONT}`;
+function fit(ctx, text, maxW, size, weight = 900, family = WIDE) {
+  for (; size > 30; size -= 2) {
+    font(ctx, weight, size, family);
     if (ctx.measureText(text).width <= maxW) break;
   }
   return size;
+}
+// Draw an image to fill a box, cropped like CSS object-fit: cover with an object-position of fx/fy (0–1).
+function cover(ctx, img, x, y, w, h, fx = 0.5, fy = 0.18) {
+  const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+  const dw = img.naturalWidth * scale, dh = img.naturalHeight * scale;
+  ctx.drawImage(img, x + (w - dw) * fx, y + (h - dh) * fy, dw, dh);
+}
+function pill(ctx, cx, cy, w, h, fill) {
+  ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fillStyle = fill; ctx.fill();
 }
 
 async function drawCard(p) {
@@ -588,101 +610,166 @@ async function drawCard(p) {
   const c = document.createElement("canvas");
   c.width = W; c.height = H;
   const ctx = c.getContext("2d");
-  await Promise.all([document.fonts.load(`900 100px ${FONT}`), document.fonts.load(`700 40px ${FONT}`)]).catch(() => {});
-  const [photo, ig, yt] = await Promise.all([
+  const [, photo, ig, yt] = await Promise.all([
+    loadCardFonts(),
     p.photo ? loadImg(p.photo).catch(() => null) : null,
     loadImg("/assets/bigg-boss/instagram.svg").catch(() => null),
     loadImg("/assets/bigg-boss/youtube.svg").catch(() => null),
   ]);
+  const [fx, fy] = (p.pos || "50% 18%").split(" ").map((v) => parseFloat(v) / 100);
   const total = totalVotes();
   const rank = rankOf(p.id);
-  const n = votes[p.id] || 0;
+  const share = total ? (votes[p.id] || 0) / total : 0;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
 
-  // Background: brand blue with a dot grid.
+  // 1. Backdrop: the photo, blurred (shrink then stretch works in every browser), under a deep blue-ink wash.
   ctx.fillStyle = blue;
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = "rgba(255,233,189,.10)";
-  for (let y = 30; y < H; y += 60) for (let x = 30; x < W; x += 60) { ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill(); }
-
-  ctx.textAlign = "center";
-  ctx.fillStyle = cream;
-  ctx.font = `800 36px ${FONT}`;
-  ctx.fillText("BIGG BOSS 20  ·  FAN POLL", W / 2, 130);
-  ctx.fillStyle = lime;
-  ctx.font = `900 96px ${FONT}`;
-  ctx.fillText("I VOTED FOR", W / 2, 240);
-
-  // Photo, cropped like the cards on the page (faces near the top).
-  const px = 150, py = 290, pw = 780, ph = 900;
-  ctx.save();
-  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 56); ctx.fillStyle = ink; ctx.fill(); ctx.clip();
   if (photo) {
-    const [fx, fy] = (p.pos || "50% 18%").split(" ").map((v) => parseFloat(v) / 100);
-    const scale = Math.max(pw / photo.naturalWidth, ph / photo.naturalHeight);
-    const dw = photo.naturalWidth * scale, dh = photo.naturalHeight * scale;
-    ctx.drawImage(photo, px + (pw - dw) * fx, py + (ph - dh) * fy, dw, dh);
-  } else {
-    ctx.fillStyle = cream;
-    ctx.font = `900 260px ${FONT}`;
-    ctx.fillText(p.initials || p.name[0], W / 2, py + ph / 2 + 90);
+    const tiny = document.createElement("canvas");
+    tiny.width = 27; tiny.height = 48;
+    cover(tiny.getContext("2d"), photo, 0, 0, 27, 48, fx, fy);
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(tiny, 0, 0, W, H);
   }
+  let g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "rgba(31,63,216,.55)");
+  g.addColorStop(0.45, "rgba(11,16,48,.70)");
+  g.addColorStop(1, "rgba(11,16,48,.97)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // 2. Header pill.
+  font(ctx, 800, 30);
+  const head = "BIGG BOSS 20   ·   FAN POLL";
+  const headW = ctx.measureText(head).width + 70;
+  ctx.beginPath(); ctx.roundRect(W / 2 - headW / 2, 120, headW, 64, 32);
+  ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,233,189,.6)"; ctx.stroke();
+  ctx.fillStyle = cream;
+  ctx.fillText(head, W / 2, 163);
+
+  // 3. Framed photo with a soft shadow.
+  const fxp = 160, fyp = 240, fw = 760, fh = 900, r = 52;
+  ctx.save();
+  ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 70; ctx.shadowOffsetY = 30;
+  ctx.beginPath(); ctx.roundRect(fxp - 12, fyp - 12, fw + 24, fh + 24, r + 12); ctx.fillStyle = cream; ctx.fill();
   ctx.restore();
-  ctx.lineWidth = 10; ctx.strokeStyle = ink;
-  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 56); ctx.stroke();
+  ctx.save();
+  ctx.beginPath(); ctx.roundRect(fxp, fyp, fw, fh, r); ctx.clip();
+  if (photo) cover(ctx, photo, fxp, fyp, fw, fh, fx, fy);
+  else {
+    ctx.fillStyle = blue; ctx.fillRect(fxp, fyp, fw, fh);
+    ctx.fillStyle = cream; font(ctx, 900, 280, WIDE);
+    ctx.fillText(p.initials || p.name[0], W / 2, fyp + fh / 2 + 100);
+  }
+  g = ctx.createLinearGradient(0, fyp + fh * 0.6, 0, fyp + fh);
+  g.addColorStop(0, "rgba(11,16,48,0)");
+  g.addColorStop(1, "rgba(11,16,48,.55)");
+  ctx.fillStyle = g;
+  ctx.fillRect(fxp, fyp, fw, fh);
+  ctx.restore();
 
-  // Rank badge on the photo.
+  // 4. Rank sticker, tilted, over the photo's top-right corner.
   if (total) {
-    ctx.beginPath(); ctx.arc(px + pw - 30, py + 30, 92, 0, Math.PI * 2);
-    ctx.fillStyle = rank === 1 ? lime : orange; ctx.fill();
-    ctx.lineWidth = 8; ctx.stroke();
+    ctx.save();
+    ctx.translate(fxp + fw - 20, fyp + 40);
+    ctx.rotate(-0.16);
+    ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 24; ctx.shadowOffsetY = 10;
+    ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); ctx.fillStyle = rank === 1 ? lime : orange; ctx.fill();
+    ctx.shadowColor = "transparent";
+    ctx.lineWidth = 8; ctx.strokeStyle = ink; ctx.stroke();
     ctx.fillStyle = ink;
-    ctx.font = `900 ${rank > 9 ? 62 : 76}px ${FONT}`;
-    ctx.fillText(`#${rank}`, px + pw - 30, py + 57);
+    font(ctx, 800, 28);
+    ctx.fillText(rank === 1 ? "LEADING" : "RANK", 0, -38);
+    font(ctx, 900, rank > 9 ? 78 : 96, WIDE);
+    ctx.fillText(`#${rank}`, 0, 52);
+    ctx.restore();
   }
 
-  // Name and standing.
-  const name = p.name.toUpperCase();
-  ctx.fillStyle = cream;
-  ctx.font = `900 ${fit(ctx, name, 960, 128)}px ${FONT}`;
-  ctx.fillText(name, W / 2, 1330);
-  ctx.fillStyle = "rgba(255,233,189,.85)";
-  ctx.font = `700 40px ${FONT}`;
-  const standing = !total ? "Be the first to vote!"
-    : rank === 1 ? `Leading with ${((n / total) * 100).toFixed(1)}% of fan votes`
-    : `#${rank} with ${((n / total) * 100).toFixed(1)}% of fan votes`;
-  ctx.fillText(standing, W / 2, 1400);
-
-  // Call to action.
-  ctx.fillStyle = cream;
-  ctx.beginPath(); ctx.roundRect(90, 1460, 900, 220, 44); ctx.fill();
+  // 5. "I voted for" tag, tilted, across the photo's bottom edge.
+  ctx.save();
+  ctx.translate(W / 2, fyp + fh + 4);
+  ctx.rotate(-0.04);
+  font(ctx, 900, 46, WIDE);
+  const tag = "I VOTED FOR";
+  const tagW = ctx.measureText(tag).width + 80;
+  ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 20; ctx.shadowOffsetY = 8;
+  pill(ctx, 0, 0, tagW, 90, lime);
+  ctx.shadowColor = "transparent";
+  ctx.lineWidth = 6; ctx.strokeStyle = ink;
+  ctx.beginPath(); ctx.roundRect(-tagW / 2, -45, tagW, 90, 45); ctx.stroke();
   ctx.fillStyle = ink;
-  const cta = `VOTE FOR ${p.name.toUpperCase()} TOO`;
-  ctx.font = `900 ${fit(ctx, cta, 820, 58)}px ${FONT}`;
-  ctx.fillText(cta, W / 2, 1550);
-  ctx.fillStyle = blue;
-  ctx.font = `800 ${fit(ctx, "ansariatif.tech/bigg-boss-20-voting", 820, 42, 800)}px ${FONT}`;
-  ctx.fillText("ansariatif.tech/bigg-boss-20-voting", W / 2, 1625);
+  ctx.fillText(tag, 0, 17);
+  ctx.restore();
 
-  // Follow line with the real Instagram and YouTube icons.
-  ctx.font = `800 40px ${FONT}`;
-  const igW = ctx.measureText("@bmsutility").width, ytW = ctx.measureText("@techfileshq").width;
-  const gap = 18, space = 70, iconIg = 60, iconYt = 70;
-  let x = (W - (iconIg + gap + igW + space + iconYt + gap + ytW)) / 2;
-  const cy = 1775;
-  ctx.textAlign = "left";
+  // 6. Name: one line, or two when a long name would get too small.
+  const name = p.name.toUpperCase();
+  let lines = [name];
+  let size = fit(ctx, name, 940, 150);
+  const words = name.split(" ");
+  if (size < 112 && words.length > 1) {
+    let best = null;
+    for (let i = 1; i < words.length; i++) {
+      const pair = [words.slice(0, i).join(" "), words.slice(i).join(" ")];
+      font(ctx, 900, 100, WIDE);
+      const widest = Math.max(...pair.map((t) => ctx.measureText(t).width));
+      if (!best || widest < best.widest) best = { pair, widest };
+    }
+    lines = best.pair;
+    size = Math.min(118, ...lines.map((t) => fit(ctx, t, 940, 118)));
+  }
+  font(ctx, 900, size, WIDE);
   ctx.fillStyle = cream;
-  if (ig) ctx.drawImage(ig, x, cy - iconIg / 2, iconIg, iconIg);
-  x += iconIg + gap;
-  ctx.fillText("@bmsutility", x, cy + 14);
-  x += igW + space;
-  if (yt) ctx.drawImage(yt, x, cy - iconYt * 20 / 28 / 2, iconYt, iconYt * 20 / 28);
-  x += iconYt + gap;
-  ctx.fillText("@techfileshq", x, cy + 14);
+  let y = lines.length === 1 ? 1305 : 1268;
+  lines.forEach((t, i) => { if (i) y += size * 0.98; ctx.fillText(t, W / 2, y); });
 
+  // 7. Standing: label row and a share-of-votes bar.
+  const barX = 140, barW = 800;
+  y += 72;
+  font(ctx, 800, 34);
+  ctx.fillStyle = "rgba(255,233,189,.9)";
+  if (total) {
+    ctx.textAlign = "left";
+    ctx.fillText(rank === 1 ? "Leading the poll" : `#${rank} of ${people.length} on the leaderboard`, barX, y);
+    ctx.textAlign = "right";
+    ctx.fillStyle = lime;
+    ctx.fillText(`${(share * 100).toFixed(1)}%`, barX + barW, y);
+    ctx.textAlign = "center";
+    ctx.beginPath(); ctx.roundRect(barX, y + 22, barW, 22, 11); ctx.fillStyle = "rgba(255,233,189,.18)"; ctx.fill();
+    ctx.beginPath(); ctx.roundRect(barX, y + 22, Math.max(22, barW * share), 22, 11); ctx.fillStyle = lime; ctx.fill();
+  } else {
+    ctx.fillText("Be the first fan to vote!", W / 2, y);
+  }
+
+  // 8. Call to action.
+  const ctaY = 1540;
+  ctx.beginPath(); ctx.roundRect(110, ctaY, 860, 170, 40); ctx.fillStyle = orange; ctx.fill();
+  ctx.fillStyle = ink;
+  const cta = `VOTE FOR ${name} TOO`;
+  font(ctx, 900, fit(ctx, cta, 780, 54), WIDE);
+  ctx.fillText(cta, W / 2, ctaY + 76);
+  font(ctx, 800, fit(ctx, "ansariatif.tech/bigg-boss-20-voting", 780, 36, 800, TEXT), TEXT);
+  ctx.fillText("ansariatif.tech/bigg-boss-20-voting", W / 2, ctaY + 130);
+
+  // 9. Socials: cream pills with the real Instagram and YouTube icons.
+  const socials = [[ig, "@bmsutility", 54, 54], [yt, "@techfileshq", 60, 43]];
+  font(ctx, 800, 34);
+  const pad = 26, gap = 14, between = 24;
+  const widths = socials.map(([, t, iw]) => pad + iw + gap + ctx.measureText(t).width + pad);
+  let x = (W - widths[0] - between - widths[1]) / 2;
+  const sy = 1790;
+  socials.forEach(([icon, t, iw, ih], i) => {
+    ctx.beginPath(); ctx.roundRect(x, sy - 44, widths[i], 88, 44); ctx.fillStyle = cream; ctx.fill();
+    if (icon) ctx.drawImage(icon, x + pad, sy - ih / 2, iw, ih);
+    ctx.textAlign = "left"; ctx.fillStyle = ink;
+    ctx.fillText(t, x + pad + iw + gap, sy + 12);
+    x += widths[i] + between;
+  });
   ctx.textAlign = "center";
-  ctx.fillStyle = "rgba(255,233,189,.55)";
-  ctx.font = `600 26px ${FONT}`;
-  ctx.fillText("Unofficial fan poll. Not linked to the show.", W / 2, 1870);
+  ctx.fillStyle = "rgba(255,233,189,.5)";
+  font(ctx, 600, 24);
+  ctx.fillText("Unofficial fan poll. Not linked to the show.", W / 2, 1878);
 
   return new Promise((ok, fail) => c.toBlob((b) => (b ? ok(b) : fail(new Error("toBlob failed"))), "image/png"));
 }
