@@ -155,6 +155,143 @@ service cloud.firestore {
         && getAfter(bbPath('bb20_contestants', d.lastContestant)).data.lastVoteId == d.lastVoteId;
     }
 
+    // ---------------------------------------------------------------------
+    // Timed MCQ quiz (www.ansariatif.tech/quiz) and its scores page (/quiz-admin)
+    //
+    //   quiz_tests/{quizId}             title, durationSec, questionCount, open
+    //                                   anyone may read; admins write (from /quiz-admin)
+    //   quiz_keys/{quizId}              answers { q1: 'B', ... q30: 'A' }
+    //                                   admins; a participant may read it only once their
+    //                                   own attempt is submitted, to see their score
+    //   quiz_attempts/{quizId}_{uid}    name, designation, startedAt, durationSec, answers,
+    //                                   status, submittedAt, submitReason, score, total
+    //                                   the participant who owns it, and admins
+    //   quiz_admins/{email}             who may use /quiz-admin: add a document whose id is
+    //                                   the lowercased Google email, in the Firebase console
+    //
+    // Participants sign in anonymously, so each browser has one uid and one attempt. An
+    // attempt starts in_progress with the server's time; answers can change only until
+    // startedAt + durationSec (+30 s grace), and never after it is submitted. The score a
+    // participant saves must match the answer key.
+    // ---------------------------------------------------------------------
+    function qzAdmin() {
+      return request.auth != null
+        && request.auth.token.get('email_verified', false) == true
+        && exists(bbPath('quiz_admins', request.auth.token.email.lower()));
+    }
+    // attemptId is "<quizId>_<uid of the signed-in participant>".
+    function qzMine(attemptId) {
+      return request.auth != null
+        && attemptId.matches('^[a-z0-9-]{1,40}_' + request.auth.uid + '$');
+    }
+    function qzQs() {
+      return ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10',
+              'q11', 'q12', 'q13', 'q14', 'q15', 'q16', 'q17', 'q18', 'q19', 'q20',
+              'q21', 'q22', 'q23', 'q24', 'q25', 'q26', 'q27', 'q28', 'q29', 'q30'];
+    }
+    function qzAnswers(a) {
+      return a is map && a.keys().hasOnly(qzQs()) && a.values().hasOnly(['A', 'B', 'C', 'D']);
+    }
+
+    match /quiz_admins/{email} {
+      allow read, write: if false;
+    }
+
+    match /quiz_tests/{quizId} {
+      allow read: if true;
+      allow delete: if qzAdmin();
+      allow create, update: if qzAdmin() && qzTest(request.resource.data);
+    }
+    function qzTest(d) {
+      let fields = ['title', 'durationSec', 'questionCount', 'open', 'updatedAt'];
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.title is string && d.title.size() >= 1 && d.title.size() <= 120
+        && d.durationSec is int && d.durationSec >= 60 && d.durationSec <= 10800
+        && d.questionCount == 30
+        && d.open is bool
+        && d.updatedAt == request.time;
+    }
+
+    match /quiz_keys/{quizId} {
+      allow get: if qzAdmin() || qzDone(quizId);
+      allow list: if false;
+      allow delete: if qzAdmin();
+      allow create, update: if qzAdmin()
+        && request.resource.data.keys().hasOnly(['answers', 'updatedAt'])
+        && qzAnswers(request.resource.data.answers)
+        && request.resource.data.answers.size() == 30
+        && request.resource.data.updatedAt == request.time;
+    }
+    function qzDone(quizId) {
+      let p = bbPath('quiz_attempts', quizId + '_' + request.auth.uid);
+      return request.auth != null && exists(p) && get(p).data.status == 'submitted';
+    }
+
+    match /quiz_attempts/{attemptId} {
+      allow get: if qzMine(attemptId) || qzAdmin();
+      allow list, delete: if qzAdmin();
+      allow create: if qzMine(attemptId) && qzStart(attemptId, request.resource.data);
+      allow update: if qzMine(attemptId) && (qzSave() || qzSubmit() || qzScore());
+    }
+    function qzStart(attemptId, d) {
+      let fields = ['quizId', 'uid', 'name', 'designation', 'status', 'startedAt', 'durationSec', 'answers'];
+      let test = get(bbPath('quiz_tests', d.quizId)).data;
+      return d.keys().hasOnly(fields) && d.keys().hasAll(fields)
+        && d.quizId is string
+        && attemptId == d.quizId + '_' + request.auth.uid
+        && d.uid == request.auth.uid
+        && d.name is string && d.name.size() >= 2 && d.name.size() <= 80
+        && d.designation is string && d.designation.size() >= 2 && d.designation.size() <= 80
+        && d.status == 'in_progress'
+        && d.startedAt == request.time
+        && test.open == true
+        && d.durationSec == test.durationSec
+        && d.answers is map && d.answers.size() == 0;
+    }
+    function qzInTime() {
+      return request.time < resource.data.startedAt + duration.value(resource.data.durationSec + 30, 's');
+    }
+    function qzChanged() { return request.resource.data.diff(resource.data).affectedKeys(); }
+    // Saving answers while the quiz runs.
+    function qzSave() {
+      return qzChanged().hasOnly(['answers', 'savedAt'])
+        && resource.data.status == 'in_progress'
+        && qzInTime()
+        && qzAnswers(request.resource.data.answers)
+        && request.resource.data.savedAt == request.time;
+    }
+    // Submitting: by the button, when time runs out, or on leaving the page. After the time
+    // limit the answers stay as last saved.
+    function qzSubmit() {
+      let d = request.resource.data;
+      return qzChanged().hasOnly(['answers', 'status', 'submittedAt', 'submitReason'])
+        && resource.data.status == 'in_progress'
+        && d.status == 'submitted'
+        && d.submittedAt == request.time
+        && d.submitReason in ['manual', 'time_up', 'left_window', 'left_page']
+        && qzAnswers(d.answers)
+        && (qzInTime() || d.answers == resource.data.answers);
+    }
+    // Saving the score once, after submitting. It must match the answer key.
+    function qzScore() {
+      let d = request.resource.data;
+      return qzChanged().hasOnly(['score', 'total'])
+        && resource.data.status == 'submitted'
+        && !('score' in resource.data)
+        && d.total == 30
+        && d.score == qzCount(resource.data.answers,
+                              get(bbPath('quiz_keys', resource.data.quizId)).data.answers);
+    }
+    function qzHit(a, k, q) { return a.get(q, '') == k.get(q, '-') ? 1 : 0; }
+    function qzCount(a, k) {
+      return qzHit(a, k, 'q1') + qzHit(a, k, 'q2') + qzHit(a, k, 'q3') + qzHit(a, k, 'q4') + qzHit(a, k, 'q5')
+        + qzHit(a, k, 'q6') + qzHit(a, k, 'q7') + qzHit(a, k, 'q8') + qzHit(a, k, 'q9') + qzHit(a, k, 'q10')
+        + qzHit(a, k, 'q11') + qzHit(a, k, 'q12') + qzHit(a, k, 'q13') + qzHit(a, k, 'q14') + qzHit(a, k, 'q15')
+        + qzHit(a, k, 'q16') + qzHit(a, k, 'q17') + qzHit(a, k, 'q18') + qzHit(a, k, 'q19') + qzHit(a, k, 'q20')
+        + qzHit(a, k, 'q21') + qzHit(a, k, 'q22') + qzHit(a, k, 'q23') + qzHit(a, k, 'q24') + qzHit(a, k, 'q25')
+        + qzHit(a, k, 'q26') + qzHit(a, k, 'q27') + qzHit(a, k, 'q28') + qzHit(a, k, 'q29') + qzHit(a, k, 'q30');
+    }
+
     // Everything else stays locked.
     match /{document=**} {
       allow read, write: if false;

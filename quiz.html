@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic AI for developers — MCQ quiz</title>
+  <meta name="description" content="A timed 30-question quiz on building software with AI agents.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f3fd8">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/quiz.css?v=20261214a">
+</head>
+<body class="qz-page">
+  <header class="qz-head">
+    <span class="brand"><span class="brand-word">ATIF<i>.</i></span></span>
+  </header>
+
+  <main id="main" class="qz-main">
+    <section class="qz-card qz-center" id="qz-loading">
+      <p class="qz-spin" aria-hidden="true"></p>
+      <p>Loading the quiz…</p>
+    </section>
+
+    <section class="qz-card" id="qz-closed" hidden>
+      <p class="small-caps qz-kicker">MCQ quiz</p>
+      <h1 class="qz-title">This quiz isn’t open</h1>
+      <p class="qz-lead">Ask the organiser to open it, then reload this page.</p>
+    </section>
+
+    <section class="qz-card" id="qz-intro" hidden>
+      <p class="small-caps qz-kicker">MCQ quiz</p>
+      <h1 class="qz-title" id="qz-title">Agentic AI for developers</h1>
+      <ul class="qz-facts">
+        <li><b id="qz-count">30</b><span>questions</span></li>
+        <li><b id="qz-mins">30</b><span>minutes</span></li>
+        <li><b>1</b><span>attempt</span></li>
+      </ul>
+      <div class="qz-rules">
+        <h2 class="small-caps">Before you start</h2>
+        <ul>
+          <li>The timer starts when you press <b>Start the quiz</b>. It can’t be paused.</li>
+          <li><b>Don’t leave this page.</b> Switching tabs, apps or windows, minimising the browser or reloading the page submits your quiz straight away.</li>
+          <li>Your answers save as you go. When time runs out, the quiz submits on its own.</li>
+          <li>Each question has one correct answer. You can change an answer until you submit.</li>
+        </ul>
+      </div>
+      <form class="qz-form" id="qz-form" novalidate>
+        <label class="qz-field">
+          <span>Your name</span>
+          <input id="qz-name" name="name" type="text" required minlength="2" maxlength="80" autocomplete="name">
+        </label>
+        <label class="qz-field">
+          <span>Designation</span>
+          <input id="qz-role" name="designation" type="text" required minlength="2" maxlength="80" autocomplete="organization-title" placeholder="e.g. Backend developer">
+        </label>
+        <p class="qz-msg" id="qz-form-msg" role="alert"></p>
+        <button class="chip chip-hot chip-big" type="submit" id="qz-start">Start the quiz</button>
+      </form>
+    </section>
+
+    <section class="qz-run" id="qz-quiz" hidden>
+      <div class="qz-bar">
+        <div class="qz-timer" id="qz-timer" role="timer" aria-label="Time left">--:--</div>
+        <div class="qz-progress">
+          <span><b id="qz-answered">0</b> of <span id="qz-total">30</span> answered</span>
+          <span class="qz-track" aria-hidden="true"><i id="qz-track"></i></span>
+        </div>
+        <span class="qz-save" id="qz-save" aria-live="polite"></span>
+      </div>
+
+      <form class="qz-card qz-q" id="qz-q" onsubmit="return false">
+        <p class="small-caps qz-meta" id="qz-meta">Question 1 of 30</p>
+        <fieldset>
+          <legend class="qz-q-text" id="qz-q-text"></legend>
+          <div class="qz-opts" id="qz-opts"></div>
+        </fieldset>
+        <div class="qz-steps">
+          <button class="chip" type="button" id="qz-prev">← Previous</button>
+          <button class="chip chip-vote" type="button" id="qz-next">Next →</button>
+          <button class="chip chip-hot" type="button" id="qz-finish" hidden>Submit quiz</button>
+        </div>
+      </form>
+
+      <nav class="qz-dots" id="qz-dots" aria-label="Jump to a question"></nav>
+    </section>
+
+    <section class="qz-card qz-center" id="qz-submitting" hidden>
+      <p class="qz-spin" aria-hidden="true"></p>
+      <p id="qz-submitting-msg">Submitting your answers…</p>
+    </section>
+
+    <section class="qz-card" id="qz-result" hidden>
+      <p class="small-caps qz-kicker">Your result</p>
+      <h1 class="qz-title">Thanks, <span id="qz-r-name"></span></h1>
+      <p class="qz-note" id="qz-r-reason" hidden></p>
+      <div id="qz-r-scored">
+        <div class="qz-score"><b id="qz-r-score">0</b><span>/ <span id="qz-r-total">30</span></span></div>
+        <p class="qz-band" id="qz-r-band"></p>
+        <ul class="qz-sections" id="qz-r-sections"></ul>
+      </div>
+      <p class="qz-lead" id="qz-r-pending" hidden>Your answers are submitted. The organiser will share your score.</p>
+      <dl class="qz-stats">
+        <div><dt>Answered</dt><dd id="qz-r-answered">0</dd></div>
+        <div><dt>Time taken</dt><dd id="qz-r-time">–</dd></div>
+      </dl>
+    </section>
+
+    <section class="qz-card" id="qz-error" hidden>
+      <p class="small-caps qz-kicker">Something went wrong</p>
+      <h1 class="qz-title">We couldn’t reach the quiz</h1>
+      <p class="qz-lead" id="qz-error-msg"></p>
+      <button class="chip chip-hot chip-big" type="button" id="qz-retry">Try again</button>
+    </section>
+    <noscript><p class="qz-card">This quiz needs JavaScript. Turn it on and reload the page.</p></noscript>
+  </main>
+
+  <dialog class="qz-dialog" id="qz-confirm" aria-labelledby="qz-confirm-title">
+    <h2 class="qz-dlg-title" id="qz-confirm-title">Submit your quiz?</h2>
+    <p id="qz-confirm-msg">You can’t change your answers after this.</p>
+    <div class="qz-dlg-actions">
+      <button class="chip" type="button" id="qz-confirm-no">Keep answering</button>
+      <button class="chip chip-hot" type="button" id="qz-confirm-yes">Submit</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/quiz.js?v=20261214a"></script>
+</body>
+</html>

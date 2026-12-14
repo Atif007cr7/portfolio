@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz scores — admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f3fd8">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/quiz.css?v=20261214a">
+</head>
+<body class="qz-page">
+  <header class="qz-head">
+    <a href="/" class="brand"><span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span></a>
+    <div class="qz-who" id="qa-who" hidden><span id="qa-email"></span><button class="chip" type="button" id="qa-signout">Sign out</button></div>
+  </header>
+
+  <main id="main" class="qz-main wide">
+    <section class="qz-card qz-center" id="qa-loading">
+      <p class="qz-spin" aria-hidden="true"></p>
+      <p>Loading…</p>
+    </section>
+
+    <section class="qz-card" id="qa-signin" hidden>
+      <p class="small-caps qz-kicker">Quiz admin</p>
+      <h1 class="qz-title">Quiz scores</h1>
+      <p class="qz-lead">Sign in with the Google account that is listed as a quiz admin.</p>
+      <p class="qz-msg" id="qa-signin-msg" role="alert"></p>
+      <button class="chip chip-hot chip-big" type="button" id="qa-google">Sign in with Google</button>
+    </section>
+
+    <section class="qz-card" id="qa-denied" hidden>
+      <p class="small-caps qz-kicker">Quiz admin</p>
+      <h1 class="qz-title">Not an admin</h1>
+      <p class="qz-lead"><b id="qa-denied-email"></b> can’t see quiz scores. To allow it, add a document whose ID is that email (in lower case) to the <code>quiz_admins</code> collection in the Firebase console, then reload.</p>
+    </section>
+
+    <div id="qa-dash" hidden>
+      <section class="qz-card">
+        <p class="small-caps qz-kicker">Quiz admin</p>
+        <h1 class="qz-title" id="qa-title">Agentic AI for developers</h1>
+        <p class="qz-lead">Send this link to participants. Each browser gets one attempt.</p>
+        <div class="qz-link">
+          <input id="qa-link" readonly aria-label="Quiz link">
+          <button class="chip chip-vote" type="button" id="qa-copy">Copy link</button>
+        </div>
+        <dl class="qz-kpis">
+          <div><dt>Submitted</dt><dd id="qa-k-done">0</dd></div>
+          <div><dt>In progress</dt><dd id="qa-k-live">0</dd></div>
+          <div><dt>Average</dt><dd id="qa-k-avg">–</dd></div>
+          <div><dt>Highest</dt><dd id="qa-k-top">–</dd></div>
+        </dl>
+      </section>
+
+      <div class="qz-admin-grid">
+        <section class="qz-card">
+          <h2 class="qz-h2">Quiz settings</h2>
+          <form class="qz-form" id="qa-settings">
+            <label class="qz-field" style="grid-column: 1 / -1"><span>Title</span><input id="qa-s-title" required maxlength="120"></label>
+            <label class="qz-field"><span>Time limit (minutes)</span><input id="qa-s-mins" type="number" min="1" max="180" step="1" required></label>
+            <label class="qz-toggle"><input type="checkbox" id="qa-s-open"> Open for participants</label>
+            <p class="qz-msg" id="qa-s-msg" role="status"></p>
+            <button class="chip chip-hot" type="submit">Save settings</button>
+          </form>
+        </section>
+        <section class="qz-card">
+          <h2 class="qz-h2">Answer key</h2>
+          <form class="qz-form one" id="qa-keyform">
+            <label class="qz-field"><span>30 letters in question order (A, B, C or D)</span><input id="qa-key" class="qz-key" autocomplete="off" spellcheck="false" maxlength="90" placeholder="BACD…"></label>
+            <p class="qz-msg" id="qa-key-msg" role="status"></p>
+            <button class="chip chip-hot" type="submit">Save answer key</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="qz-card">
+        <div class="qz-table-head">
+          <h2 class="qz-h2" style="margin:0">Scores</h2>
+          <button class="chip" type="button" id="qa-csv">Download CSV</button>
+        </div>
+        <div class="qz-table-wrap">
+          <table class="qz-table">
+            <thead><tr><th>#</th><th>Name</th><th>Score</th><th>Status</th><th>Time taken</th><th>Started</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody id="qa-rows"></tbody>
+          </table>
+        </div>
+        <p class="qz-empty" id="qa-empty">No attempts yet.</p>
+      </section>
+    </div>
+
+    <section class="qz-card" id="qa-error" hidden>
+      <p class="small-caps qz-kicker">Something went wrong</p>
+      <p class="qz-lead" id="qa-error-msg"></p>
+    </section>
+  </main>
+
+  <dialog class="qz-dialog" id="qa-confirm" aria-labelledby="qa-confirm-title">
+    <h2 class="qz-dlg-title" id="qa-confirm-title">Delete this attempt?</h2>
+    <p id="qa-confirm-msg"></p>
+    <div class="qz-dlg-actions">
+      <button class="chip" type="button" id="qa-confirm-no">Cancel</button>
+      <button class="chip chip-hot" type="button" id="qa-confirm-yes">Delete</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/js/quiz-admin.js?v=20261214a"></script>
+</body>
+</html>
