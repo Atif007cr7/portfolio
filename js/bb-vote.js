@@ -234,6 +234,21 @@ function renderEarn() {
     li.querySelector("[data-claim]").hidden = done || !readyToClaim(key);
     li.querySelector("[data-go]").hidden = done;
   }
+  renderYtOffer();
+}
+
+// After voting: offer the YouTube bonus in the dialog, until it's claimed.
+function renderYtOffer() {
+  const box = $("bb-yt");
+  if (!box || $("bb-done").hidden) return;
+  if (voter?.youtube === true) {
+    if (!box.hidden && !box.dataset.thanked) box.hidden = true;
+    return;
+  }
+  box.hidden = !voter;
+  const ready = readyToClaim("youtube");
+  $("bb-yt-go").hidden = ready;
+  $("bb-yt-claim").hidden = !ready;
 }
 
 function renderWallet() {
@@ -356,19 +371,21 @@ $("bb-signout").addEventListener("click", () => { googleSignOut(auth); });
 // web page check a follow, so the claim trusts the tap; the rules allow it once per email, +10 only.
 const NAMES = { instagram: "Instagram", youtube: "YouTube" };
 async function claimBonus(key) {
-  if (!voter) { pendingClaim = key; return askSignIn("Sign in with Google to claim your 10 votes."); }
-  if (voter[key]) return;
+  if (!voter) { pendingClaim = key; askSignIn("Sign in with Google to claim your 10 votes."); return false; }
+  if (voter[key]) return false;
   const btn = document.querySelector(`[data-bonus="${key}"] [data-claim] button`);
   btn.disabled = true;
   say(purseMsg, "");
   try {
     await updateDoc(voterRef(), { [key]: true, votesLeft: increment(BONUS) });
     say(purseMsg, `+${BONUS} votes added. Thanks for following on ${NAMES[key]}!`, "info");
+    return true;
   } catch (err) {
     console.error(err);
     say(purseMsg, err.code === "permission-denied"
       ? `You've already claimed the ${NAMES[key]} votes.`
       : "Couldn't add the bonus votes. Check your connection and try again.", "bad");
+    return false;
   } finally {
     btn.disabled = false;
   }
@@ -381,6 +398,28 @@ for (const li of document.querySelectorAll("[data-bonus]")) {
   });
   li.querySelector("[data-claim] button").addEventListener("click", () => claimBonus(key));
 }
+// The same YouTube bonus, offered in the dialog right after voting.
+const YT_OFFER_HTML = $("bb-yt-text").innerHTML;
+$("bb-yt-go").addEventListener("click", () => {
+  if (!readyToClaim("youtube")) store.set("bb20.tapped", { ...tapped(), youtube: Date.now() });
+  setTimeout(renderEarn, CLAIM_AFTER_MS + 100);
+});
+$("bb-yt-claim").addEventListener("click", async () => {
+  const btn = $("bb-yt-claim");
+  btn.disabled = true;
+  const ok = await claimBonus("youtube");
+  btn.disabled = false;
+  if (ok) {
+    const box = $("bb-yt");
+    box.dataset.thanked = "1";
+    $("bb-yt-text").innerHTML = `<b>+${BONUS} votes added</b><small>Thanks for subscribing! Give them to ${current ? current.name : "your favourite"} now.</small>`;
+    btn.hidden = true;
+    $("bb-yt-go").hidden = true;
+  } else if (purseMsg.textContent) {
+    $("bb-yt-text").innerHTML = `<b>Couldn't add the votes</b><small></small>`;
+    $("bb-yt-text").querySelector("small").textContent = purseMsg.textContent;
+  }
+});
 // Coming back from the Instagram / YouTube tab or app.
 document.addEventListener("visibilitychange", () => { if (!document.hidden) renderEarn(); });
 
@@ -567,6 +606,9 @@ form.addEventListener("submit", async (e) => {
     form.hidden = true;
     $("bb-empty").hidden = true;
     $("bb-done").hidden = false;
+    delete $("bb-yt").dataset.thanked;
+    $("bb-yt-text").innerHTML = YT_OFFER_HTML;
+    renderYtOffer();
     $("bb-done-close").focus();
   } catch (err) {
     console.error(err);
