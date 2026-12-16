@@ -26,10 +26,13 @@ const BIO = `${NAME} (Atif) is a freelance full-stack developer based in India w
 const AREAS = ["India", "United Arab Emirates", "Saudi Arabia", "United Kingdom", "United States"];
 const OG_ALT = "Ansari Mohd Atif (Atif), freelance developer for apps, web, cloud and automation";
 const OG_IMAGE = { url: `${SITE}/assets/og-image.png`, width: 1200, height: 630, alt: OG_ALT };
-// Google AdSense site-verification meta tag and loader, in the <head> of every page (no ad units placed yet).
-// The publisher ID must match ads.txt. The hand-written pages (index.html, bigg-boss-20-voting.html,
-// delete-account.html) carry the same two tags.
-const ADSENSE = `<meta name="google-adsense-account" content="ca-pub-1451515368710842">
+// Google AdSense: the site-verification meta tag goes on every page; the ad loader only on pages
+// with real content (services, blog). AdSense rejects sites that load ads on pages with little or
+// no publisher content, so the 404 page and the legal pages get no loader (head({ ads: false })).
+// The publisher ID must match ads.txt. Of the hand-written pages, index.html carries both tags;
+// bigg-boss-20-voting.html and delete-account.html only the meta tag.
+const ADSENSE_META = `<meta name="google-adsense-account" content="ca-pub-1451515368710842">`;
+const ADSENSE_LOADER = `
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1451515368710842"
      crossorigin="anonymous"></script>`;
 // Local date (YYYY-MM-DD), matching the git commit dates used for lastmod below.
@@ -95,7 +98,7 @@ const PROCESS = [
 ];
 
 // `meta` adds [property, content] pairs after the og:image tags; `css` adds stylesheets after page.css.
-function head({ title, description, path, schema, type = "website", image = OG_IMAGE, meta = [], css = [], links = [] }) {
+function head({ title, description, path, schema, type = "website", image = OG_IMAGE, meta = [], css = [], links = [], ads = true }) {
   const url = SITE + path;
   return `<!DOCTYPE html>
 <html lang="en">
@@ -129,7 +132,7 @@ ${meta.map(([p, c]) => `  <meta property="${p}" content="${esc(c)}">\n`).join(""
 ${links.map((l) => `  ${l}\n`).join("")}  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/page.css">
-${css.map((href) => `  <link rel="stylesheet" href="${href}">\n`).join("")}${schema ? `  <script type="application/ld+json">\n${json(schema)}\n  </script>\n` : ""}  ${ADSENSE}
+${css.map((href) => `  <link rel="stylesheet" href="${href}">\n`).join("")}${schema ? `  <script type="application/ld+json">\n${json(schema)}\n  </script>\n` : ""}  ${ADSENSE_META}${ads ? ADSENSE_LOADER : ""}
 </head>`;
 }
 
@@ -559,7 +562,7 @@ ${posts.map((p) => `    <item>
 `;
 
 function notFound() {
-  return `${head({ title: "Page not found | Atif", description: "This page doesn't exist. Explore web, app, backend, AI and automation development services by Atif.", path: "/404" }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace(/\s*<link rel="canonical"[^>]*>/, "")}${nav()}
+  return `${head({ title: "Page not found | Atif", description: "This page doesn't exist. Explore web, app, backend, AI and automation development services by Atif.", path: "/404", ads: false }).replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex">').replace(/\s*<link rel="canonical"[^>]*>/, "")}${nav()}
   <main id="main">
     <section class="sp-hero" id="top">
       <div class="wrap">
@@ -674,7 +677,7 @@ const SITE_PRIVACY = [
 
 // A legal page: hero with kicker, H1 and intro, then [heading, blocks] sections.
 function legalPage({ title, description, path, h1, intro, sections }) {
-  return `${head({ title, description, path })}${nav()}
+  return `${head({ title, description, path, ads: false })}${nav()}
   <main id="main">
     <section class="sp-hero" id="top">
       <div class="wrap">
