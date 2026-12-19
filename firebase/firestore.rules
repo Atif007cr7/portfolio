@@ -292,6 +292,25 @@ service cloud.firestore {
         + qzHit(a, k, 'q26') + qzHit(a, k, 'q27') + qzHit(a, k, 'q28') + qzHit(a, k, 'q29') + qzHit(a, k, 'q30');
     }
 
+    // ---------------------------------------------------------------------
+    // App tester sign-ups (www.ansariatif.tech/tester): app_testers/{email}
+    // Anyone may add an email once. The list holds phone numbers, so nobody can
+    // read, change or delete it from the web: use the Firebase console.
+    // ---------------------------------------------------------------------
+    match /app_testers/{email} {
+      allow read, update, delete: if false;
+      allow create: if bbEmail(email)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'mobile', 'agreed', 'createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 80
+        && request.resource.data.email == email
+        && request.resource.data.mobile is string
+        && request.resource.data.mobile.matches('^[+][1-9][0-9]{7,14}$')
+        && request.resource.data.agreed == true
+        && request.resource.data.createdAt == request.time;
+    }
+
     // Everything else stays locked.
     match /{document=**} {
       allow read, write: if false;

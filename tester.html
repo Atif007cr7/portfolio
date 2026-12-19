@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Become an app tester | Atif</title>
+  <meta name="description" content="Sign up to test my new Android app before it launches on Google Play.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f3fd8">
+  <meta property="og:title" content="Become an app tester">
+  <meta property="og:description" content="Sign up to test my new Android app before it launches on Google Play.">
+  <meta property="og:image" content="https://www.ansariatif.tech/assets/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/quiz.css?v=20261214a">
+  <style>
+    .ts-agree { grid-column: 1 / -1; align-items: flex-start; font-size: 15px; font-weight: 600; line-height: 1.5; }
+    .ts-agree input { flex: none; }
+    .ts-small { margin-top: 18px; font-size: 14px; line-height: 1.5; opacity: .8; }
+    @media (max-width: 640px) { .qz-form { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="qz-page">
+  <header class="qz-head">
+    <a class="brand" href="/"><span class="brand-word">ATIF<i>.</i></span><span class="sr-only"> home</span></a>
+  </header>
+
+  <main id="main" class="qz-main">
+    <section class="qz-card" id="ts-join">
+      <p class="small-caps qz-kicker">Early access</p>
+      <h1 class="qz-title">Become an app tester</h1>
+      <p class="qz-lead">Try my new Android app before it launches on Google Play. Leave your details and I’ll send you the test link.</p>
+      <form class="qz-form" id="ts-form" novalidate>
+        <label class="qz-field" style="grid-column: 1 / -1"><span>Name</span><input id="ts-name" type="text" autocomplete="name" maxlength="80" placeholder="Your name" required></label>
+        <label class="qz-field"><span>Email ID (the Google account you use in the Play Store)</span><input id="ts-email" type="email" inputmode="email" autocomplete="email" maxlength="100" placeholder="you@gmail.com" required></label>
+        <label class="qz-field"><span>WhatsApp mobile number</span><input id="ts-mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98765 43210" required></label>
+        <label class="qz-toggle ts-agree"><input type="checkbox" id="ts-ok" required><span>I am 18 or older, and I agree to be contacted by email, phone or WhatsApp about testing this app.</span></label>
+        <p class="qz-msg" id="ts-msg" role="alert"></p>
+        <button class="chip chip-hot chip-big" type="submit" id="ts-send">Join as a tester</button>
+      </form>
+      <p class="ts-small">Outside India? Start your number with your country code, like +44. Your details are stored in Google Firebase, and your email is added to the tester list in Google Play. They are used only for app testing and never sold. To have them deleted, email <a href="mailto:codewithatif@gmail.com?subject=Remove%20me%20from%20testers">codewithatif@gmail.com</a>.</p>
+    </section>
+
+    <section class="qz-card" id="ts-done" tabindex="-1" hidden>
+      <p class="small-caps qz-kicker">You’re in</p>
+      <h1 class="qz-title">Thank you!</h1>
+      <p class="qz-lead">Your details are saved. I’ll send the test link to <b id="ts-who"></b>. Please open it with that same Google account and keep the app installed for at least 14 days.</p>
+    </section>
+  </main>
+
+  <script type="module" src="/js/tester.js?v=20261219a"></script>
+</body>
+</html>
