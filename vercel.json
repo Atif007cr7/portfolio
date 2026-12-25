@@ -3,7 +3,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/privacypolicy", "destination": "/privacy-policy", "permanent": true },
-    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true }
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/bigg-boss-20-voting", "destination": "/", "permanent": true }
   ],
   "headers": [
     {
