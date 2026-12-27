@@ -625,13 +625,79 @@ const PRIVACY = [
   ]],
 ];
 
+// Privacy policy for StrictRep: Google sign-in, Firebase and AdMob. Google Play and the app itself link to it.
+// Keep it in step with the app, the store listing and Play Console's Data safety form.
+// Bump STRICTREP_UPDATED by hand whenever the wording changes.
+const STRICTREP = "StrictRep";
+const STRICTREP_PACKAGE = "com.bmsutility.aiformcoach.app";
+const STRICTREP_UPDATED = "28 December 2026";
+const STRICTREP_PRIVACY = [
+  ["About this app", [
+    `This privacy policy applies to <strong>${STRICTREP}</strong>, a workout app that counts reps and checks exercise form with the phone's camera (package name <code>${STRICTREP_PACKAGE}</code>). ${STRICTREP} is developed and published by ${NAME}, an individual developer (“we”, “us”).`,
+  ]],
+  ["The short version", [[
+    "Your camera picture never leaves your phone. It is not recorded, saved or sent to anyone.",
+    "Your reps, form scores, workout plan and history are saved only on your phone.",
+    "You sign in with Google, so we receive your name, email address and profile picture link.",
+    "Without a subscription or trial, the app shows ads from Google AdMob.",
+    "We do not sell your personal information. You can delete your account in the app at any time.",
+  ]]],
+  ["Camera and training data", [
+    "The app uses the camera to find your joints, count reps and check your form. This happens on your phone. The picture is not recorded, saved or sent to us or anyone else.",
+    "Your reps, form scores, workout plan and history are saved only on your phone. You can delete them in the app under Settings → Delete all progress.",
+  ]],
+  ["Signing in with Google", [
+    "You need to sign in with Google to use the app. Google then gives us your name, email address, profile picture link and a user id. They are kept in Firebase, a Google service, and used only to manage your account and show who is signed in.",
+  ]],
+  ["The free trial", [
+    "When the app checks for or starts a free trial, it turns your phone's Android id into a scrambled code. Starting the trial saves that code and the time in Firebase, so that each phone gets one trial. We keep them for as long as we offer the trial. They are not linked to your name or account, and not used for ads.",
+  ]],
+  ["New versions", [
+    "To tell you about new versions, the app asks Firebase for the latest version number. Firebase then receives an id for this installation, the app's version, and your phone's Android version, language, country and time zone. This is not linked to your name and not used for ads.",
+  ]],
+  ["Usage and crash reports", [
+    "Reports show which screens and exercises are opened, your chosen level, taps on subscriptions, and what went wrong when the app fails. They never contain your camera picture, reps or form scores. They use Google Analytics for Firebase and Firebase Crashlytics, with an id for this installation.",
+    "In the EEA, the UK and Switzerland they are off until you turn them on. You can change this in the app under Settings → Share usage and crash reports.",
+  ]],
+  ["Advertising (Google AdMob)", [
+    "Without a subscription or trial, the app shows ads from Google AdMob. Google and its partners may use your advertising id, IP address, approximate location, device details and how you use the ads, to show and measure them. Where the law requires it, you are asked for consent first.",
+    "If you turn on “More relevant ads”, the app also passes on general topics, such as dumbbells, based on the kinds of exercise you open. Your camera, reps and form are never used for ads.",
+    `You can delete or reset your advertising id in your phone's settings. Read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.`,
+  ]],
+  ["Subscriptions", [
+    "Google Play handles payments. We never see your card. The app only learns which subscription is active.",
+  ]],
+  ["Sharing and selling data", [
+    "We do not sell your personal information. The only third party involved is Google, through Google Sign-In, Firebase, AdMob and Google Play, as described above.",
+  ]],
+  ["Deleting your account and data", [
+    `In the app: Settings → Account → Delete account. This removes your account, with your name, email address and picture link, from Firebase. Without the app, use the <a href="/delete-account">account deletion page</a> or email <a href="mailto:${EMAIL}">${EMAIL}</a> from the address you signed in with, and we delete the account within 30 days.`,
+    "Deleting an account does not cancel a subscription: do that in Google Play. The free trial record stays, because it is not linked to you by name or account.",
+  ]],
+  ["Your rights", [
+    `You can ask what we hold about you, and have it corrected or deleted, by writing to <a href="mailto:${EMAIL}">${EMAIL}</a>. Depending on where you live, you may also complain to your data protection authority.`,
+  ]],
+  ["Children's privacy", [
+    `${STRICTREP} is for adults. We do not knowingly collect personal information from children. If you think a child has signed in, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will delete the account.`,
+  ]],
+  ["Security", [
+    "Data is encrypted while it is sent. Google stores it on its servers, which may be in other countries.",
+  ]],
+  ["Changes to this policy", [
+    "If the app or this policy changes, we will update this page and the date at the top.",
+  ]],
+  ["Contact", [
+    `Questions about this policy or ${STRICTREP}? Email ${NAME} at <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+  ]],
+];
+
 // Privacy policy for the website itself (ansariatif.tech): Google AdSense cookies, server logs and the
 // forms on the site. Kept separate from the app policy above, which Google Play links to.
 // Bump SITE_PRIVACY_UPDATED by hand whenever the wording changes.
-const SITE_PRIVACY_UPDATED = "7 December 2026";
+const SITE_PRIVACY_UPDATED = "28 December 2026";
 const SITE_PRIVACY = [
   ["About this policy", [
-    `This privacy policy explains what information is collected when you visit this website (www.ansariatif.tech), which is run by ${NAME}, an individual freelance developer based in India (“we”, “us”). Our apps have their own policies, such as the <a href="/privacy-policy">${APP_NAME} app privacy policy</a>.`,
+    `This privacy policy explains what information is collected when you visit this website (www.ansariatif.tech), which is run by ${NAME}, an individual freelance developer based in India (“we”, “us”). Our apps have their own policies, such as the <a href="/privacy-policy">${APP_NAME} app privacy policy</a> and the <a href="/strictrep-privacy-policy">${STRICTREP} app privacy policy</a>.`,
   ]],
   ["The short version", [[
     "You can read every page without an account or sign-up.",
@@ -706,6 +772,15 @@ const privacyPolicy = () => legalPage({
   h1: `${APP_NAME} privacy policy`,
   intro: `For the ${APP_NAME} app (<code>${APP_PACKAGE}</code>) by ${NAME}. Last updated ${PRIVACY_UPDATED}.`,
   sections: PRIVACY,
+});
+
+const strictRepPrivacyPolicy = () => legalPage({
+  title: `${STRICTREP} Privacy Policy | Atif`,
+  description: `Privacy policy for ${STRICTREP}, the camera rep counter by ${NAME}: the camera picture and your training history never leave your phone.`,
+  path: "/strictrep-privacy-policy",
+  h1: `${STRICTREP} privacy policy`,
+  intro: `For the ${STRICTREP} app (<code>${STRICTREP_PACKAGE}</code>) by ${NAME}. Last updated ${STRICTREP_UPDATED}.`,
+  sections: STRICTREP_PRIVACY,
 });
 
 const websitePrivacyPolicy = () => legalPage({
@@ -907,6 +982,7 @@ for (const s of services) {
 }
 write("404.html", notFound());
 write("privacy-policy.html", privacyPolicy());
+write("strictrep-privacy-policy.html", strictRepPrivacyPolicy());
 write("website-privacy-policy.html", websitePrivacyPolicy());
 
 // Blog: /blog (blog/index.html), one page per post, and an RSS feed. Old post pages are removed.
