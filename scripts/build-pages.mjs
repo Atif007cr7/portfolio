@@ -691,13 +691,196 @@ const STRICTREP_PRIVACY = [
   ]],
 ];
 
+// Mumbai: City Unbound, an open-world driving game: privacy policy, terms and the account deletion page.
+// Google Play and the game link to all three. Keep them in step with the game (Settings, About & privacy),
+// the store listing and Play Console's Data safety form.
+// Bump MUMBAI_UPDATED by hand whenever the wording changes.
+const MUMBAI = "Mumbai: City Unbound";
+const MUMBAI_PACKAGE = "com.edgames.endlessdriving";
+const MUMBAI_UPDATED = "31 December 2026";
+const MUMBAI_PATH = { privacy: "/mumbai-city-unbound-privacy-policy", terms: "/mumbai-city-unbound-terms", remove: "/mumbai-city-unbound-delete-account" };
+const MUMBAI_DELETE_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent(`Delete my ${MUMBAI} account`)}&amp;body=${encodeURIComponent(`Please delete my ${MUMBAI} account.\n\nEmail address of the account: \nPlayer name (if you remember it): \n`)}`;
+const MUMBAI_PRIVACY = [
+  ["About this game", [
+    `This privacy policy applies to <strong>${MUMBAI}</strong>, an open-world driving game for Android (package name <code>${MUMBAI_PACKAGE}</code>). It is developed and published by ${NAME}, an individual developer based in India (“we”, “us”). In the game our studio name is ED Games.`,
+  ]],
+  ["The short version", [[
+    "You can play everything without an account.",
+    "If you create an account, we keep your email address and your player name. You can delete them in the game at any time.",
+    "Your progress, cars, cash and points are saved only on your phone. We cannot see them.",
+    "The game shows ads from Google AdMob. We ask only for ads that are not personalised.",
+    "Google Play handles payments. We never see your card.",
+    "We do not sell your personal information.",
+  ]]],
+  ["Your account (optional)", [
+    "Accounts are for players aged 13 and over. To create one, you give an email address, a password and a player name. They are kept in Firebase Authentication, a Google service, together with a user id, the dates you created the account and last logged in, and technical data such as your IP address, which Google uses to prevent abuse.",
+    "The password is stored in a scrambled form. We cannot read it. We use the account only to log you in, to show your player name and to email you a link when you ask for a new password. We do not use it for ads.",
+    "The game asks once for the year you were born, to check your age. The year is not saved or sent. If it shows that you are too young, your phone remembers for one day that no account can be created.",
+  ]],
+  ["What stays on your phone", [
+    "Your progress, game cash, points, cars, clothes, best times and settings are saved only on your phone. If you turned on your phone's own backup, it may keep a copy.",
+  ]],
+  ["Advertising (Google AdMob)", [
+    "The game shows ads between some races, and videos that play only when you choose to watch one for a reward. We ask Google for ads that suit a general audience and are not personalised. The game does not use your phone's advertising id.",
+    "To show and count ads, find faults and prevent fraud, Google may still receive your IP address (which gives a rough location), what you do with an ad, technical reports, and device details such as an app set id.",
+    `Read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from apps that use its services</a> and <a href="https://policies.google.com/privacy" rel="noopener">Google's Privacy Policy</a>.`,
+  ]],
+  ["Purchases", [
+    "Google Play handles payments. We never see your card, bank details or address. The game only learns what was bought and a payment number, and keeps both on your phone so that nothing is given out twice.",
+    `The purchase component is made by Unity Technologies. Unity says it may receive purchase history, device and personal identifiers, an approximate location, crash reports and performance data, to run payments and keep them working. Read <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener">Unity's privacy policy for players</a>.`,
+  ]],
+  ["Races with friends", [
+    "A race room connects phones directly, over the same Wi-Fi, a hotspot or Bluetooth. Nothing goes through a server of ours. While a room is open, the other players in it, and anyone on the same network who looks for rooms, can see your player name, your car and your race times. Please choose a name that is not your real one.",
+    "The Bluetooth permission is used only to reach phones you have already paired. It is not used to find your location.",
+  ]],
+  ["Motion sensor", [
+    "If you choose tilt steering, the game reads your phone's movement while you drive. It is not saved or sent.",
+  ]],
+  ["What the game does not use", [
+    "The game does not ask for your camera, microphone, exact location, contacts or photos.",
+  ]],
+  ["Testers", [
+    "If you joined through the tester sign-up form on this website, we keep the name, email address and WhatsApp number you typed there in Firebase. Your email address is also added to the tester list in Google Play. We use them only for testing the game, and delete them when you ask.",
+  ]],
+  ["Sharing and selling data", [
+    "We do not sell your personal information. The only companies involved are Google (Firebase, AdMob and Google Play) and Unity (purchases), as described above.",
+  ]],
+  ["Deleting your account and data", [
+    `In the game: Settings → your name at the top left → DELETE ACCOUNT. Without the game, use the <a href="${MUMBAI_PATH.remove}">account deletion page</a>. It lists what is deleted, what is kept and for how long.`,
+    "To delete what is saved on your phone, clear the game's storage in the phone's settings or uninstall the game.",
+  ]],
+  ["How long we keep data", [[
+    "Account: until you delete it. Google then removes it from its live and backup systems within 180 days.",
+    "IP addresses logged by Firebase Authentication: a few weeks.",
+    "Emails you send us: as long as we need them to help you.",
+  ]]],
+  ["Your rights", [
+    `You can ask what we hold about you, and have it corrected or deleted, by writing to <a href="mailto:${EMAIL}">${EMAIL}</a>. You can change your player name in the game yourself. Depending on where you live, you may also complain to your data protection authority.`,
+  ]],
+  ["Children's privacy", [
+    `Children under 13 cannot create an account, but can play as a guest. We ask Google to treat all ad requests as child-directed. If you think a child under 13 has created an account, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will delete it.`,
+  ]],
+  ["Security", [
+    "Data is encrypted while it is sent to Google. Google stores it on its servers, which may be in other countries. No method is completely secure, so we keep the information to a minimum.",
+  ]],
+  ["Changes to this policy", [
+    "If the game or this policy changes, we will update this page and the date at the top.",
+  ]],
+  ["Contact", [
+    `Questions about this policy or ${MUMBAI}? Email ${NAME} at <a href="mailto:${EMAIL}">${EMAIL}</a>. See also the <a href="${MUMBAI_PATH.terms}">terms and conditions</a>.`,
+  ]],
+];
+const MUMBAI_TERMS = [
+  ["About these terms", [
+    `These terms apply to <strong>${MUMBAI}</strong> (package name <code>${MUMBAI_PACKAGE}</code>), developed and published by ${NAME}, an individual developer based in India (“we”, “us”), under the studio name ED Games. By installing or playing the game you agree to them. If you do not agree, please do not use the game.`,
+    `How we handle your data is explained in the <a href="${MUMBAI_PATH.privacy}">privacy policy</a>.`,
+  ]],
+  ["Who can play", [[
+    "If you are under 18, ask a parent or guardian to read these terms with you and to agree to them.",
+    "You need to be 13 or over to create an account. Everyone else can play as a guest.",
+    "Ask a parent or guardian before you buy anything.",
+  ]]],
+  ["What you may do", [
+    "You may install the game and play it for your own, non-commercial fun. The game itself still belongs to us and to those who licensed parts of it to us.",
+    "Please do not:",
+    [
+      "copy, sell or rent out the game or parts of it, or take it apart, except where the law allows it;",
+      "use cheats, changed versions of the game or tools that give items or race results that were not earned;",
+      "disturb the game, the services it uses or other players;",
+      "use a player name that is insulting, or that pretends to be somebody else.",
+    ],
+  ]],
+  ["Your account", [
+    `An account is optional. Keep your password to yourself. You can log out or delete the account in the game at any time, or use the <a href="${MUMBAI_PATH.remove}">account deletion page</a>. We may close an account that is used to break these terms or the law.`,
+  ]],
+  ["Your progress", [
+    "Your progress, cash, points and cars are saved on your phone, not in your account. If you uninstall the game, clear its storage or change your phone, they can be lost and we cannot bring them back.",
+  ]],
+  ["Game cash, points and crates", [
+    "Game cash, points, cars and other items work only inside the game. They have no value outside it, and cannot be sold, passed on or turned into real money.",
+    "Crates are bought with game cash only, never with real money or points. The chances are shown on each crate.",
+  ]],
+  ["Purchases", [
+    "The game is free. Some extras cost real money, for example points, car sets, a season pass, no ads between races, or the 4K Ultra graphics choice. Google Play shows the price before you pay and handles the payment. Digital items are delivered as soon as the payment is confirmed.",
+    "Points are used up when you spend them and are saved only on your phone. Extras that are bought once for good come back when you install the game again with the same Google account.",
+    "How sharp and smooth the game looks depends on your phone. Please check that it runs well before you buy a graphics extra.",
+  ]],
+  ["City Club subscription", [
+    `City Club is paid every month and renews by itself until you cancel. You can cancel at any time in <a href="https://play.google.com/store/account/subscriptions" rel="noopener">Google Play under Payments &amp; subscriptions</a>. Deleting the game or your account does not cancel it.`,
+  ]],
+  ["Refunds", [
+    `Refunds are handled by Google Play under <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">its refund policy</a>. If something you paid for did not arrive, email us and we will help. Rights that the law gives you as a customer are not affected.`,
+  ]],
+  ["Ads", [
+    "The game shows ads. Some rewards are given for watching a video to the end. This is always your choice. We do not control what advertisers offer on their own websites and apps.",
+  ]],
+  ["Races with friends", [
+    "Races with friends connect phones directly. The other players see your player name, car and race times. Play only with people you know, and keep the connection private.",
+  ]],
+  ["It is only a game", [
+    "The city is inspired by Mumbai, but is not a true map of it. All people, companies, clubs, vehicles and events in the game are invented. The game is not made or approved by any government, police force or vehicle maker.",
+    "Speeding, stunts and fights belong in the game only. Follow the traffic rules in real life, and never play while you drive. Take breaks, and stop if you feel unwell.",
+  ]],
+  ["Updates and changes to the game", [
+    "We may update, change or stop the game or parts of it, for example to fix faults or keep it safe. If we stop something that you paid for, your rights under the law still apply.",
+  ]],
+  ["No guarantee, and limits", [
+    "We work to keep the game running well, but provide it “as is”. We cannot promise that it is free of faults, always available or right for every phone.",
+    "As far as the law allows, we are not responsible for lost progress, or for indirect losses that come from using the game. Nothing in these terms limits responsibility that cannot be limited by law.",
+  ]],
+  ["Law", [
+    "These terms follow the laws of India. If you live in another country, the consumer protection of that country that cannot be taken away still applies to you.",
+  ]],
+  ["Changes to these terms", [
+    "If these terms change, we will update this page and the date at the top. The new terms apply from that date.",
+  ]],
+  ["Contact", [
+    `Questions about these terms or ${MUMBAI}? Email ${NAME} at <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+  ]],
+];
+const MUMBAI_REMOVE = [
+  ["In the game", [
+    "This is the fastest way. The account is closed at once.",
+    [
+      "<strong>Step 1:</strong> Open the game, log in and open Settings.",
+      "<strong>Step 2:</strong> Tap your name at the top left.",
+      "<strong>Step 3:</strong> Tap DELETE ACCOUNT.",
+      "<strong>Step 4:</strong> Type your password and tap DELETE FOR GOOD.",
+    ],
+  ]],
+  ["Without the game", [
+    "You do not need to install the game again. Send us an email from the address of your account:",
+    `<a class="chip chip-hot chip-big" href="${MUMBAI_DELETE_MAIL}">Request account deletion ↗</a>`,
+    `If the button does not open your email app, write to <a href="mailto:${EMAIL}">${EMAIL}</a> with the subject <code>Delete my ${MUMBAI} account</code>. We check that the email comes from the address of the account, delete the account within 30 days and confirm it by email.`,
+  ]],
+  ["What is deleted", [[
+    "Your email address and your password",
+    "Your player name",
+    "Your user id, and the dates you created the account and last logged in",
+  ]]],
+  ["What is not deleted", [[
+    "Your progress, cash, points and cars. They are saved only on your phone. To delete them, clear the game's storage in the phone's settings or uninstall the game.",
+    "Purchases. Google Play keeps its own records of them.",
+    `A City Club subscription. Cancel it yourself in <a href="https://play.google.com/store/account/subscriptions" rel="noopener">Google Play under Payments &amp; subscriptions</a>.`,
+  ]]],
+  ["How long it takes", [
+    "Once the account is deleted, nobody can log in with it and we cannot bring it back. Google removes the data from its live and backup systems within 180 days. IP addresses logged by Firebase Authentication are kept for a few weeks. We keep your deletion email only as long as we need it to answer you.",
+  ]],
+  ["Delete data, but keep the account", [
+    `You can change your player name in the game: Settings → your name → CHANGE MY NAME. For anything else we hold about you, including tester sign-ups, email <a href="mailto:${EMAIL}">${EMAIL}</a>.`,
+  ]],
+  ["Contact", [
+    `Need help? Email ${NAME} at <a href="mailto:${EMAIL}">${EMAIL}</a>. See also the <a href="${MUMBAI_PATH.privacy}">privacy policy</a> and the <a href="${MUMBAI_PATH.terms}">terms and conditions</a>.`,
+  ]],
+];
+
 // Privacy policy for the website itself (ansariatif.tech): Google AdSense cookies, server logs and the
 // forms on the site. Kept separate from the app policy above, which Google Play links to.
 // Bump SITE_PRIVACY_UPDATED by hand whenever the wording changes.
-const SITE_PRIVACY_UPDATED = "28 December 2026";
+const SITE_PRIVACY_UPDATED = "31 December 2026";
 const SITE_PRIVACY = [
   ["About this policy", [
-    `This privacy policy explains what information is collected when you visit this website (www.ansariatif.tech), which is run by ${NAME}, an individual freelance developer based in India (“we”, “us”). Our apps have their own policies, such as the <a href="/privacy-policy">${APP_NAME} app privacy policy</a> and the <a href="/strictrep-privacy-policy">${STRICTREP} app privacy policy</a>.`,
+    `This privacy policy explains what information is collected when you visit this website (www.ansariatif.tech), which is run by ${NAME}, an individual freelance developer based in India (“we”, “us”). Our apps have their own policies, such as the <a href="/privacy-policy">${APP_NAME} app privacy policy</a>, the <a href="/strictrep-privacy-policy">${STRICTREP} app privacy policy</a> and the <a href="${MUMBAI_PATH.privacy}">${MUMBAI} privacy policy</a>.`,
   ]],
   ["The short version", [[
     "You can read every page without an account or sign-up.",
@@ -782,6 +965,19 @@ const strictRepPrivacyPolicy = () => legalPage({
   intro: `For the ${STRICTREP} app (<code>${STRICTREP_PACKAGE}</code>) by ${NAME}. Last updated ${STRICTREP_UPDATED}.`,
   sections: STRICTREP_PRIVACY,
 });
+
+const mumbaiPages = () => [
+  [MUMBAI_PATH.privacy, "Privacy Policy", "privacy policy", `Privacy policy for ${MUMBAI}, the open-world driving game by ${NAME}: optional account, ads that are not personalised, progress kept on your phone.`, MUMBAI_PRIVACY],
+  [MUMBAI_PATH.terms, "Terms and Conditions", "terms and conditions", `Terms and conditions for ${MUMBAI}, the open-world driving game by ${NAME}: accounts, purchases, the City Club subscription, refunds and fair play.`, MUMBAI_TERMS],
+  [MUMBAI_PATH.remove, "Account Deletion", null, `How to delete your ${MUMBAI} account and data, in the game or by email, what is deleted and how long it takes. By ${NAME}.`, MUMBAI_REMOVE],
+].map(([path, title, name, description, sections]) => [`${path.slice(1)}.html`, legalPage({
+  title: `${MUMBAI} ${title} | Atif`,
+  description,
+  path,
+  h1: name ? `${MUMBAI} ${name}` : `Delete your ${MUMBAI} account`,
+  intro: `For the game ${MUMBAI} (<code>${MUMBAI_PACKAGE}</code>) by ${NAME}. Last updated ${MUMBAI_UPDATED}.`,
+  sections,
+})]);
 
 const websitePrivacyPolicy = () => legalPage({
   title: "Website Privacy Policy | Atif",
@@ -983,6 +1179,7 @@ for (const s of services) {
 write("404.html", notFound());
 write("privacy-policy.html", privacyPolicy());
 write("strictrep-privacy-policy.html", strictRepPrivacyPolicy());
+for (const [file, html] of mumbaiPages()) write(file, html);
 write("website-privacy-policy.html", websitePrivacyPolicy());
 
 // Blog: /blog (blog/index.html), one page per post, and an RSS feed. Old post pages are removed.
