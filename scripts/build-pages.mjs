@@ -696,7 +696,7 @@ const STRICTREP_PRIVACY = [
 // the store listing and Play Console's Data safety form.
 // Bump MUMBAI_UPDATED by hand whenever the wording changes.
 const MUMBAI = "Mumbai: City Unbound";
-const MUMBAI_PACKAGE = "com.edgames.endlessdriving";
+const MUMBAI_PACKAGE = "com.bmsandutility.mumbaicityunbound";
 const MUMBAI_UPDATED = "31 December 2026";
 const MUMBAI_PATH = { privacy: "/mumbai-city-unbound-privacy-policy", terms: "/mumbai-city-unbound-terms", remove: "/mumbai-city-unbound-delete-account" };
 const MUMBAI_DELETE_MAIL = `mailto:${EMAIL}?subject=${encodeURIComponent(`Delete my ${MUMBAI} account`)}&amp;body=${encodeURIComponent(`Please delete my ${MUMBAI} account.\n\nEmail address of the account: \nPlayer name (if you remember it): \n`)}`;
