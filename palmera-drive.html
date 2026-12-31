@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Palmera Drive: free 3D driving game in your browser | Atif</title>
+<meta name="description" content="Play Palmera Drive free in your browser: a 3D open-world driving game with five cars, street races, police chases, traffic, rain and a day and night cycle.">
+<link rel="canonical" href="https://www.ansariatif.tech/palmera-drive">
+<meta name="google-adsense-account" content="ca-pub-1451515368710842">
+<meta name="theme-color" content="#17373c">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Ansari Mohd Atif">
+<meta property="og:title" content="Palmera Drive: free 3D driving game"><meta property="og:description" content="An open island city. Cruise it, race it, or outrun the police. Plays in your browser.">
+<meta property="og:url" content="https://www.ansariatif.tech/palmera-drive"><meta property="og:image" content="https://www.ansariatif.tech/assets/games/palmera-drive.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="An electric pickup, a sports car and a supercar on a beachfront avenue at dusk in Palmera Drive">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+/* The site's own Archivo, held at its condensed width. */
+@font-face{font-family:"Palmera Condensed";src:url(/assets/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:75%;font-display:swap}
+:root{--hot:#ff5b3a;--ink:#fff6ea;--deep:#0d2b30}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#17373c;color:var(--ink);font:500 17px/1.35 "Palmera Condensed",system-ui,sans-serif;color-scheme:dark;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas{display:block}#view{position:fixed;inset:0}
+.hud{position:fixed;pointer-events:none;text-shadow:0 1px 6px #0009;transition:opacity .3s}
+#map{left:18px;bottom:18px;width:190px;height:190px;border-radius:50%;border:3px solid #fff6eacc;background:#0d2b30bb}
+#dash{right:18px;bottom:14px;width:250px;height:190px}
+#money{right:22px;top:14px;text-align:right;font-weight:700;font-size:34px;line-height:1}
+#stars{font-size:28px;letter-spacing:3px;color:#fff6ea44;margin-top:6px}#stars b{color:#ffd34d}
+#where{left:22px;top:14px;font-size:18px}#where b{display:block;font-size:26px;font-weight:700;line-height:1.05}
+#race{left:50%;top:14px;transform:translateX(-50%);display:flex;gap:26px;font-size:16px;text-align:center}
+#race b{display:block;font-size:38px;line-height:1;font-weight:700}
+#msg{left:0;right:0;top:27%;text-align:center;font-style:italic;font-weight:800;font-size:clamp(38px,8vw,92px);line-height:1;opacity:0}
+#tip{left:0;right:0;bottom:22%;text-align:center;font-size:20px;opacity:0}
+#menu{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,4vw,52px);background:linear-gradient(90deg,#0d2b30d9,#0d2b3000 62%)}
+#menu.off{display:none}
+h1{margin:0;font-style:italic;font-weight:800;font-size:clamp(52px,10vw,128px);line-height:.84}
+#menu p{max-width:34ch;margin:14px 0 0;font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:700 18px "Palmera Condensed",system-ui,sans-serif;color:var(--ink);background:#0d2b30cc;border:2px solid #fff6ea55;border-radius:6px;min-height:46px;padding:6px 16px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--ink);background:#1d5059}button:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+button.go{background:var(--hot);border-color:var(--hot);color:#2a0a02;font-size:26px;padding:8px 30px}button.go:hover{background:#ff7b5f}
+.lab{font-size:16px;margin-top:18px;opacity:.85}#stats{font-size:17px;margin-top:8px}
+#keys{font-size:15px;opacity:.9;max-width:640px}#keys b{font-weight:700;color:#ffd34d}
+#touch{position:fixed;inset:auto 0 0 0;height:0;display:none}#touch button{position:fixed;bottom:22px;width:66px;height:66px;border-radius:50%;padding:0;background:#0d2b3099}
+@media(pointer:coarse){#touch.on{display:block}#map{bottom:auto;top:70px;width:120px;height:120px}#dash{bottom:96px;transform:scale(.7);transform-origin:right bottom}#keys{display:none}}
+@media(max-width:480px){#touch [data-k]{width:17vw;height:17vw;min-height:0;font-size:16px}#touch [data-k=KeyA]{left:2.5vw!important}#touch [data-k=KeyD]{left:21vw!important}#touch [data-k=KeyW]{right:2.5vw!important}#touch [data-k=KeyS]{right:21vw!important}#touch [data-k=Space]{right:39.5vw!important}}
+@media(max-width:620px){#race{top:64px}#map{width:130px;height:130px}#dash{transform:scale(.72);transform-origin:right bottom}}
+@media(max-height:760px){#menu{overflow-y:auto;padding:14px 22px;gap:8px;touch-action:pan-y}h1{font-size:clamp(34px,11vh,64px)}h1 br{display:none}#menu p{margin-top:6px;max-width:none;font-size:17px}.lab{margin-top:6px}.row{margin-top:5px}.row[style]{margin-top:10px!important}button{min-height:44px;font-size:16px;padding:4px 12px}button.go{font-size:20px;padding:4px 22px}}
+.back{display:inline-block;color:var(--ink);font-size:17px;text-underline-offset:4px;padding:10px 0;margin-bottom:6px}.back:focus-visible{outline:3px solid #ffd34d;outline-offset:2px}
+#load{text-align:center;padding:24px;position:fixed;inset:0;display:grid;place-items:center;background:#17373c;font-size:24px}
+</style></head><body>
+<div id="view"></div>
+<div class="hud" id="where"><b></b><span></span></div>
+<div class="hud" id="money"><span id="cash">$0</span><div id="stars"></div></div>
+<div class="hud" id="race"></div><div class="hud" id="msg"></div><div class="hud" id="tip"></div>
+<canvas class="hud" id="map" width="380" height="380"></canvas><canvas class="hud" id="dash" width="500" height="380"></canvas>
+<div id="menu"><div><a class="back" href="/#work">← Back to Atif's portfolio</a><h1>Palmera <br>Drive</h1><p>An open island city. Cruise it, race it, or outrun the police.</p></div>
+<div><div class="lab">Car</div><div class="row" id="cars"></div><div id="stats"></div>
+<div class="lab">Paint</div><div class="row" id="paint"></div>
+<div class="row" style="margin-top:20px"><button class="go" id="free">Drive</button><button id="r0">Ocean sprint</button><button id="r1">Downtown loop</button><button id="r2">Island tour</button></div></div>
+<div id="keys"><b>W A S D</b> or arrows drive, <b>Space</b> handbrake, <b>C</b> camera, <b>T</b> time of day, <b>V</b> rain, <b>H</b> horn, <b>R</b> reset, <b>G</b> garage, <b>M</b> mute. Drag to look around. Gamepads work.</div></div>
+<div id="touch"><button data-k="KeyA" style="left:16px">Left</button><button data-k="KeyD" style="left:94px">Right</button><button data-k="Space" style="right:172px">Drift</button><button data-k="KeyS" style="right:94px">Brake</button><button data-k="KeyW" style="right:16px">Gas</button><button data-tap="KeyG" style="bottom:auto;top:200px;left:16px;width:auto;height:44px;min-height:44px;border-radius:6px;padding:0 12px">Garage</button></div>
+<div id="load">Building the city…</div>
+<noscript><p style="position:fixed;inset:auto 0 30% 0;text-align:center">Palmera Drive needs JavaScript to run.</p></noscript>
+<script>
+// Say what went wrong instead of leaving "Building the city…" up for ever.
+{ const load = document.getElementById('load'), fail = t => { if (load.isConnected) load.textContent = t; };
+  if (!document.createElement('canvas').getContext('webgl2')) fail('This game needs WebGL 2. Turn on hardware acceleration or try another browser.');
+  addEventListener('error', () => fail('The game could not load. Check your connection and refresh the page.'), true); }
+</script>
+<script type="module" src="/games/palmera-drive/game.js"></script>
+</body></html>

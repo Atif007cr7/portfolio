@@ -905,7 +905,7 @@ const SITE_PRIVACY = [
     `On the Bigg Boss 20 fan vote page, which has now closed, your email was stored in Google Firebase Cloud Firestore together with your vote balance and the contestants you voted for. If you ticked the box to get updates, we may email you news about our apps and services; every email lets you unsubscribe. Your email is never shown publicly or sold.`,
   ]],
   ["Information collected automatically", [
-    "Like most websites, our hosting provider (Vercel) automatically records basic technical information when you visit, such as your IP address, browser type, the page requested and the time of the request. This is used to keep the website running, secure and free of abuse. Fonts, styles and scripts for this website are served from our own domain, apart from Google AdSense and Google Firebase.",
+    "Like most websites, our hosting provider (Vercel) automatically records basic technical information when you visit, such as your IP address, browser type, the page requested and the time of the request. This is used to keep the website running, secure and free of abuse. Fonts, styles and scripts for this website are served from our own domain, apart from Google AdSense, Google Firebase and, on the Palmera Drive game page, the three.js graphics library, which loads from the jsDelivr CDN. The game saves your car, paint colour and in-game cash in your own browser only.",
   ]],
   ["Children's privacy", [
     `This website is intended for a general audience and is not directed at children under 13. We do not knowingly collect personal information from children. If you believe a child has sent us personal information, email <a href="mailto:${EMAIL}">${EMAIL}</a> and we will delete it.`,

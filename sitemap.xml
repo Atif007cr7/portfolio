@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.ansariatif.tech/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://www.ansariatif.tech/ai-development</loc>
@@ -145,6 +145,10 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://www.ansariatif.tech/palmera-drive</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://www.ansariatif.tech/payment-gateway-integration</loc>
     <lastmod>2026-12-31</lastmod>
   </url>
@@ -170,6 +174,6 @@
   </url>
   <url>
     <loc>https://www.ansariatif.tech/website-privacy-policy</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
 </urlset>
